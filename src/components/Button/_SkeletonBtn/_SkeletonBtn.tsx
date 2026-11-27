@@ -1,5 +1,6 @@
-import type { CSSProperties, MouseEvent, ReactNode } from 'react'
+import type { CSSProperties, MouseEvent } from 'react'
 import { _PatternLoadingDotsLottie } from '@/components/Foundations/_PatternLoadingDotsLottie'
+import { IconFrameBody } from '@/components/Icons/IconFrameBody'
 import type { SkeletonBtnElementLayout, SkeletonBtnProps, SkeletonBtnSize } from './types'
 
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')
@@ -34,17 +35,6 @@ const TEXT_GROUP: Record<SkeletonBtnElementLayout, Record<SkeletonBtnSize, strin
 /** Figma 텍스트 노드에 켜져 있는 OpenType 기능 (Text Style 5속성에는 포함되지 않는다). */
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
-/** `icon-frame-body` — 바깥 프레임은 텍스트 라인 박스 높이, 안쪽 icon-wrap 은 아이콘 크기 (icon-frame-rule.md §3). */
-function IconFrame({ children }: { children: ReactNode }) {
-  return (
-    <span data-slot="icon-frame" className="flex h-icon-lh-body shrink-0 items-center justify-center">
-      <span data-slot="icon-wrap" className="flex size-icon-body items-center justify-center *:size-full">
-        {children}
-      </span>
-    </span>
-  )
-}
-
 export function _SkeletonBtn({
   size = 'lg',
   elementLayout = 'centered',
@@ -73,8 +63,9 @@ export function _SkeletonBtn({
     }
     onClick?.(event)
   }
-  const leading = showLeadingIcon && leadingIcon != null ? <IconFrame>{leadingIcon}</IconFrame> : null
-  const trailing = showTrailingIcon && trailingIcon != null ? <IconFrame>{trailingIcon}</IconFrame> : null
+  // 아이콘 프레임은 size 를 주지 않아 루트의 data-icon-scale(메인 텍스트 스텝과 같은 모드)을 물려받는다.
+  const leading = showLeadingIcon && leadingIcon != null ? <IconFrameBody icon={leadingIcon} /> : null
+  const trailing = showTrailingIcon && trailingIcon != null ? <IconFrameBody icon={trailingIcon} /> : null
   const text =
     showMainText && mainText != null ? (
       <span
