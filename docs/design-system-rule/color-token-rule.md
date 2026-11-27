@@ -77,7 +77,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 | | `interactive` | `surface` | `stroke` · `inner` | `styles` |
 |---|---|---|---|---|
 | 이름 | `interactive/{변이}/{역할}/{상태}` | `surface/{그룹}/{맥락}/{스케일}` | `{역할}/{그룹}/{맥락}/{스케일}` | `styles/{역할}/{고정 목록}` |
-| 마지막 세그먼트 어휘 | **상태(state)**: `default`, `disabled`, `selected`, `selected-brand`, `floating`, `overlay-default`, `overlay-brand`, `subtle`, `placeholder`, `brand` (§3) | `lowest`~`base` (불투명) · `high`~`highest` (반투명) | `lowest`~`base` | 역할마다 고정 (§2-1) |
+| 마지막 세그먼트 어휘 | **상태(state)**: `default`, `disabled`, `selected`, `selected-brand`, `overlay-light`, `overlay-default`, `overlay-brand`, `subtle`, `placeholder`, `brand` (§3) | `lowest`~`base` (불투명) · `high`~`highest` (반투명) | `lowest`~`base` | 역할마다 고정 (§2-1) |
 | "기본값" 이름 | `default` | `base` | `base` | 없음 |
 | 레이어에 직접 바인딩하는가 | 예 | 예 | 예 | **아니오** (§2-1) |
 | §3~§8 판정 절차 대상 | 예 | 예 | 예 | **아니오** (§2-1) |
@@ -152,7 +152,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 |---|---|---|
 | `default` · `disabled` · `selected` | 전 역할 | 기본·비활성·선택 |
 | `selected-brand` | `surface` · `inner` | 브랜드 색으로 표현하는 선택 |
-| `floating` | `surface` | 아래에 있는 것 위에 떠 있는 반투명 면 — 예: 플로팅 버튼·마커·툴팁 (blur 는 단서일 뿐 조건이 아니다, §5). `ghost` 에서는 부모 면 위를 흰색으로 연하게 덮는 용도도 겸한다 |
+| `overlay-light` | `surface` | 아래에 있는 것 위에 떠 있는 반투명 면 — 예: 플로팅 버튼·마커·툴팁 (blur 는 단서일 뿐 조건이 아니다, §5). `ghost` 에서는 부모 면 위를 흰색으로 연하게 덮는 용도도 겸한다 |
 | `overlay-default` | `surface` (`ghost` 계열) | 부모 면 위에 연하게 덮는 반투명 면. 라이트에서는 어둡게, 다크에서는 밝게 덮는다 |
 | `overlay-brand` | `surface` (`ghost`) | 부모 면 위를 브랜드 색으로 연하게 덮는 반투명 면 |
 | `subtle` | `inner` | 같은 컴포넌트 안의 **덜 강조된 보조** 텍스트/아이콘 |
@@ -161,7 +161,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 
 이미 `inner/subtle`이 쓰여있는 자리에 상태 판단 결과가 `default`로 나오더라도, `subtle`을 `default`로 강제로 바꾸지 마세요 — 디자이너가 의도적으로 격을 낮춘 유효한 선택입니다.
 
-`floating`·`overlay-default`·`overlay-brand` 처럼 **반투명한 interactive 면** 위의 글자도 §5 「글자·아이콘은 실제 배경과의 대비로 고른다」 를 따릅니다 — 그 면 뒤에 무엇이 비치는지(지도·사진·앱 면)로 대비가 달라집니다.
+`overlay-light`·`overlay-default`·`overlay-brand` 처럼 **반투명한 interactive 면** 위의 글자도 §5 「글자·아이콘은 실제 배경과의 대비로 고른다」 를 따릅니다 — 그 면 뒤에 무엇이 비치는지(지도·사진·앱 면)로 대비가 달라집니다.
 
 **interactive 토큰에는 `fixed-*` 맥락이 없습니다.** 모드와 무관하게 고정된 면 안에 버튼 같은 컴포넌트가 들어가면, 토큰을 바꾸지 말고 그 영역에 모드를 지정합니다 (§10 「`fixed-*` 와 모드 지정 중 무엇을 쓰나」).
 
@@ -265,7 +265,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 
 **누가 고르든 기준은 하나입니다 — 그 글자·아이콘이 얹힌 배경과의 대비.** 면의 그룹, 토큰 이름, 감으로 고르지 않습니다.
 
-1. **실제 배경을 먼저 정한다.** 글자 바로 아래 면이 불투명하면 그 면이고, 반투명(`surface` 의 `high`~`highest`, interactive 의 `floating`·`overlay-*`)이면 **그 뒤에 비치는 것까지 합성한 색**입니다. 같은 `surface/neutral/default/higher` 라도 밝은 면 위에 있을 때와 어두운 사진 위에 있을 때 배경이 다르고, 맞는 글자도 다릅니다.
+1. **실제 배경을 먼저 정한다.** 글자 바로 아래 면이 불투명하면 그 면이고, 반투명(`surface` 의 `high`~`highest`, interactive 의 `overlay-*`)이면 **그 뒤에 비치는 것까지 합성한 색**입니다. 같은 `surface/neutral/default/higher` 라도 밝은 면 위에 있을 때와 어두운 사진 위에 있을 때 배경이 다르고, 맞는 글자도 다릅니다.
 2. **모든 모드에서 잰다.** 배경과 글자 중 한쪽만 모드를 따라가면 한 모드에서 깨집니다.
 3. **맥락을 고른다.**
    - 배경 전체(면 + 비치는 것)가 모드를 따라가면 → `default` 또는 `inverse` 중 대비가 맞는 쪽.
@@ -304,7 +304,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 `negative`는 아이콘 모양대로 부모 배경색이 뚫려 보이게 하는 용도라, `inner` 가 아니라 **부모의 `surface` 를 따라갑니다**:
 
 - 부모가 **불투명한** 면을 가지면 → `negative`는 **그 부모와 완전히 같은 `surface` 변수**를 씁니다.
-- 부모가 **반투명한** 면을 가지면 (`surface` 의 `high`~`highest`, interactive 의 `floating`·`overlay-*` 상태) → 같은 그룹의 **불투명한 면**을 씁니다.
+- 부모가 **반투명한** 면을 가지면 (`surface` 의 `high`~`highest`, interactive 의 `overlay-*` 상태) → 같은 그룹의 **불투명한 면**을 씁니다.
   - interactive: `interactive/{변이}/surface/default` 가 불투명하면 그것.
   - non-interactive: 같은 그룹·같은 맥락의 `surface/{그룹}/{맥락}/base`.
   - 둘 다 해당하지 않으면(예: `ghost` 처럼 `surface/default` 자체가 투명) `surface/neutral/default/base` 로 폴백합니다.
@@ -353,7 +353,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 
 1. **트리를 한 번만, 위에서 아래로 순회**하면서 두 가지를 추적합니다.
    - **interactive 컨텍스트** `{변이, 상태}` — 노드가 스스로 새로 설정하지 않으면(§3 의 우선순위 신호가 하나도 없으면) 부모 것을 그대로 물려받습니다.
-   - **배경 스택** — 지금 노드 아래에 깔린 면들을 바닥부터 순서대로 쌓은 것. 반투명 면(`surface` 의 `high`~`highest`, interactive 의 `floating`·`overlay-*`)을 만나면 그 아래 스택 위에 덧쌓습니다.
+   - **배경 스택** — 지금 노드 아래에 깔린 면들을 바닥부터 순서대로 쌓은 것. 반투명 면(`surface` 의 `high`~`highest`, interactive 의 `overlay-*`)을 만나면 그 아래 스택 위에 덧쌓습니다.
    형제 노드마다 매번 조상까지 거슬러 올라가며 다시 계산하지 않습니다.
 2. **숨겨진 노드도 포함**해서 검사합니다 (§6의 `negative` 레이어처럼 평소엔 안 보이지만 바인딩은 맞아야 하는 경우가 있음).
 3. 텍스트/아이콘(`positive`)은 **배경 스택을 합성한 색과의 대비**를 **모든 모드에서** 잽니다 (§5). 기준은 `base` 에서 본문 4.5, 큰 글자·아이콘 3.0 이고, `low`~`lowest` 와 `disabled`·`placeholder` 는 의도적으로 약한 단계라 제외합니다. 기준에 못 미치면 위반이 아니라 **권장 미달**로 보고합니다 (§5).

@@ -251,7 +251,7 @@ color-semantic   ← 실제로 컴포넌트에 바인딩. color-primitive를 참
 
 | | `interactive` | `surface` | `stroke` · `inner` | `styles` |
 |---|---|---|---|---|
-| 마지막 세그먼트 | **상태**: `default`, `disabled`, `selected`, `selected-brand`, `floating`, `overlay-default`, `overlay-brand`, `subtle`, `placeholder`, `brand` | `lowest`~`base` (불투명) · `high`~`highest` (반투명) | `lowest`~`base` | 역할마다 고정 목록 |
+| 마지막 세그먼트 | **상태**: `default`, `disabled`, `selected`, `selected-brand`, `overlay-light`, `overlay-default`, `overlay-brand`, `subtle`, `placeholder`, `brand` | `lowest`~`base` (불투명) · `high`~`highest` (반투명) | `lowest`~`base` | 역할마다 고정 목록 |
 | "기본값" 이름 | `default` | `base` | `base` | 없음 |
 | 레이어에 직접 바인딩 | 예 | 예 | 예 | **아니오** |
 
@@ -285,7 +285,7 @@ color-semantic   ← 실제로 컴포넌트에 바인딩. color-primitive를 참
 
 **핵심: 세 역할의 상태가 항상 같이 바뀌는 게 아니다.** disabled 에서 면은 `surface/default`를 유지한 채 `inner/disabled`만 바뀌는 경우가 있다 — 면의 상태를 보고 글자도 같은 상태일 거라 넘겨짚지 않는다. 판단 우선순위: ① `surface/` 변수 ② 컴포넌트 자체 property(`state` 등) ③ `stroke/` 변수(surface 없을 때만) ④ 그 외 변수.
 
-원하는 상태의 토큰이 없으면 `default`로 대체한다 — 정상적인 폴백이다. `inner/subtle`(보조 텍스트/아이콘)이 이미 쓰여있는 자리는 `default`로 강제로 바꾸지 않는다 — 의도된 선택이다. 반투명 상태(`floating`·`overlay-*`) 위의 글자는 아래 「글자 고르기」를 따른다.
+원하는 상태의 토큰이 없으면 `default`로 대체한다 — 정상적인 폴백이다. `inner/subtle`(보조 텍스트/아이콘)이 이미 쓰여있는 자리는 `default`로 강제로 바꾸지 않는다 — 의도된 선택이다. 반투명 상태(`overlay-*`) 위의 글자는 아래 「글자 고르기」를 따른다.
 
 `interactive` 에는 `fixed-*` 맥락이 없다. 고정된 면 안에 버튼 같은 컴포넌트가 들어가면 토큰을 바꾸지 말고 그 영역에 모드를 지정한다 (아래 「모드(테마)와 서브트리 오버라이드」).
 
@@ -313,7 +313,7 @@ color-semantic   ← 실제로 컴포넌트에 바인딩. color-primitive를 참
 
 **누가 고르든 기준은 하나 — 그 글자·아이콘이 얹힌 배경과의 대비.**
 
-1. **실제 배경을 정한다.** 반투명 면(`high`~`highest`, interactive 의 `floating`·`overlay-*`)이면 그 뒤에 비치는 것까지 합성한 색이다. 같은 면이라도 밝은 면 위와 어두운 사진 위에서는 맞는 글자가 다르다.
+1. **실제 배경을 정한다.** 반투명 면(`high`~`highest`, interactive 의 `overlay-*`)이면 그 뒤에 비치는 것까지 합성한 색이다. 같은 면이라도 밝은 면 위와 어두운 사진 위에서는 맞는 글자가 다르다.
 2. **모든 모드에서 잰다.**
 3. **맥락을 고른다.** 배경이 모드를 따라가면 `default`/`inverse`, 모드와 무관하게 진하거나 연하면 `fixed-deep`/`fixed-pale`.
 4. **그룹을 고른다.** 본문은 `inner/neutral/*`. 색 그룹 잉크는 아이콘·그래픽에 쓴다. 면이 `brand` 라고 글자가 `brand` 일 필요는 없다.
