@@ -1,0 +1,98 @@
+import { _SkeletonBtn } from '../_SkeletonBtn'
+import type { BtnSecondaryContent, BtnSecondaryProps } from './types'
+
+const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')
+
+/*
+ * 클래스는 Tailwind 가 소스에서 그대로 찾을 수 있도록 전부 완성된 문자열로 적는다.
+ * 색은 interactive 토큰만 쓴다 (color-token-rule.md §3).
+ */
+
+/** 면. 떠 있는(floating) 버튼의 면은 토큰 이름이 `surface/overlay-light` 다. 비활성이어도 이 면을 유지하고 글자만 흐려진다 (Figma `floating=true, state=disabled`). */
+const SURFACE: Record<BtnSecondaryContent, { base: string; overlayLight: string; disabled: string }> = {
+  default: {
+    base: 'bg-interactive-secondary-surface-default',
+    overlayLight: 'bg-interactive-secondary-surface-overlay-light',
+    disabled: 'bg-interactive-secondary-surface-disabled',
+  },
+  destructive: {
+    base: 'bg-interactive-secondary-destructive-surface-default',
+    overlayLight: 'bg-interactive-secondary-destructive-surface-overlay-light',
+    disabled: 'bg-interactive-secondary-destructive-surface-disabled',
+  },
+}
+
+/**
+ * 테두리. Figma 의 선은 안쪽 stroke 라서 버튼 폭에 더해지지 않는다 — CSS border 는 폭을 늘리므로
+ * 레이아웃에 영향이 없는 안쪽 링(inset ring)으로 그린다. 떠 있는 버튼에는 테두리가 없다.
+ */
+const STROKE: Record<BtnSecondaryContent, { base: string; disabled: string }> = {
+  default: {
+    base: 'inset-ring-1 inset-ring-interactive-secondary-stroke-default',
+    disabled: 'inset-ring-1 inset-ring-interactive-secondary-stroke-disabled',
+  },
+  destructive: {
+    base: 'inset-ring-1 inset-ring-interactive-secondary-destructive-stroke-default',
+    disabled: 'inset-ring-1 inset-ring-interactive-secondary-destructive-stroke-disabled',
+  },
+}
+
+/** 글자·아이콘·로딩 점. 메인 텍스트와 아이콘은 루트 글자색을 따르고, 보조 텍스트만 따로 지정한다. */
+const INNER: Record<BtnSecondaryContent, { main: string; sub: string; disabled: string }> = {
+  default: {
+    main: 'text-interactive-secondary-inner-default',
+    sub: 'text-interactive-secondary-inner-subtle',
+    disabled: 'text-interactive-secondary-inner-disabled',
+  },
+  destructive: {
+    main: 'text-interactive-secondary-destructive-inner-default',
+    sub: 'text-interactive-secondary-destructive-inner-subtle',
+    disabled: 'text-interactive-secondary-destructive-inner-disabled',
+  },
+}
+
+/**
+ * 눌림. 면 위에 `state/pressed/on-light` 를 한 겹 덧칠한다 (color-token-rule.md §4).
+ * 일반·파괴 모두 같은 토큰이다 — 눌림 variant 4개를 `get_variable_defs` 로 확인했다.
+ * Figma 의 fill 스택(위: 눌림색, 아래: 면)과 같게 background-image 로 깔아서 글자 아래에 놓인다.
+ * `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시.
+ */
+const PRESSED =
+  'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
+  'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
+
+export function BtnSecondary({
+  content = 'default',
+  floating = false,
+  size = 'md',
+  elementLayout = 'centered',
+  loading = false,
+  disabled = false,
+  className,
+  ...rest
+}: BtnSecondaryProps) {
+  // Figma 의 loading=true variant 는 state=default 에만 있다 — 로딩 중에는 비활성 색을 쓰지 않고 눌림도 보이지 않는다.
+  const dimmed = disabled && !loading
+  const pressable = !disabled && !loading
+
+  return (
+    <_SkeletonBtn
+      {...rest}
+      size={size}
+      elementLayout={elementLayout}
+      loading={loading}
+      disabled={disabled}
+      subTextClassName={dimmed ? INNER[content].disabled : INNER[content].sub}
+      className={cx(
+        floating ? SURFACE[content].overlayLight : dimmed ? SURFACE[content].disabled : SURFACE[content].base,
+        !floating && (dimmed ? STROKE[content].disabled : STROKE[content].base),
+        dimmed ? INNER[content].disabled : INNER[content].main,
+        floating && 'shadow-mid backdrop-blur-uniform-mid',
+        pressable && PRESSED,
+        // 로딩 중에는 눌리지 않으므로 pointer 커서를 쓰지 않는다.
+        pressable ? 'cursor-pointer' : disabled && 'cursor-not-allowed',
+        className,
+      )}
+    />
+  )
+}

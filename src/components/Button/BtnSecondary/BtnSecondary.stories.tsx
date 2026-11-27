@@ -1,0 +1,205 @@
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, fn, userEvent, within } from '@storybook/test'
+import { SproutIcon, THEMES } from '../../../../.storybook/story-helpers'
+import { BtnSecondary } from './BtnSecondary'
+import type { BtnSecondaryContent } from './types'
+
+/** 떠 있는(floating) 버튼은 뒤가 비쳐야 보인다. Figma 예시의 월페이퍼 대신 토큰 면을 깐다. */
+const FloatingBackdrop: Decorator = (Story) => (
+  <div className="w-fit bg-surface-neutral-default-lowest p-global-spacing-16">
+    <Story />
+  </div>
+)
+
+const CONTENTS: BtnSecondaryContent[] = ['default', 'destructive']
+const STATES = ['default', 'pressed', 'disabled', 'loading'] as const
+const SIZES = ['xs', 'sm', 'md', 'lg'] as const
+
+const meta = {
+  title: 'Components/Button/BtnSecondary',
+  component: BtnSecondary,
+  parameters: {
+    layout: 'padded',
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=259-5428',
+    },
+  },
+  args: {
+    content: 'default',
+    floating: false,
+    size: 'md',
+    elementLayout: 'centered',
+    loading: false,
+    disabled: false,
+    mainText: 'main text',
+    subText: 'sub text',
+    leadingIcon: <SproutIcon />,
+    trailingIcon: <SproutIcon />,
+    showLeadingIcon: true,
+    showMainText: true,
+    showSubText: true,
+    showTrailingIcon: true,
+    className: 'w-size-240',
+  },
+  argTypes: {
+    content: { control: 'inline-radio', options: CONTENTS },
+    floating: { control: 'boolean' },
+    size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
+    elementLayout: { control: 'inline-radio', options: ['centered', 'spread-out'] },
+    loading: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    mainText: { control: 'text' },
+    subText: { control: 'text' },
+    leadingIcon: { control: false },
+    trailingIcon: { control: false },
+    showLeadingIcon: { control: 'boolean' },
+    showMainText: { control: 'boolean' },
+    showSubText: { control: 'boolean' },
+    showTrailingIcon: { control: 'boolean' },
+    className: { control: 'text' },
+  },
+} satisfies Meta<typeof BtnSecondary>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: { onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole('button')
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
+}
+
+/** 로그아웃, 회원 탈퇴, 예약 취소 등 되돌릴 수 없는 파괴적인 액션. Primary 와 함께 쓰는 보조 버튼이다. */
+export const Destructive: Story = {
+  args: { content: 'destructive' },
+}
+
+/** 눌림은 CSS `:active` 가 처리한다. 이 스토리는 `data-state="pressed"` 로 눌린 모양을 고정해서 보여준다. */
+export const Pressed: Story = {
+  render: (args) => <BtnSecondary {...args} data-state="pressed" />,
+}
+
+/** 비활성 버튼은 클릭이 전달되지 않는다. */
+export const Disabled: Story = {
+  args: { disabled: true, onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole('button')
+    await expect(button).toBeDisabled()
+    await userEvent.click(button)
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
+
+/**
+ * 로딩 표시. 로딩 중에는 버튼을 누를 수 없다 — 클릭(Enter·Space 포함)이 `onClick` 으로 가지 않고 form submit 도 일어나지 않는다.
+ * 네이티브 `disabled` 는 쓰지 않아서 활성 색 그대로 보이고 `aria-busy` 만 붙는다.
+ * 로딩을 표시할 때는 화면 전체 로딩 오버레이를 중복해서 띄우지 않는다.
+ */
+export const Loading: Story = {
+  args: { loading: true, onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole('button')
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await userEvent.click(button)
+    button.focus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
+
+/** 지도·사진 위에 떠 있는 반투명 버튼. 테두리가 없고 배경 블러와 그림자가 붙는다. 웹은 liquid-glass 없이 배경 블러로 근사한다(`liquid-glass=false` variant). */
+export const Floating: Story = {
+  args: { floating: true },
+  decorators: [FloatingBackdrop],
+}
+
+/**
+ * 별도 variant 가 아니다. width 를 hug 로 두고 leading icon 하나만 표시하면 아이콘 버튼처럼 쓸 수 있다.
+ * `show*` 로 나머지 요소를 끄고 `className` 에 폭을 주지 않으면 폭이 min-width(= 높이)에 맞춰져 정사각형이 된다.
+ * 텍스트가 없으니 `aria-label` 로 이름을 준다.
+ */
+export const Hug: Story = {
+  args: { showMainText: false, showSubText: false, showTrailingIcon: false, className: '' },
+  render: (args) => (
+    <div className="flex items-center gap-global-spacing-16">
+      {SIZES.map((size) => (
+        <BtnSecondary key={size} {...args} size={size} aria-label={`sprout ${size}`} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const buttons = within(canvasElement).getAllByRole('button')
+    await expect(buttons).toHaveLength(SIZES.length)
+    for (const button of buttons) {
+      const { width, height } = button.getBoundingClientRect()
+      await expect(width).toBeCloseTo(height, 1)
+    }
+  },
+}
+
+/** Figma 컴포넌트 셋 배치(content × floating 행, state 열)를 그대로 옮긴 비교용 스토리. liquid-glass 는 제외. */
+export const AllStates: Story = {
+  render: (args) => (
+    <div className="flex w-fit flex-col gap-global-spacing-16">
+      {CONTENTS.flatMap((content) =>
+        [false, true].map((floating) => (
+          <div
+            key={`${content}-${floating}`}
+            className={`grid grid-cols-4 gap-global-spacing-16 p-global-spacing-16 ${floating ? 'bg-surface-neutral-default-lowest' : ''}`}
+          >
+            {STATES.map((state) => (
+              <BtnSecondary
+                key={state}
+                {...args}
+                content={content}
+                floating={floating}
+                disabled={state === 'disabled'}
+                loading={state === 'loading'}
+                data-state={state === 'pressed' ? 'pressed' : undefined}
+              />
+            ))}
+          </div>
+        )),
+      )}
+    </div>
+  ),
+}
+
+/**
+ * Figma 의 "색상 모드별 적용 예시" 처럼 8개 모드를 각각 `data-theme` 래퍼로 감싸 content × state 를 보여준다.
+ * 툴바의 Theme 선택과 무관하게 항상 8개 모드가 나온다. 래퍼 배경은 모드를 따라가는 면 토큰이다.
+ */
+export const AllModes: Story = {
+  render: (args) => (
+    <div className="flex w-fit flex-col gap-global-spacing-16">
+      {THEMES.map((theme) => (
+        <section
+          key={theme}
+          data-theme={theme}
+          className="flex flex-col gap-global-spacing-12 bg-surface-neutral-default-base p-global-spacing-16 text-inner-neutral-default-base"
+        >
+          <h3 className="text-style-body-medium-b3">{theme}</h3>
+          <div className="grid grid-cols-4 gap-global-spacing-16">
+            {CONTENTS.flatMap((content) =>
+              STATES.map((state) => (
+                <BtnSecondary
+                  key={`${content}-${state}`}
+                  {...args}
+                  content={content}
+                  disabled={state === 'disabled'}
+                  loading={state === 'loading'}
+                  data-state={state === 'pressed' ? 'pressed' : undefined}
+                />
+              )),
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  ),
+}

@@ -1,0 +1,92 @@
+import { _SkeletonBtn } from '../_SkeletonBtn'
+import type { BtnOutlineContent, BtnOutlineProps } from './types'
+
+const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')
+
+/*
+ * 클래스는 Tailwind 가 소스에서 그대로 찾을 수 있도록 전부 완성된 문자열로 적는다.
+ * 색은 interactive 토큰만 쓴다 (color-token-rule.md §3). btn-outline 은 면 색이 없다 — 눌렸을 때만 면이 생긴다.
+ */
+
+/**
+ * 테두리. Figma 의 선은 안쪽 stroke 라서 버튼 폭에 더해지지 않는다 — CSS border 는 폭을 늘리므로
+ * 레이아웃에 영향이 없는 안쪽 링(inset ring)으로 그린다. `brand` 는 `default` 와 같은 선 토큰을 쓴다.
+ */
+const STROKE: Record<BtnOutlineContent, { base: string; disabled: string }> = {
+  default: {
+    base: 'inset-ring-1 inset-ring-interactive-outline-stroke-default',
+    disabled: 'inset-ring-1 inset-ring-interactive-outline-stroke-disabled',
+  },
+  brand: {
+    base: 'inset-ring-1 inset-ring-interactive-outline-stroke-default',
+    disabled: 'inset-ring-1 inset-ring-interactive-outline-stroke-disabled',
+  },
+  destructive: {
+    base: 'inset-ring-1 inset-ring-interactive-outline-destructive-stroke-default',
+    disabled: 'inset-ring-1 inset-ring-interactive-outline-destructive-stroke-disabled',
+  },
+}
+
+/**
+ * 글자·아이콘·로딩 점. 메인 텍스트와 아이콘은 루트 글자색을 따르고 보조 텍스트만 따로 지정한다.
+ * `brand` 는 메인·보조 모두 브랜드 색 하나다 (`inner/brand`).
+ */
+const INNER: Record<BtnOutlineContent, { main: string; sub: string; disabled: string }> = {
+  default: {
+    main: 'text-interactive-outline-inner-default',
+    sub: 'text-interactive-outline-inner-subtle',
+    disabled: 'text-interactive-outline-inner-disabled',
+  },
+  brand: {
+    main: 'text-interactive-outline-inner-brand',
+    sub: 'text-interactive-outline-inner-brand',
+    disabled: 'text-interactive-outline-inner-disabled',
+  },
+  destructive: {
+    main: 'text-interactive-outline-destructive-inner-default',
+    sub: 'text-interactive-outline-destructive-inner-subtle',
+    disabled: 'text-interactive-outline-destructive-inner-disabled',
+  },
+}
+
+/**
+ * 눌림. 면이 없어서 `state/pressed/on-light` 가 곧 면이 된다 (color-token-rule.md §4).
+ * 세 content 모두 같은 토큰이다 — 눌림 variant 3개를 `get_variable_defs` 로 확인했다.
+ * `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시.
+ */
+const PRESSED = 'enabled:active:bg-state-pressed-on-light data-[state=pressed]:bg-state-pressed-on-light'
+
+export function BtnOutline({
+  content = 'default',
+  size = 'md',
+  elementLayout = 'centered',
+  loading = false,
+  disabled = false,
+  className,
+  ...rest
+}: BtnOutlineProps) {
+  // Figma 의 loading=true variant 는 state=default 에만 있다 — 로딩 중에는 비활성 색을 쓰지 않고 눌림도 보이지 않는다.
+  const dimmed = disabled && !loading
+  const pressable = !disabled && !loading
+  // 로딩 중인 brand 는 Figma 에서 default 글자색을 쓴다 (내용은 숨겨져 로딩 점 색만 남는다).
+  const tone: BtnOutlineContent = loading && content === 'brand' ? 'default' : content
+
+  return (
+    <_SkeletonBtn
+      {...rest}
+      size={size}
+      elementLayout={elementLayout}
+      loading={loading}
+      disabled={disabled}
+      subTextClassName={dimmed ? INNER[content].disabled : INNER[tone].sub}
+      className={cx(
+        dimmed ? STROKE[content].disabled : STROKE[content].base,
+        dimmed ? INNER[content].disabled : INNER[tone].main,
+        pressable && PRESSED,
+        // 로딩 중에는 눌리지 않으므로 pointer 커서를 쓰지 않는다.
+        pressable ? 'cursor-pointer' : disabled && 'cursor-not-allowed',
+        className,
+      )}
+    />
+  )
+}
