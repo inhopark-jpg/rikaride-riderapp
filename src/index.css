@@ -1,4 +1,8 @@
 @import 'tailwindcss';
 
+/* font-family 토큰의 'Pretendard' 를 설치 여부와 무관하게 쓰도록 웹폰트로 싣는다.
+   dynamic-subset 은 화면에 나온 글자 범위만 내려받는다 (굵기당 통파일은 1MB 이상). */
+@import 'pretendard/dist/web/static/pretendard-dynamic-subset.css';
+
 /* 자동 생성된 디자인 토큰. tokens/build-theme.mjs 가 만듭니다 — theme.css 를 직접 고치지 마세요. */
 @import './styles/theme.css';
