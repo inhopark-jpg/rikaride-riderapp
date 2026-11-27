@@ -49,7 +49,7 @@ primitive 는 CSS 변수로 방출되지 않으므로 참조하면 반드시 깨
 
 1. 글자·아이콘 색(`inner/*`, `interactive/*/inner/*`)이 쓰인 요소마다 **배경 스택**을 정한다 — 같은 요소나 가장 가까운 조상의 배경부터 바닥까지.
 2. 스택이 전부 불투명하면 `tokens/design-tokens.json` 의 모드별 값으로 대비를 계산한다. **모든 모드에서** 잰다.
-3. 스택에 반투명 면(`surface` 의 `high`~`highest`, interactive 의 `floating`·`overlay-*`)이 있으면 그 아래까지 합성해서 잰다. 바닥이 코드에서 정해지지 않으면(사진·지도·props 로 받는 배경) 위반으로 단정하지 말고 **확인 대상**으로 적는다 (§8 3-1).
+3. 스택에 반투명 면(`surface` 의 `high`~`highest`, interactive 의 `overlay-*`)이 있으면 그 아래까지 합성해서 잰다. 바닥이 코드에서 정해지지 않으면(사진·지도·props 로 받는 배경) 위반으로 단정하지 말고 **확인 대상**으로 적는다 (§8 3-1).
 4. 권장 기준은 `base` 에서 본문 4.5, 큰 글자·아이콘 3.0. 수치는 반올림하지 않는다(4.47 은 미달). `low`~`lowest` 와 `disabled`·`placeholder` 는 제외한다.
 5. 본문 텍스트가 색 그룹 잉크(`inner/{brand|success|error|warning|info}/*`)이면서 권장 미달이면 `inner/neutral/*` 로 바꾸는 안을 함께 적는다 (§5 4번).
 

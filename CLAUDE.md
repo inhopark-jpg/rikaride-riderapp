@@ -41,15 +41,17 @@ Figma 디자인 시스템을 코드로 옮기는 프로젝트다. **상세 규�
 
 ## 컴포넌트 구조
 
-**1 컴포넌트 = 4 파일.** `src/components/{ComponentName}/` 아래:
+**1 컴포넌트 = 4 파일.** `src/components/{패밀리}/{ComponentName}/` 아래. 패밀리 폴더는 컴포넌트가 사는 Figma 페이지를 따른다 (`component-structure-rule.md` §4) — `Button/`, 여러 패밀리가 쓰는 것은 `Foundations/`:
 
 ```
-Button/
-  Button.tsx           구현
-  Button.stories.tsx   CSF3 스토리
-  types.ts             props 타입
-  index.ts             공개 export
+src/components/Button/BtnPrimary/
+  BtnPrimary.tsx           구현
+  BtnPrimary.stories.tsx   CSF3 스토리
+  types.ts                 props 타입
+  index.ts                 공개 export
 ```
+
+패밀리 폴더에는 묶음 `index.ts` 를 두지 않는다 — 4파일은 컴포넌트 폴더 단위다. 다른 패밀리의 컴포넌트는 `@/components/{패밀리}/{ComponentName}` 로 가져온다.
 
 파일명과 컴포넌트명은 PascalCase 로 일치시킨다. Figma 이름에서 컴포넌트명을 뽑는 규칙은 `design-to-dev-rule.md` 에 있고, 그 결과가 그대로 파일명이 된다.
 

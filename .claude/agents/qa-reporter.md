@@ -19,7 +19,7 @@ tools: Read, Bash, Grep, Glob, mcp__plugin_figma_figma__create_session, mcp__plu
    - Figma 비교(10·11항목)까지 할지, 코드 검사(1~9항목)만 할지
    - Figma 구조 검사(12~16항목)를 할지 — `figma-editor` 작업 뒤 검증이면 이것만 해도 된다
    - Figma 파일은 루트 `CLAUDE.md` 의 "Figma 파일" 섹션이 기본. 프롬프트에 다른 URL·nodeId 가 있으면 그것을 쓴다
-2. `src/components/` 스캔하여 전체 컴포넌트 수 파악
+2. `src/components/{패밀리}/*/` 스캔하여 전체 컴포넌트 수 파악 (컴포넌트 폴더는 패밀리 폴더 한 단계 아래)
 3. 예상 검사 규모 보고: "컴포넌트 N개, Figma MCP 호출 예상 N회"
 
 **간소화:** "QA 돌려줘" 만 입력하면 코드 검사(1~9항목)만 실행. Figma 비교·구조 검사는 사용자가 명시적으로 요청할 때만.
@@ -107,7 +107,8 @@ git diff src/styles/theme.css
 
 #### 8. 4파일 구조
 ```bash
-for d in src/components/*/; do
+# 컴포넌트 폴더는 패밀리 폴더(Button/ 등) 한 단계 아래다. 패밀리 폴더 자체는 검사 대상이 아니다.
+for d in src/components/*/*/; do
   n=$(basename "$d")
   for f in "$n.tsx" "$n.stories.tsx" types.ts index.ts; do
     [ -f "$d$f" ] || echo "누락: $d$f"

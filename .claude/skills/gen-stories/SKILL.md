@@ -31,7 +31,7 @@ description: "컴포넌트 Props를 분석해서 Storybook CSF3 story를 자동 
 
 ## title 규칙
 
-- `src/components/{Name}/` → `Components/{Name}`
+- `src/components/{패밀리}/{Name}/` → `Components/{패밀리}/{Name}` (예: `Button/BtnPrimary` → `Components/Button/BtnPrimary`)
 
 ## 하지 말 것
 
