@@ -31,6 +31,7 @@
  *   typeface-primitive   *방출 안 함*
  *   typeface-semantic    font-family/display            → --font-display
  *                        font-weight/body/bold          → --font-weight-body-bold
+ *                        (값이 regular/medium/bold 같은 이름이면 400/500/700 으로 바꿔 낸다)
  *                        font-size/body/b3              → --text-body-b3
  *                        line-height/body/b3            → --leading-body-b3
  *                                                       + --text-body-b3--line-height (짝 방출)
@@ -38,6 +39,7 @@
  *                        (합성)                          → --shadow-mid: var(...) var(...) ...
  *                        background-blur/uniform/high/blur → --blur-uniform-high
  *                        background-blur/progressive/*  → --blur-progressive-*  (유틸 없음)
+ *                        (background-blur 반경은 Figma 단위라 CSS blur() 의 2배 — calc(값 / 2) 로 낸다)
  *                        liquid-glass/high/glass/frost  → --liquid-glass-high-frost (유틸 없음)
  *
  * effect 가 5필드 + 합성을 둘 다 내는 이유:
@@ -124,8 +126,28 @@ const UTILITY_NAMESPACES = new Set([
   'color', 'opacity', 'spacing', 'radius', 'font', 'font-weight', 'text', 'leading', 'shadow', 'blur',
 ])
 
+/** Figma 의 font-weight 변수 값은 이름("medium")이지만 CSS font-weight 는 숫자만 받는다. */
+const FONT_WEIGHT_NUMBERS = {
+  thin: 100, extralight: 200, ultralight: 200, light: 300, regular: 400, normal: 400,
+  medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, ultrabold: 800, black: 900, heavy: 900,
+}
+
 const warnings = []
 const errors = []
+
+/** Figma 값 → CSS 값 환산. 네임스페이스에 따라 단위·표기가 다른 두 경우만 다룬다. */
+function toCssValue(ns, varName, formatted) {
+  if (ns === 'font-weight' && !/^\d+$/.test(formatted)) {
+    const n = FONT_WEIGHT_NUMBERS[formatted.toLowerCase().replace(/[^a-z]/g, '')]
+    if (n == null) {
+      errors.push(`${varName} 의 값 "${formatted}" 를 CSS font-weight 숫자로 바꿀 수 없습니다 — FONT_WEIGHT_NUMBERS 확인이 필요합니다.`)
+      return formatted
+    }
+    return String(n)
+  }
+  if (ns === 'blur' && /^-?\d+(\.\d+)?px$/.test(formatted)) return `calc(${formatted} / 2)`
+  return formatted
+}
 
 function slug(s) {
   return String(s)
@@ -337,7 +359,7 @@ function main() {
     for (const mode of modeList) {
       const raw = resolveValue(valueForMode(p.token, mode), root, mode, p.collection, pathToVar)
       const formatted = formatValue(raw, p.token.$type)
-      if (formatted != null) byMode.set(mode, formatted)
+      if (formatted != null) byMode.set(mode, toCssValue(p.mapped.ns, p.mapped.varName, formatted))
     }
     vars.set(p.mapped.varName, {
       ...p.mapped,
@@ -422,6 +444,7 @@ function main() {
   }
   for (const [ns, entries] of [...grouped].sort((a, b) => a[0].localeCompare(b[0]))) {
     L.push(`  /* ${ns}${UTILITY_NAMESPACES.has(ns) ? '' : ' — 유틸 없음, var() 로 사용'} */`)
+    if (ns === 'blur') L.push('  /* Figma 배경 블러 반경은 CSS blur() 의 2배 단위라 절반으로 환산한다 */')
     for (const [name, v] of entries.sort((a, b) => a[0].localeCompare(b[0]))) {
       const value = v.byMode.get(v.defaultMode) ?? v.byMode.get(null) ?? [...v.byMode.values()][0]
       if (value != null) L.push(`  ${name}: ${value};`)

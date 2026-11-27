@@ -1,6 +1,6 @@
 {
   "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/TOKENS.md 절차를 따르세요.",
-  "$generatedAt": "2026-11-20T02:47:41.120Z",
+  "$generatedAt": "2026-11-20T05:18:04.082Z",
   "color-primitive": {
     "$extensions": {
       "com.figma.modes": [
@@ -2377,77 +2377,77 @@
       "light-alpha": {
         "0": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0)",
+          "$value": "rgb(246 141 142 / 0)",
           "$extensions": {
             "com.figma.variableId": "VariableID:7:16"
           }
         },
         "50": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.05)",
+          "$value": "rgb(246 141 142 / 0.05)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2239"
           }
         },
         "100": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.1)",
+          "$value": "rgb(246 141 142 / 0.1)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2241"
           }
         },
         "200": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.2)",
+          "$value": "rgb(246 141 142 / 0.2)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2182"
           }
         },
         "300": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.3)",
+          "$value": "rgb(246 141 142 / 0.3)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2042"
           }
         },
         "400": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.4)",
+          "$value": "rgb(246 141 142 / 0.4)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2242"
           }
         },
         "500": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.5)",
+          "$value": "rgb(246 141 142 / 0.5)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2194"
           }
         },
         "600": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.6)",
+          "$value": "rgb(246 141 142 / 0.6)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2050"
           }
         },
         "700": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.7)",
+          "$value": "rgb(246 141 142 / 0.7)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2188"
           }
         },
         "800": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.8)",
+          "$value": "rgb(246 141 142 / 0.8)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2183"
           }
         },
         "900": {
           "$type": "color",
-          "$value": "rgb(251 167 168 / 0.9)",
+          "$value": "rgb(246 141 142 / 0.9)",
           "$extensions": {
             "com.figma.variableId": "VariableID:2:2352"
           }
@@ -5972,7 +5972,7 @@
               }
             }
           },
-          "floating": {
+          "overlay-light": {
             "$type": "color",
             "$value": "{color-primitive.neutral.dark-alpha.700}",
             "$description": "상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)의 반투명 배경 색상 토큰입니다. background-blur 효과가 적용된 플로팅 버튼이나, 지도 위 마커·툴팁 등 반투명 오버레이가 필요한 경우에 적용됩니다.",
@@ -6178,7 +6178,7 @@
               }
             }
           },
-          "floating": {
+          "overlay-light": {
             "$type": "color",
             "$value": "{color-primitive.error-red.main-alpha.800}",
             "$description": "상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)에 background-blur등 효과를 적용하기 위한 배경 색상 토큰입니다.",
@@ -6292,7 +6292,7 @@
               }
             }
           },
-          "floating": {
+          "overlay-light": {
             "$type": "color",
             "$value": "{color-primitive.neutral.light-alpha.600}",
             "$description": "상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)에 background-blur등 효과를 적용하기 위한 배경 색상 토큰입니다.",
@@ -6480,7 +6480,7 @@
               }
             }
           },
-          "floating": {
+          "overlay-light": {
             "$type": "color",
             "$value": "{color-primitive.neutral.light-alpha.600}",
             "$description": "상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)에 background-blur등 효과를 적용하기 위한 배경 색상 토큰입니다.",
@@ -6934,7 +6934,7 @@
       },
       "ghost": {
         "surface": {
-          "floating": {
+          "overlay-light": {
             "$type": "color",
             "$value": "{color-primitive.neutral.light-alpha.600}",
             "$description": "상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)에 background-blur등 효과를 적용하기 위한 배경 색상 토큰입니다. 또한 Ghost 버튼의 경우, 부모 요소 배경 위에 흰색을 연하게 덮기 위한 용도로도  적용됩니다.",
@@ -7194,7 +7194,7 @@
               }
             }
           },
-          "floating": {
+          "overlay-light": {
             "$type": "color",
             "$value": "{color-primitive.neutral.light-alpha.500}",
             "$description": "상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)에 background-blur등 효과를 적용하기 위한 배경 색상 토큰입니다. 또한 Ghost 버튼의 경우, 부모 요소 배경 위에 흰색을 연하게 덮기 위한 용도로도 적용됩니다.",
