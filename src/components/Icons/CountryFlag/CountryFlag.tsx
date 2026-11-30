@@ -12,9 +12,11 @@ const FILES = import.meta.glob<string>('../../../assets/icons/flags/*.svg', { qu
 /*
  * 토큰에 묶인 depth-1 레이어 두 개 (icons-build.mjs 가 국기마다 정확히 하나씩 있는지 확인한다).
  * 파일의 fill 값은 Figma 가 라이트 모드로 굳힌 것이라, 모드를 따라가도록 토큰 변수로 바꾼다.
+ * 바깥 선의 `fill-opacity="0.1"` 은 토큰 색 자체의 투명도(10%)를 Figma 가 따로 적은 것이다. 토큰이 이미 투명도를
+ * 갖고 있으므로 지운다 — 남기면 0.1 × 0.1 = 1% 로 그려진다.
  */
 const FRAME = /(<\/mask>\n<path d="[^"]*") fill="[^"]*"\/>/
-const STROKE = /(<path d="[^"]*") fill="[^"]*"( fill-opacity="0\.1" mask=)/
+const STROKE = /(<path d="[^"]*") fill="[^"]*" fill-opacity="0\.1"( mask=)/
 
 interface Painted {
   attrs: Record<string, string>
@@ -24,16 +26,16 @@ interface Painted {
 const painted = new Map<CountryCode, Painted>()
 const loading = new Map<CountryCode, Promise<void>>()
 
-/** 크기 — 내보낸 SVG 는 높이가 올림되어 있다(예: 11.625 → 12). viewBox 를 컴포넌트 크기로 맞춰 아래 빈 줄을 잘라 낸다. */
+/** Figma 컴포넌트 크기 (16×16 정사각형 — 국기는 그 안에 세로 가운데). 내려받기 전 빈 svg 의 자리 잡기에 쓴다. */
 function box(code: CountryCode) {
   const { w, h } = COUNTRY_FLAG_SIZES[code]
   return { width: String(w), height: String(h), viewBox: `0 0 ${w} ${h}` }
 }
 
-function paint(code: CountryCode, raw: string): Painted {
+function paint(raw: string): Painted {
   const { attrs, inner } = parseSvg(raw)
   return {
-    attrs: { ...attrs, ...box(code) },
+    attrs,
     inner: inner
       .replace(FRAME, '$1 style="fill:var(--color-inner-neutral-default-base)"/>')
       .replace(STROKE, '$1 style="fill:var(--color-stroke-neutral-default-lowest)"$2'),
@@ -47,7 +49,7 @@ function load(code: CountryCode): Promise<void> {
     const file = FILES[`../../../assets/icons/flags/${code}.svg`]
     if (file == null) throw new Error(`CountryFlag: "${code}" 파일이 없습니다 — npm run icons:build`)
     task = file().then((raw) => {
-      painted.set(code, paint(code, raw))
+      painted.set(code, paint(raw))
     })
     loading.set(code, task)
   }

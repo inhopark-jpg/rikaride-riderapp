@@ -27,6 +27,8 @@ async function expectFlag(svg: SVGSVGElement) {
   await expect(box.height).toBeCloseTo(COUNTRY_FLAG_SIZES[code].h, 1)
   const stroke = svg.querySelector<SVGPathElement>('path[mask]')!
   await expect(getComputedStyle(stroke).fill).toBe(resolveColor(svg, 'var(--color-stroke-neutral-default-lowest)'))
+  // 투명도는 토큰 색에 들어 있다 — 추가 투명도가 붙으면 0.1 × 0.1 로 거의 안 보인다
+  await expect(getComputedStyle(stroke).fillOpacity).toBe('1')
   // mask 참조가 같은 svg 안의 mask 를 가리키는지 (id 접두어)
   const ref = stroke.getAttribute('mask')!.match(/url\(#(.+)\)/)![1]
   await expect(svg.querySelector(`mask[id="${ref}"]`)).not.toBeNull()

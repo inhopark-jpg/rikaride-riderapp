@@ -8,9 +8,9 @@ export type { CountryCode }
  *
  * 파일에서 토큰에 묶인 두 레이어만 코드가 모드를 따라가게 칠한다 (Figma depth-1 프레임):
  * - 면 `inner/neutral/default/base` (국기 그림 아래에 깔려 거의 보이지 않는다)
- * - 바깥 선 `stroke/neutral/default/lowest` (페인트 투명도 0.1 은 파일 값 그대로)
+ * - 바깥 선 `stroke/neutral/default/lowest` (10% 투명한 색 — 투명도는 토큰 값에 들어 있다)
  *
- * 크기는 Figma 컴포넌트 크기(가로 16, 세로 국기마다 다름)이고, icon-wrap 안에서는 높이를 채운다.
+ * 크기는 Figma 컴포넌트 크기 16×16 정사각형이고(국기는 그 안에 세로 가운데, 사방 1px 여백), icon-wrap 안에서는 높이를 채운다.
  *
  * 국기 파일은 그 국기를 처음 그릴 때 내려받는다. 받는 동안은 같은 크기의 빈 svg 가 자리를 잡는다.
  */

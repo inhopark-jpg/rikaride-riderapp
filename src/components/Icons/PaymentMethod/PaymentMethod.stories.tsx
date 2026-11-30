@@ -16,16 +16,16 @@ function resolveColor(scope: Element, value: string) {
   return color
 }
 
-/** 면이 `surface/neutral/inverse/high` × 0.1, 로고 PNG 가 manifest 자리에 실제로 불러와졌는지. */
+/** 면이 `surface/neutral/inverse/high`(투명도는 토큰 값 그대로, 추가 투명도 없음), 로고 PNG 가 manifest 자리에 실제로 불러와졌는지. */
 async function expectMethod(svg: SVGSVGElement) {
   const type = svg.dataset.paymentMethod as keyof typeof PAYMENT_METHODS
-  const { size, frame, logo } = PAYMENT_METHODS[type]
+  const { size, logo } = PAYMENT_METHODS[type]
   const box = svg.getBoundingClientRect()
   await expect(box.width).toBe(size.w)
   await expect(box.height).toBe(size.h)
   const rect = svg.querySelector('rect')!
   await expect(getComputedStyle(rect).fill).toBe(resolveColor(svg, 'var(--color-surface-neutral-inverse-high)'))
-  await expect(Number(rect.getAttribute('fill-opacity'))).toBe(frame.opacity)
+  await expect(getComputedStyle(rect).fillOpacity).toBe('1')
   const image = svg.querySelector('image')!
   await expect(Number(image.getAttribute('width'))).toBe(logo.w)
   // 로고 PNG 가 실제로 내려받아지는지 (경로가 틀리면 404)

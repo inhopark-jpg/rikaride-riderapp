@@ -4,6 +4,8 @@ import { expect } from '@storybook/test'
 import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { THEMES } from '../../../../.storybook/story-helpers'
+import { CountryFlag } from '@/components/Icons/CountryFlag'
+import { Glyph } from '@/components/Icons/Glyph'
 import { ContainedIcon } from './ContainedIcon'
 import type { ContainedIconType } from './types'
 
@@ -98,5 +100,29 @@ export const AllModes: Story = {
     const sections = canvasElement.querySelectorAll<HTMLElement>('section[data-theme]')
     await expect(sections.length).toBe(THEMES.length)
     for (const section of sections) await expectSkins(section)
+  },
+}
+
+/**
+ * 좁은 글리프(chevron)·국기·정사각형 글리프를 넣어도 컨테이너는 `size-48` 정사각형이다
+ * (Figma: 너비 `size/size-48` 고정, 높이는 고정 비율로 너비를 따름).
+ */
+export const IconShapes: Story = {
+  render: (args) => (
+    <div className="flex gap-global-spacing-16">
+      <ContainedIcon {...args} icon={<Glyph name="chevron-left" />} data-shape="narrow" />
+      <ContainedIcon {...args} icon={<CountryFlag countryCode="KR" />} data-shape="flag" />
+      <ContainedIcon {...args} icon={<Glyph name="sprout" />} data-shape="square" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const items = canvasElement.querySelectorAll<HTMLElement>('[data-shape]')
+    await expect(items.length).toBe(3)
+    const size = parseFloat(getComputedStyle(items[0]).getPropertyValue('--spacing-size-48'))
+    for (const item of items) {
+      const box = item.getBoundingClientRect()
+      await expect(box.width).toBeCloseTo(size, 1)
+      await expect(box.height).toBeCloseTo(size, 1)
+    }
   },
 }

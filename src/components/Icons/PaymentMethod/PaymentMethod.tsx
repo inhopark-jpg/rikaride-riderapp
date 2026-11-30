@@ -23,7 +23,6 @@ export function PaymentMethod({ type = 'VISA', ...rest }: PaymentMethodProps) {
         width={frame.w}
         height={frame.h}
         rx={frame.r}
-        fillOpacity={frame.opacity}
         className="fill-surface-neutral-inverse-high"
       />
       <image
