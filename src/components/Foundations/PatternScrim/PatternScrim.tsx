@@ -27,7 +27,7 @@ export function PatternScrim({ loading = false, className, ...rest }: PatternScr
         className,
       )}
     >
-      {loading && <_PatternLoadingDotsLottie className="text-inner-neutral-fixed-pale-base" />}
+      {loading && <_PatternLoadingDotsLottie className="w-size-48 text-inner-neutral-fixed-pale-base" />}
     </div>
   )
 }

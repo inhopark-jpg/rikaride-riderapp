@@ -84,6 +84,9 @@ export const Loading: Story = {
     await expect(scrim.getAttribute('aria-busy')).toBe('true')
     const dots = scrim.querySelector<HTMLElement>('[data-slot="loading-dots"]')!
     await waitFor(() => expect(dots.querySelector('svg path')).not.toBeNull())
+    // Figma 인스턴스와 같이 너비 `size/size-48`, 높이는 원본 비율
+    await expect(dots.getBoundingClientRect().width).toBeCloseTo(parseFloat(getComputedStyle(dots).getPropertyValue('--spacing-size-48')), 1)
+    await expect(dots.getBoundingClientRect().height).toBeGreaterThan(0)
     await expect(getComputedStyle(dots).color).toBe(resolveColor(scrim, 'var(--color-inner-neutral-fixed-pale-base)'))
   },
 }

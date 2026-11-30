@@ -16,6 +16,8 @@ const meta = {
       url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=169-3275',
     },
   },
+  // 크기는 쓰는 쪽이 정한다 — 스토리는 버튼 안과 같은 높이 `size-16` 으로 보여준다
+  args: { className: 'h-size-16' },
   argTypes: {
     className: { control: 'text' },
   },

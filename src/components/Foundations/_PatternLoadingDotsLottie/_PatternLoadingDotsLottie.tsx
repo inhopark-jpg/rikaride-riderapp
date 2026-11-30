@@ -6,7 +6,7 @@ import type { PatternLoadingDotsLottieProps } from './types'
 
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')
 
-/** 폭은 Lottie 원본(w × h)의 비율을 따른다. 높이만 토큰으로 정한다. */
+/** 가로세로 비율은 Lottie 원본(w × h) 그대로 고정이다. 크기는 쓰는 쪽이 너비나 높이 토큰 하나로 정한다 (Figma 인스턴스와 같다). */
 const ASPECT_RATIO = `${loadingDots.w} / ${loadingDots.h}`
 
 export function _PatternLoadingDotsLottie({ className, style, ...rest }: PatternLoadingDotsLottieProps) {
@@ -35,7 +35,7 @@ export function _PatternLoadingDotsLottie({ className, style, ...rest }: Pattern
       {...rest}
       ref={containerRef}
       // Lottie 가 path 에 박아 둔 fill 속성보다 CSS 가 우선한다 — 점 색은 부모 글자색을 따른다.
-      className={cx('block h-size-16 **:fill-current', className)}
+      className={cx('block **:fill-current', className)}
       style={{ aspectRatio: ASPECT_RATIO, ...style }}
     />
   )

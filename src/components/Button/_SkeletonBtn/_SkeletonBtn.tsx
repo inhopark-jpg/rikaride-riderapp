@@ -121,7 +121,7 @@ export function _SkeletonBtn({
         )}
       </span>
       {loading && (
-        <_PatternLoadingDotsLottie className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+        <_PatternLoadingDotsLottie className="absolute top-1/2 left-1/2 h-size-16 -translate-x-1/2 -translate-y-1/2" />
       )}
     </button>
   )
