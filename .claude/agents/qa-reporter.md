@@ -92,7 +92,7 @@ grep -oE '^\s+--[a-z0-9-]+' src/styles/theme.css | tr -d ' ' | sort -u > /tmp/th
 # 코드의 var(...) 참조
 grep -rnoE 'var\(--[a-z0-9-]+\)' src --include='*.tsx' --include='*.ts'
 ```
-theme.css 에 없는 변수를 참조하는 라인을 찾는다.
+theme.css 에 없는 변수를 참조하는 라인을 찾는다. 루트 `CLAUDE.md` 토큰 규칙 「함께 허용」의 로컬 변수 목록은 제외한다 (theme.css 에 없는 게 정상).
 
 #### 6. primitive 참조
 ```bash

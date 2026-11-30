@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { _SkeletonBtn } from '../_SkeletonBtn'
 import type { BtnGhostContent, BtnGhostOverlay, BtnGhostProps } from './types'
 
@@ -50,12 +51,32 @@ const INNER: Record<BtnGhostContent, { main: string; sub: string; disabled: stri
 
 /**
  * 눌림 (color-token-rule.md §4). `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시.
- * - 면이 없을 때(`overlay=none`): `state/pressed/on-dark` 가 곧 면이 된다. 세 content 모두 같다 — 눌림 variant 를
- *   `get_variable_defs` 로 확인했다. (on-dark 는 "반대 톤 면 위" 이름이라 면이 없는 버튼에 쓰는 것이 맞는지는 확인이 필요하다.)
+ * - 면이 없을 때(`overlay=none`): 면은 그대로 없고, **글자·아이콘 색 위에** `state/pressed/on-dark` 를 한 겹 덧칠한다
+ *   (Figma: 메인·보조 텍스트와 아이콘 positive 의 fill 스택 = 위 눌림색, 아래 글자색. content 3종 모두 같다).
+ *   - 글자: 위 눌림색·아래 글자색(`currentColor`) 두 겹을 background-image 로 깔고 글자 모양으로 오린다(background-clip: text).
+ *   - 아이콘: Glyph 의 positive 덧칠 레이어 색 `--glyph-positive-overlay` 를 눌림색으로 바꾼다.
  * - 면이 있을 때(`default`·`light`·`brand`, 떠 있는 버튼 포함): 면 위에 `state/pressed/on-light` 를 한 겹 덧칠한다.
- *   Figma 의 fill 스택(위: 눌림색, 아래: 면)과 같게 background-image 로 깔아서 글자 아래에 놓인다.
+ *   Figma 의 fill 스택(위: 눌림색, 아래: 면)과 같게 background-image 로 깔아서 글자 아래에 놓인다. 글자는 그대로다.
+ *
+ * 대괄호 속성(`[--glyph-positive-overlay:…]`, `[-webkit-text-fill-color:transparent]`)은 값이 토큰 var()·키워드뿐이라
+ * CLAUDE.md 토큰 규칙 「함께 허용」에 해당한다. `--glyph-positive-overlay`·`--pressed-ink` 는 같은 절의 로컬 변수다.
  */
-const PRESSED_ON_NONE = 'enabled:active:bg-state-pressed-on-dark data-[state=pressed]:bg-state-pressed-on-dark'
+const PRESSED_ON_NONE =
+  'enabled:active:[--glyph-positive-overlay:var(--color-state-pressed-on-dark)] ' +
+  'enabled:active:**:data-[slot=main-text]:bg-(image:--pressed-ink) enabled:active:**:data-[slot=main-text]:bg-clip-text enabled:active:**:data-[slot=main-text]:[-webkit-text-fill-color:transparent] ' +
+  'enabled:active:**:data-[slot=sub-text]:bg-(image:--pressed-ink) enabled:active:**:data-[slot=sub-text]:bg-clip-text enabled:active:**:data-[slot=sub-text]:[-webkit-text-fill-color:transparent] ' +
+  'data-[state=pressed]:[--glyph-positive-overlay:var(--color-state-pressed-on-dark)] ' +
+  'data-[state=pressed]:**:data-[slot=main-text]:bg-(image:--pressed-ink) data-[state=pressed]:**:data-[slot=main-text]:bg-clip-text data-[state=pressed]:**:data-[slot=main-text]:[-webkit-text-fill-color:transparent] ' +
+  'data-[state=pressed]:**:data-[slot=sub-text]:bg-(image:--pressed-ink) data-[state=pressed]:**:data-[slot=sub-text]:bg-clip-text data-[state=pressed]:**:data-[slot=sub-text]:[-webkit-text-fill-color:transparent]'
+
+/**
+ * 글자에 깔 두 겹 (위: 눌림색, 아래: 그 글자의 원래 색). `--glyph-positive-overlay` 는 눌렸을 때만 버튼에 정의되므로
+ * 평소에는 이 값이 무효가 되어 아무것도 그리지 않는다. `currentColor` 는 쓰는 자리(메인·보조 텍스트)의 글자색으로 풀린다.
+ */
+const PRESSED_INK = {
+  '--pressed-ink':
+    'linear-gradient(var(--glyph-positive-overlay), var(--glyph-positive-overlay)), linear-gradient(currentColor, currentColor)',
+} as CSSProperties
 const PRESSED_ON_SURFACE =
   'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
   'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
@@ -79,6 +100,7 @@ export function BtnGhost({
   loading = false,
   disabled = false,
   className,
+  style,
   ...rest
 }: BtnGhostProps) {
   // Figma 의 loading=true variant 는 state=default 에만 있다 — 로딩 중에는 비활성 색을 쓰지 않고 눌림도 보이지 않는다.
@@ -97,6 +119,7 @@ export function BtnGhost({
       elementLayout={elementLayout}
       loading={loading}
       disabled={disabled}
+      style={pressable && !surface ? { ...PRESSED_INK, ...style } : style}
       subTextClassName={dimmed ? INNER[content].disabled : INNER[tone].sub}
       className={cx(
         surface,

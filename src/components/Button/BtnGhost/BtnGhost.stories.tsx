@@ -93,12 +93,48 @@ export const Destructive: Story = {
   args: { content: 'destructive' },
 }
 
+/** 같은 범위 안에서 CSS 색 표현을 계산된 색으로 풀어 본다. */
+function resolveColor(scope: Element, value: string) {
+  const probe = document.createElement('span')
+  probe.style.color = value
+  scope.appendChild(probe)
+  const color = getComputedStyle(probe).color
+  probe.remove()
+  return color
+}
+
 /**
- * 눌림은 CSS `:active` 가 처리한다. 이 스토리는 `data-state="pressed"` 로 눌린 모양을 고정해서 보여준다.
- * 면이 없는 기본(`overlay=none`) 상태의 눌림은 Figma 토큰(`state/pressed/on-dark`)이 흰색 20% 라서 밝은 배경에서는 거의 보이지 않는다.
+ * 눌림은 CSS `:active` 가 처리한다. 이 스토리는 `data-state="pressed"` 로 눌린 모양을 고정해서 보여준다 (왼쪽 기본, 오른쪽 눌림).
+ * 면이 없는(`overlay=none`) 버튼은 면 대신 글자·아이콘 위에 `state/pressed/on-dark`(흰색 20%)를 덧칠해 글자가 연해진다.
  */
 export const Pressed: Story = {
-  render: (args) => <BtnGhost {...args} data-state="pressed" />,
+  render: (args) => (
+    <div className="flex gap-global-spacing-16">
+      <BtnGhost {...args} data-check="default" />
+      <BtnGhost {...args} data-state="pressed" data-check="pressed" />
+    </div>
+  ),
+  play: async ({ canvasElement, args }) => {
+    if ((args.overlay ?? 'none') !== 'none' || args.floating) return
+    const overlay = resolveColor(canvasElement, 'var(--color-state-pressed-on-dark)')
+    for (const which of ['default', 'pressed'] as const) {
+      const button = canvasElement.querySelector<HTMLElement>(`[data-check="${which}"]`)!
+      const main = button.querySelector<HTMLElement>('[data-slot="main-text"]')!
+      // 아이콘: positive 덧칠 복사본(id 없는 두 번째 positive 모양)의 색
+      const copy = button.querySelector<SVGElement>('[data-glyph] [style*="--glyph-positive-overlay"]')!
+      // 면에는 아무것도 깔리지 않는다
+      await expect(getComputedStyle(button).backgroundImage).toBe('none')
+      if (which === 'pressed') {
+        await expect(getComputedStyle(main).backgroundImage).toContain('linear-gradient')
+        // 두 겹이라 값도 겹마다 하나씩 (`text, text`)
+        await expect(getComputedStyle(main).backgroundClip).toMatch(/^text(, text)*$/)
+        await expect(getComputedStyle(copy).fill).toBe(overlay)
+      } else {
+        await expect(getComputedStyle(main).backgroundImage).toBe('none')
+        await expect(getComputedStyle(copy).fill).toBe('rgba(0, 0, 0, 0)')
+      }
+    }
+  },
 }
 
 /** 비활성 버튼은 클릭이 전달되지 않는다. */

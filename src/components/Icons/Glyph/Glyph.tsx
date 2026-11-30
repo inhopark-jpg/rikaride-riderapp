@@ -26,10 +26,21 @@ const PAINT = {
 
 const LAYER = /<path id="(positive|negative)"[^>]*\/>|<g id="(positive|negative)">[\s\S]*?<\/g>/g
 
+/*
+ * positive 위에 같은 모양을 한 장 더 얹는다 — Figma 에서 positive fill 위에 색을 한 겹 더 쌓는 것과 같다
+ * (예: btn-ghost 눌림의 `state/pressed/on-dark`). 색은 `--glyph-positive-overlay`, 없으면 투명이라 보이지 않는다.
+ * 복사본에는 id 를 남기지 않는다 (같은 id 가 둘이 되지 않게).
+ */
+const OVERLAY = 'var(--glyph-positive-overlay, transparent)'
+
 function paint(inner: string): string {
-  return inner.replace(LAYER, (block, a?: keyof typeof PAINT, b?: keyof typeof PAINT) =>
-    block.replace(/ fill="[^"]*"/g, ` style="fill:${PAINT[(a ?? b)!]}"`),
-  )
+  return inner.replace(LAYER, (block, a?: keyof typeof PAINT, b?: keyof typeof PAINT) => {
+    const layer = (a ?? b)!
+    const painted = block.replace(/ fill="[^"]*"/g, ` style="fill:${PAINT[layer]}"`)
+    if (layer !== 'positive') return painted
+    const overlay = block.replace(/ id="[^"]*"/g, '').replace(/ fill="[^"]*"/g, ` style="fill:${OVERLAY}"`)
+    return painted + overlay
+  })
 }
 
 const painted = new Map<GlyphName, { attrs: Record<string, string>; inner: string }>()

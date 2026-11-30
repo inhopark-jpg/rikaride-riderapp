@@ -33,7 +33,7 @@ grep -oE '^\s+--[a-z0-9-]+' src/styles/theme.css | tr -d ' ' | sort -u   # 존�
 grep -rnoE 'var\(--[a-z0-9-]+\)' src --include='*.tsx' --include='*.ts'  # 코드가 쓰는 변수
 ```
 
-`var()` 참조는 위 목록과 기계적으로 대조할 수 있다. 유틸 클래스는 `bg-`/`text-`/`p-` 등 접두사를 떼고 네임스페이스를 붙여 역매핑해서 확인한다 (변환 규칙은 `tokens/build-theme.mjs` 상단 주석).
+`var()` 참조는 위 목록과 기계적으로 대조할 수 있다. 루트 `CLAUDE.md` 토큰 규칙 「함께 허용」의 로컬 변수 목록(컴포넌트끼리 토큰 값을 넘기는 변수)은 theme.css 에 없는 게 정상이므로 제외한다. 값이 토큰 `var()`·키워드뿐인 대괄호 속성(`[--x:var(--color-…)]`)도 같은 절에 따라 위반이 아니다. 유틸 클래스는 `bg-`/`text-`/`p-` 등 접두사를 떼고 네임스페이스를 붙여 역매핑해서 확인한다 (변환 규칙은 `tokens/build-theme.mjs` 상단 주석).
 
 ### 3. primitive 토큰 참조
 

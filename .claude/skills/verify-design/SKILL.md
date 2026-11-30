@@ -29,7 +29,7 @@ grep -oE '^\s+--[a-z0-9-]+' src/styles/theme.css | tr -d ' ' | sort -u   # 존�
 grep -rnoE 'var\(--[a-z0-9-]+\)' src --include='*.tsx' --include='*.ts'  # 코드가 쓰는 변수
 ```
 
-두 목록을 대조해서 theme.css 에 없는 참조를 잡는다.
+두 목록을 대조해서 theme.css 에 없는 참조를 잡는다. 루트 `CLAUDE.md` 토큰 규칙 「함께 허용」의 로컬 변수 목록은 제외한다 (theme.css 에 없는 게 정상). 값이 토큰 `var()`·키워드뿐인 대괄호 속성도 같은 절에 따라 위반이 아니다.
 
 ### 3. Primitive 토큰 참조
 

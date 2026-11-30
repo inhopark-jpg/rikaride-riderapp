@@ -30,6 +30,11 @@ Figma 디자인 시스템을 코드로 옮기는 프로젝트다. **상세 규�
 
 유틸이 없는 토큰(`liquid-glass`, `background-blur/progressive`)은 2번으로 쓴다.
 
+함께 허용 (금지 목록의 "대괄호 임의값"·"없는 변수 참조"로 보지 않는다):
+
+- 값이 토큰 `var()` 또는 CSS 키워드뿐인 대괄호 속성 — `[--glyph-positive-overlay:var(--color-state-pressed-on-dark)]`, `[-webkit-text-fill-color:transparent]`. 숫자·색 값이 들어가면 금지
+- 컴포넌트끼리 토큰 값을 넘기는 로컬 변수 — `--glyph-negative`, `--glyph-positive-overlay`, `--pressed-ink`. theme.css 에 없는 게 정상이고, 값에는 토큰 `var()` 만 넣는다. 새로 만들면 이 목록에 추가한다
+
 금지:
 
 - `#hex`, `rgb()`, `oklch()` 리터럴
