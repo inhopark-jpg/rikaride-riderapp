@@ -1,6 +1,8 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { SproutIcon } from '../../../../.storybook/story-helpers'
+import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
+import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { _SkeletonContainedIcon } from './_SkeletonContainedIcon'
 
 /**
@@ -11,6 +13,8 @@ const PLACEHOLDER_SKIN = 'bg-surface-neutral-default-base text-inner-neutral-def
 
 const meta = {
   title: 'Components/Icons/_SkeletonContainedIcon',
+  // 빌딩블록 — 앱 개발자가 직접 쓰지 않으므로 사이드바·문서에서 뺀다. 스토리와 play 검사는 그대로 남는다 (태그를 지우면 다시 보인다)
+  tags: ['!dev', '!autodocs'],
   component: _SkeletonContainedIcon,
   parameters: {
     layout: 'padded',
@@ -20,14 +24,16 @@ const meta = {
     },
   },
   args: {
-    icon: <SproutIcon />,
+    ...iconPickerArgs,
+    icon: null,
     className: PLACEHOLDER_SKIN,
   },
   argTypes: {
-    icon: { control: false },
+    ...iconPickerArgTypes,
     className: { control: 'text' },
   },
   decorators: [
+    withIconPicker,
     // 자리표시 면이 흰색이라 스토리 배경과 구분되도록 한 단계 물러난 면 위에 둔다.
     (Story) => (
       <div className="w-fit bg-surface-neutral-default-lowest p-global-spacing-16">
@@ -35,7 +41,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof _SkeletonContainedIcon>
+} satisfies Meta<ComponentProps<typeof _SkeletonContainedIcon> & IconPickerArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

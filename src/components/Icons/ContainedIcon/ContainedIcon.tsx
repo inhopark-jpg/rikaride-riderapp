@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { _SkeletonContainedIcon } from '../_SkeletonContainedIcon'
 import type { ContainedIconProps, ContainedIconType } from './types'
 
@@ -6,11 +7,6 @@ const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(
 /*
  * 클래스는 Tailwind 가 소스에서 그대로 찾을 수 있도록 전부 완성된 문자열로 적는다.
  * 정적 요소라 interactive 가 아니라 surface·inner 를 쓴다 (color-token-rule.md §3 「최상위 선택」).
- *
- * 아이콘 negative 레이어(color-token-rule.md §6)는 아직 구현하지 않는다 — 글리프 작업 때 구현.
- * Figma 바인딩: negative = 면과 같은 `surface/{type}/default/higher`.
- * 참고: 면이 반투명(`higher`)이므로 §6 은 같은 그룹·맥락의 불투명 면 `surface/{type}/default/base` 를 가리킨다.
- * 글리프 작업 때 어느 쪽으로 할지 디자이너 확인이 필요하다.
  */
 
 /** 면(`surface/{type}/default/higher`)과 아이콘 positive(`inner/{type}/default/base` — `currentColor` 로 전달). */
@@ -22,6 +18,24 @@ const SKIN: Record<ContainedIconType, string> = {
   error: 'bg-surface-error-default-higher text-inner-error-default-base',
 }
 
-export function ContainedIcon({ type = 'brand', className, ...rest }: ContainedIconProps) {
-  return <_SkeletonContainedIcon {...rest} className={cx(SKIN[type], className)} />
+/**
+ * 아이콘 negative 레이어(color-token-rule.md §6) — 면이 반투명(`higher`)이라 같은 그룹·맥락의 불투명 면
+ * `surface/{type}/default/base` 를 `--glyph-negative` 로 넘긴다 (Glyph 가 이 변수로 negative 를 칠한다).
+ */
+const NEGATIVE: Record<ContainedIconType, string> = {
+  brand: 'var(--color-surface-brand-default-base)',
+  info: 'var(--color-surface-info-default-base)',
+  success: 'var(--color-surface-success-default-base)',
+  warning: 'var(--color-surface-warning-default-base)',
+  error: 'var(--color-surface-error-default-base)',
+}
+
+export function ContainedIcon({ type = 'brand', className, style, ...rest }: ContainedIconProps) {
+  return (
+    <_SkeletonContainedIcon
+      {...rest}
+      className={cx(SKIN[type], className)}
+      style={{ '--glyph-negative': NEGATIVE[type], ...style } as CSSProperties}
+    />
+  )
 }

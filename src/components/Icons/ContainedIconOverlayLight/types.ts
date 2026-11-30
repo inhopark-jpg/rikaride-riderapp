@@ -12,6 +12,6 @@ export type ContainedIconOverlayLightType = 'brand' | 'info' | 'success' | 'warn
 export interface ContainedIconOverlayLightProps extends Omit<SkeletonContainedIconProps, 'icon'> {
   /** 아이콘 색 그룹. */
   type?: ContainedIconOverlayLightType
-  /** 아이콘 글리프. 스켈레톤의 `icon` 을 그대로 노출한다 (Figma 중첩 `icon-frame-standalone` 의 `icon`). */
+  /** 넣을 아이콘 — 보통 `<Glyph name="…" />`. 스켈레톤의 `icon` 을 그대로 노출한다 (Figma 중첩 `icon-frame-standalone` 의 `icon`). */
   icon: SkeletonContainedIconProps['icon']
 }

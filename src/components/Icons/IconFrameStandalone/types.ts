@@ -23,7 +23,10 @@ export type IconFrameStandaloneSize =
  * 색은 갖지 않는다 — 아이콘은 `currentColor` 를 따른다.
  */
 export interface IconFrameStandaloneProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
-  /** 아이콘 글리프 (Figma instance swap 속성 `icon`). icon-wrap 크기를 채우고 색은 `currentColor` 를 따른다. */
+  /**
+   * 넣을 아이콘 (Figma instance swap 속성 `icon`). `<Glyph name="…" />` 가 기본이고, Figma `icon` 교체 목록의 `<CountryFlag />`·`<SocialMediaIcons />`·`<PaymentMethod />`·`<MichelinStar />`·`<MichelinBadge />`·`<BibGourmand />` 도 넣을 수 있다.
+   * icon-wrap 높이를 채우고 색은 `currentColor` 를 따른다.
+   */
   icon: ReactNode
   /**
    * 배치 문맥(버튼 크기, 화면 밀도)에 맞춰 고른다.

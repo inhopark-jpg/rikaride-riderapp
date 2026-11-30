@@ -1,6 +1,9 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { SproutIcon, THEMES } from '../../../../.storybook/story-helpers'
+import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
+import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
+import { THEMES } from '../../../../.storybook/story-helpers'
 import { ContainedIconOverlayDark } from './ContainedIconOverlayDark'
 import type { ContainedIconOverlayDarkType } from './types'
 
@@ -40,15 +43,17 @@ const meta = {
       url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=2075-15918',
     },
   },
+  decorators: [withIconPicker],
   args: {
     type: 'brand',
-    icon: <SproutIcon />,
+    ...iconPickerArgs,
+    icon: null,
   },
   argTypes: {
     type: { control: 'inline-radio', options: TYPES },
-    icon: { control: false },
+    ...iconPickerArgTypes,
   },
-} satisfies Meta<typeof ContainedIconOverlayDark>
+} satisfies Meta<ComponentProps<typeof ContainedIconOverlayDark> & IconPickerArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

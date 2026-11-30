@@ -1,6 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within } from '@storybook/test'
-import { SproutIcon, THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES } from '../../../../.storybook/story-helpers'
+import { glyphArgType } from '../../../../.storybook/icon-picker'
 import { BtnPrimary } from './BtnPrimary'
 import type { BtnPrimaryContent } from './types'
 
@@ -34,8 +35,8 @@ const meta = {
     disabled: false,
     mainText: 'main text',
     subText: 'sub text',
-    leadingIcon: <SproutIcon />,
-    trailingIcon: <SproutIcon />,
+    leadingIcon: 'sprout',
+    trailingIcon: 'sprout',
     showLeadingIcon: true,
     showMainText: true,
     showSubText: true,
@@ -51,8 +52,8 @@ const meta = {
     disabled: { control: 'boolean' },
     mainText: { control: 'text' },
     subText: { control: 'text' },
-    leadingIcon: { control: false },
-    trailingIcon: { control: false },
+    leadingIcon: glyphArgType,
+    trailingIcon: glyphArgType,
     showLeadingIcon: { control: 'boolean' },
     showMainText: { control: 'boolean' },
     showSubText: { control: 'boolean' },

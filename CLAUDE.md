@@ -37,6 +37,8 @@ Figma 디자인 시스템을 코드로 옮기는 프로젝트다. **상세 규�
 - 대괄호 임의값 — `bg-[#2563eb]`
 - primitive 토큰 직접 사용 — 애초에 CSS 변수로 방출하지 않으므로 쓸 수 없다. 이건 의도된 제약이다 (컴포넌트는 semantic 만 쓴다)
 
+예외: 로고·국기처럼 고유 색이 있는 아이콘은 `src/assets/icons/` 의 SVG·PNG 파일 안에서만 색 코드를 쓴다. 컴포넌트 코드는 여전히 토큰만 쓴다.
+
 `src/styles/theme.css` 는 **자동 생성물이다. 직접 수정하면 다음 빌드에 덮어써진다.** 값을 바꾸려면 `tokens/design-tokens.json` 을 고치고 `npm run tokens:build` 를 실행한다.
 
 ## 컴포넌트 구조

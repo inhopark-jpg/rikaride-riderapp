@@ -1,6 +1,9 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { SproutIcon, THEMES } from '../../../../.storybook/story-helpers'
+import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
+import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
+import { THEMES } from '../../../../.storybook/story-helpers'
 import { ContainedIconOverlayLight } from './ContainedIconOverlayLight'
 import type { ContainedIconOverlayLightType } from './types'
 
@@ -42,13 +45,15 @@ const meta = {
   },
   args: {
     type: 'brand',
-    icon: <SproutIcon />,
+    ...iconPickerArgs,
+    icon: null,
   },
   argTypes: {
     type: { control: 'inline-radio', options: TYPES },
-    icon: { control: false },
+    ...iconPickerArgTypes,
   },
   decorators: [
+    withIconPicker,
     // 반투명 면이라 같은 흰 면 위에서는 보이지 않는다 — 스토리에서만 한 단계 물러난 면을 바탕으로 깐다.
     (Story) => (
       <div className="w-fit bg-surface-neutral-default-lowest p-global-spacing-16">
@@ -56,7 +61,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof ContainedIconOverlayLight>
+} satisfies Meta<ComponentProps<typeof ContainedIconOverlayLight> & IconPickerArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

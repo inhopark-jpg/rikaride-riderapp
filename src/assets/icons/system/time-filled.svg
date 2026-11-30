@@ -1,0 +1,6 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="time-filled">
+<path id="positive" d="M8 1C4.19995 1 1 4.19995 1 8C1 11.8 4.19995 15 8 15C11.8 15 15 11.8 15 8C15 4.19995 11.8 1 8 1Z" fill="#090B0D" class="fill"/>
+<path id="negative" d="M7.5 8.2051L10.2936 11L11 10.2932L8.5 7.791V3.5H7.5V8.2051Z" fill="white" class="fill"/>
+</g>
+</svg>

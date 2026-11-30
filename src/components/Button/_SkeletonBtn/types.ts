@@ -28,9 +28,9 @@ export interface SkeletonBtnProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   mainText?: ReactNode
   /** 메인 텍스트 옆의 보조 텍스트. */
   subText?: ReactNode
-  /** 앞쪽 아이콘 글리프. `icon-frame-body` 의 icon-wrap 크기에 맞춰 채워진다. 색은 부모 글자색(`currentColor`)을 따른다. */
+  /** 앞쪽 아이콘 — 보통 `<Glyph name="…" />`. `icon-frame-body` 의 icon-wrap 높이에 맞춰 채워진다. 색은 부모 글자색(`currentColor`)을 따른다. */
   leadingIcon?: ReactNode
-  /** 뒤쪽 아이콘 글리프. */
+  /** 뒤쪽 아이콘 — 보통 `<Glyph name="…" />`. */
   trailingIcon?: ReactNode
   /** 앞쪽 아이콘을 보일지. */
   showLeadingIcon?: boolean

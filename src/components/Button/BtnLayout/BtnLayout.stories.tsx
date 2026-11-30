@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, within } from '@storybook/test'
-import { SproutIcon } from '../../../../.storybook/story-helpers'
+import { Glyph } from '@/components/Icons/Glyph'
 import { BtnPrimary } from '../BtnPrimary'
 import { BtnSecondary } from '../BtnSecondary'
 import { BtnLayout } from './BtnLayout'
@@ -9,8 +9,8 @@ import { BtnLayout } from './BtnLayout'
 const content = {
   mainText: 'main text',
   subText: 'sub text',
-  leadingIcon: <SproutIcon />,
-  trailingIcon: <SproutIcon />,
+  leadingIcon: <Glyph name="sprout" />,
+  trailingIcon: <Glyph name="sprout" />,
 }
 
 /**

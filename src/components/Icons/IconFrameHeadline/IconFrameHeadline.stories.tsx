@@ -1,6 +1,8 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { SproutIcon } from '../../../../.storybook/story-helpers'
+import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
+import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { IconFrameHeadline } from './IconFrameHeadline'
 import type { IconFrameHeadlineSize } from './types'
 
@@ -44,15 +46,17 @@ const meta = {
       url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=118-361',
     },
   },
+  decorators: [withIconPicker],
   args: {
-    icon: <SproutIcon />,
+    ...iconPickerArgs,
+    icon: null,
     size: 'size-3',
   },
   argTypes: {
-    icon: { control: false },
+    ...iconPickerArgTypes,
     size: { control: 'select', options: STEPS.map((step) => step.size) },
   },
-} satisfies Meta<typeof IconFrameHeadline>
+} satisfies Meta<ComponentProps<typeof IconFrameHeadline> & IconPickerArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

@@ -14,7 +14,10 @@ export type IconFrameMagazineSize = 'size-1' | 'size-2' | 'size-3'
  * 안쪽 icon-wrap = 아이콘 크기(`icon-size/magazine`). 색은 갖지 않는다 — 아이콘은 `currentColor` 를 따른다.
  */
 export interface IconFrameMagazineProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
-  /** 아이콘 글리프 (Figma instance swap 속성 `icon`). icon-wrap 크기를 채우고 색은 `currentColor` 를 따른다. */
+  /**
+   * 넣을 아이콘 (Figma instance swap 속성 `icon`). `<Glyph name="…" />` 가 기본이고, Figma `icon` 교체 목록의 `<CountryFlag />`·`<SocialMediaIcons />`·`<PaymentMethod />`·`<MichelinStar />`·`<MichelinBadge />`·`<BibGourmand />` 도 넣을 수 있다.
+   * icon-wrap 높이를 채우고 색은 `currentColor` 를 따른다.
+   */
   icon: ReactNode
   /**
    * 짝지어진 magazine 텍스트의 스텝 번호와 같게 준다 — m2 옆이면 `size-2`.

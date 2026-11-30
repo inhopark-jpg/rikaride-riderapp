@@ -1,0 +1,24 @@
+<svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="country-code=RE">
+<g id="depth-1">
+<g clip-path="url(#clip0_107_2732)">
+<mask id="path-2-outside-1_107_2732" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="13" fill="black">
+<rect fill="white" width="16" height="13"/>
+<path d="M1 2C1 1.44772 1.44772 1 2 1H14C14.5523 1 15 1.44772 15 2V10.8281C15 11.3804 14.5523 11.8281 14 11.8281H2C1.44772 11.8281 1 11.3804 1 10.8281V2Z"/>
+</mask>
+<path d="M1 2C1 1.44772 1.44772 1 2 1H14C14.5523 1 15 1.44772 15 2V10.8281C15 11.3804 14.5523 11.8281 14 11.8281H2C1.44772 11.8281 1 11.3804 1 10.8281V2Z" fill="#090B0D"/>
+<g id="Vector3">
+<path id="Vector" d="M1 1H15V11.8281H1V1Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path id="Vector_2" d="M1 1H5.66593V11.8281H1V1Z" fill-rule="evenodd" clip-rule="evenodd" fill="#00267F"/>
+<path id="Vector_3" d="M10.334 1H14.9999V11.8281H10.334V1Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F31830"/>
+</g>
+</g>
+<path d="M2 1V2H14V1V0H2V1ZM15 2H14V10.8281H15H16V2H15ZM14 11.8281V10.8281H2V11.8281V12.8281H14V11.8281ZM1 10.8281H2V2H1H0V10.8281H1ZM2 11.8281V10.8281H2H1H0C0 11.9327 0.895431 12.8281 2 12.8281V11.8281ZM15 10.8281H14V10.8281V11.8281V12.8281C15.1046 12.8281 16 11.9327 16 10.8281H15ZM14 1V2V2H15H16C16 0.89543 15.1046 0 14 0V1ZM2 1V0C0.895429 0 0 0.895432 0 2H1H2V2V1Z" fill="#21292A" fill-opacity="0.1" mask="url(#path-2-outside-1_107_2732)"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_107_2732">
+<path d="M1 2C1 1.44772 1.44772 1 2 1H14C14.5523 1 15 1.44772 15 2V10.8281C15 11.3804 14.5523 11.8281 14 11.8281H2C1.44772 11.8281 1 11.3804 1 10.8281V2Z" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -54,3 +54,34 @@
 ## 주의
 
 `raw/`는 덤프 원본이라 커밋하지 않습니다. 다만 추출 직후 문제가 생기면 원인 추적에 필요하니, 보고가 끝날 때까지는 지우지 마세요.
+
+## 아이콘 (Icons 페이지 → `src/assets/icons/`)
+
+| 파일 | 역할 |
+|---|---|
+| `icons-dump.js` | `use_figma` 스니펫. `meta`(섹션 목록·색 바인딩 집계) / `dumpSvg`(SVG 내보내기, 잘라서) |
+| `icons-build.mjs` | `raw/icons/` → `src/assets/icons/**` + `manifest.ts`. hash·순서·구조를 확인하고 하나라도 어긋나면 멈춘다 |
+
+섹션: system `107:269` · travel `107:952` · flag `107:1255` · social `107:3250` · payment `167:2798` · michelin `107:1189`
+
+```
+1. 섹션마다 icons-dump.js 의 meta 본문을 use_figma 로 실행 (SECTION_ID 교체)
+   → 반환 JSON 그대로 raw/icons/meta.{섹션id, : → -}.json        예: meta.107-269.json
+
+2. 섹션마다 dumpSvg 실행 (SECTION_ID, START=0)
+   → raw/icons/svg.{섹션id}.{START}.json
+   → 반환의 next 가 null 이 아니면 START=next 로 다시. null 이 될 때까지
+   (응답 48KB 제한 때문. 저장 중 글자가 바뀌면 build 가 hash 로 잡아낸다 → 그 묶음만 다시 받는다)
+
+3. 이미지 fill 컴포넌트는 SVG 대신 PNG 3배로 받는다 (Figma MCP download_assets, format png, scale 3)
+   payment : 로고 이미지 노드 107:1203(VISA) 107:1206(Mastercard) 107:1209(JCB) 107:1212(UnionPay)
+             → raw/icons/png/payment.{type}.png
+   michelin: 컴포넌트 노드 167:2801(michelin-star) 167:2804(michelin-badge)
+             → raw/icons/png/michelin.{이름}.png
+
+4. npm run icons:build
+   → 분류별 개수와 바뀐 파일을 출력한다. 다시 실행해서 「바뀐 파일 없음」이면 끝
+   node tokens/extract/icons-build.mjs --check   쓰지 않고 바뀔 파일만 확인 (바뀌면 종료 코드 1)
+```
+
+한 색 글리프(system·travel)는 두 가지만 정리해서 쓴다 — 프레임 전체를 덮는 clip-path 제거, positive·negative 안 path 에 `class="fill"`. 나머지(국기·소셜·미쉐린)는 내보내기 그대로다. 색 값은 SVG/PNG 파일 안에만 있고 `manifest.ts` 에는 넣지 않는다.

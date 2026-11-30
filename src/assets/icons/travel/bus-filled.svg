@@ -1,0 +1,13 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="bus-filled">
+<g id="positive">
+<path d="M10.5 2C11.1628 2.00078 11.7979 2.26473 12.2666 2.7334C12.7353 3.20207 12.9992 3.8372 13 4.5V11.5C12.9996 11.7651 12.8945 12.0196 12.707 12.207C12.5196 12.3945 12.2651 12.4996 12 12.5V14H11V12.5H5V14H4V12.5C3.73488 12.4997 3.48044 12.3945 3.29297 12.207C3.1055 12.0196 3.0003 11.7651 3 11.5V4.5C3.00078 3.8372 3.26473 3.20207 3.7334 2.7334C4.20207 2.26473 4.8372 2.00078 5.5 2H10.5ZM5 10V11H6V10H5ZM10 10V11H11V10H10ZM4 8H12V5H4V8Z" fill-rule="evenodd" clip-rule="evenodd" fill="#090B0D" class="fill"/>
+<path d="M2.5 7.5H1.5V5.5H2.5V7.5Z" fill="#090B0D" class="fill"/>
+<path d="M14.5 7.5H13.5V5.5H14.5V7.5Z" fill="#090B0D" class="fill"/>
+</g>
+<g id="negative">
+<path d="M11 10H10V11H11V10Z" fill="white" class="fill"/>
+<path d="M6 10H5V11H6V10Z" fill="white" class="fill"/>
+</g>
+</g>
+</svg>

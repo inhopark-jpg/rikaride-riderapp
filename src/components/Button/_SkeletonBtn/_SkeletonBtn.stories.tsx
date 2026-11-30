@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within } from '@storybook/test'
-import { SproutIcon } from '../../../../.storybook/story-helpers'
+import { glyphArgType } from '../../../../.storybook/icon-picker'
 import { _SkeletonBtn } from './_SkeletonBtn'
 import type { SkeletonBtnElementLayout, SkeletonBtnSize } from './types'
 
@@ -17,6 +17,8 @@ const LAYOUTS: SkeletonBtnElementLayout[] = ['centered', 'spread-out']
 
 const meta = {
   title: 'Components/Button/_SkeletonBtn',
+  // 빌딩블록 — 앱 개발자가 직접 쓰지 않으므로 사이드바·문서에서 뺀다. 스토리와 play 검사는 그대로 남는다 (태그를 지우면 다시 보인다)
+  tags: ['!dev', '!autodocs'],
   component: _SkeletonBtn,
   parameters: {
     layout: 'padded',
@@ -31,8 +33,8 @@ const meta = {
     loading: false,
     mainText: 'main text',
     subText: 'sub text',
-    leadingIcon: <SproutIcon />,
-    trailingIcon: <SproutIcon />,
+    leadingIcon: 'sprout',
+    trailingIcon: 'sprout',
     showLeadingIcon: true,
     showMainText: true,
     showSubText: true,
@@ -46,8 +48,8 @@ const meta = {
     loading: { control: 'boolean' },
     mainText: { control: 'text' },
     subText: { control: 'text' },
-    leadingIcon: { control: false },
-    trailingIcon: { control: false },
+    leadingIcon: glyphArgType,
+    trailingIcon: glyphArgType,
     showLeadingIcon: { control: 'boolean' },
     showMainText: { control: 'boolean' },
     showSubText: { control: 'boolean' },
