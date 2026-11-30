@@ -1,6 +1,6 @@
 {
   "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/TOKENS.md 절차를 따르세요.",
-  "$generatedAt": "2026-11-20T05:18:04.082Z",
+  "$generatedAt": "2026-11-30T10:19:22.389Z",
   "color-primitive": {
     "$extensions": {
       "com.figma.modes": [
@@ -5884,7 +5884,7 @@
         }
       },
       "progressive": {
-        "mid-downward": {
+        "mid-down": {
           "end": {
             "$type": "dimension",
             "$value": 0,
@@ -5900,7 +5900,7 @@
             }
           }
         },
-        "mid-upward": {
+        "mid-up": {
           "end": {
             "$type": "dimension",
             "$value": 8,
@@ -5913,6 +5913,38 @@
             "$value": 0,
             "$extensions": {
               "com.figma.variableId": "VariableID:1324:338"
+            }
+          }
+        },
+        "mid-left": {
+          "start": {
+            "$type": "dimension",
+            "$value": 0,
+            "$extensions": {
+              "com.figma.variableId": "VariableID:3891:2118"
+            }
+          },
+          "end": {
+            "$type": "dimension",
+            "$value": 8,
+            "$extensions": {
+              "com.figma.variableId": "VariableID:3891:2119"
+            }
+          }
+        },
+        "mid-right": {
+          "start": {
+            "$type": "dimension",
+            "$value": 8,
+            "$extensions": {
+              "com.figma.variableId": "VariableID:3891:2120"
+            }
+          },
+          "end": {
+            "$type": "dimension",
+            "$value": 0,
+            "$extensions": {
+              "com.figma.variableId": "VariableID:3891:2121"
             }
           }
         }

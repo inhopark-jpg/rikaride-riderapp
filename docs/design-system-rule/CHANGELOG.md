@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-30
+- **effect-token-rule.md** §5 「gradient」 표 방향 행, **FIGMA-GUIDEBOOK.md** 그라디언트 설명 — 방향 뜻을 "불투명한 쪽이 붙는 곳"에서 "사라지는 쪽"으로 고침. 같은 행의 예시(`down` 은 위가 진하고 아래로 사라짐)·실제 토큰과 어긋나는 문장이었음 (사용자 승인 — 섹션별 승인)
+- **effect-token-rule.md** §2 「uniform vs progressive」 progressive 설명·§6 치트시트 — progressive blur 방향 접미사를 `-downward`/`-upward` 에서 `-down`/`-up`/`-left`/`-right` 로 (그라디언트와 같은 뜻: 흐림이 사라지는 쪽). Figma 에서 스타일·변수 이름을 `mid-down`·`mid-up` 으로 바꾸고 가로 방향 `mid-left`·`mid-right` 를 추가함 — `.pattern-gradient-layer` 좌우 variant 의 흐림이 세로로 걸려 있던 문제 (사용자 승인 — 섹션별 승인)
+
 ## 2026-11-20
 - **color-token-rule.md** §2 「최상위마다 다른 어휘를 쓴다」 표·§3 「상태 어휘」 표와 아래 문장·§5 「글자·아이콘은 실제 배경과의 대비로 고른다」 1번·§6 「`negative` 레이어 규칙」·§8 QA 절차 1번, **FIGMA-GUIDEBOOK.md** §5 상태 어휘 표·「Interactive」·「글자 고르기」 — interactive 반투명 면 상태 `floating` 을 `overlay-light` 로 바꿔 적음 (`primary`·`secondary`·`ghost` 와 각 `-destructive`, 변수 ID·모든 모드 값 동일). 표의 `floating` 행은 이름만 바뀌고 뜻은 그대로이며, 나머지 문장은 `floating`·`overlay-*` 에서 `overlay-*` 로 줄였다 — Figma 에서 변수 이름을 `overlay-light` 로 통일해 `floating` 이름의 변수가 없어졌다. 컴포넌트 속성 `floating` 은 그대로다. **tokens/audit-rules.json** 의 `interactive-floating` 규칙(`contextRules`)과 `glassChecks` 도 같은 이름으로 갱신
 - **color-token-rule.md** §2 「맥락 4종 — 세 역할 공통」·§9 「다크모드 값을 산출하는 방법」, **FIGMA-GUIDEBOOK.md** 「모드(테마)와 서브트리 오버라이드」, **TOKENS.md** 감사 표 — `fixed-deep`·`fixed-pale` 을 "라이트·다크 값이 그대로"에서 "톤이 그대로, 값은 라이트에서 출발해 모드마다 조정 가능(조정값도 두 모드에서 §5 대비 통과)"으로 완화. 감사 J 검사도 값 일치 대신 중간톤 바탕 대비(톤 갈라짐)로 변경 — 다크 `inner/{색 그룹}/fixed-deep/base` 를 한 단계 연하게(600 → 500) 조정하려는 사용자 판단. 맞바꿈 맥락과 같은 조정 기준을 `fixed-*` 에도 적용 (사용자 승인 — 섹션별 승인)

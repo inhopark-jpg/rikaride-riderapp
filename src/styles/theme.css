@@ -1,14 +1,18 @@
 /* 자동 생성 파일입니다. 직접 수정하지 마세요 — tokens/build-theme.mjs 가 덮어씁니다. */
 /* 값을 바꾸려면 tokens/design-tokens.json 을 고치고 `npm run tokens:build` 를 실행하세요. */
-/* 생성: 2026-11-27T16:41:31.380Z */
+/* 생성: 2026-11-30T10:19:22.659Z */
 
 @theme static {
   /* blur */
   /* Figma 배경 블러 반경은 CSS blur() 의 2배 단위라 절반으로 환산한다 */
-  --blur-progressive-mid-downward-end: calc(0px / 2);
-  --blur-progressive-mid-downward-start: calc(8px / 2);
-  --blur-progressive-mid-upward-end: calc(8px / 2);
-  --blur-progressive-mid-upward-start: calc(0px / 2);
+  --blur-progressive-mid-down-end: calc(0px / 2);
+  --blur-progressive-mid-down-start: calc(8px / 2);
+  --blur-progressive-mid-left-end: calc(8px / 2);
+  --blur-progressive-mid-left-start: calc(0px / 2);
+  --blur-progressive-mid-right-end: calc(0px / 2);
+  --blur-progressive-mid-right-start: calc(8px / 2);
+  --blur-progressive-mid-up-end: calc(8px / 2);
+  --blur-progressive-mid-up-start: calc(0px / 2);
   --blur-uniform-mid: calc(12px / 2);
 
   /* color */
