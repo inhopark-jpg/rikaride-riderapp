@@ -19,7 +19,7 @@ const SIZES: IconFrameStandaloneSize[] = [
 ]
 
 const meta = {
-  title: 'Components/Icons/IconFrameStandalone',
+  title: 'Components/Icons/Icon Frame/IconFrameStandalone',
   component: IconFrameStandalone,
   parameters: {
     layout: 'padded',

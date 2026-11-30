@@ -27,6 +27,16 @@ const INNER: Record<ContainedIconOverlayDarkType, string> = {
  */
 const NEGATIVE = { '--glyph-negative': 'var(--color-surface-neutral-inverse-base)' } as CSSProperties
 
+/**
+ * `contained-icon-overlay-dark` — 아래 바탕 위에 반대 톤의 반투명 원형 면을 덧칠한 컨테이너 아이콘.
+ *
+ * 안쪽에 `icon-frame-standalone`(`size-4`)이 들어 있어서 아이콘 크기는 고정이다.
+ * `icon` 에는 아이콘만 넘긴다 (`IconFrameStandalone` 으로 감싸지 않는다).
+ *
+ * ```tsx
+ * <ContainedIconOverlayDark icon={<Glyph name="sprout" />} />
+ * ```
+ */
 export function ContainedIconOverlayDark({ type = 'brand', className, style, ...rest }: ContainedIconOverlayDarkProps) {
   return <_SkeletonContainedIcon {...rest} className={cx(SURFACE, INNER[type], className)} style={{ ...NEGATIVE, ...style }} />
 }

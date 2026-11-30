@@ -34,7 +34,7 @@ async function expectSkins(scope: HTMLElement) {
 }
 
 const meta = {
-  title: 'Components/Icons/ContainedIconOverlayDark',
+  title: 'Components/Icons/Contained Icon/ContainedIconOverlayDark',
   component: ContainedIconOverlayDark,
   parameters: {
     layout: 'padded',

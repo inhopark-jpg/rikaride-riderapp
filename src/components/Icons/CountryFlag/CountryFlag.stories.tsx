@@ -33,7 +33,7 @@ async function expectFlag(svg: SVGSVGElement) {
 }
 
 const meta = {
-  title: 'Components/Icons/CountryFlag',
+  title: 'Components/Icons/Icon Library/CountryFlag',
   component: CountryFlag,
   parameters: {
     layout: 'padded',

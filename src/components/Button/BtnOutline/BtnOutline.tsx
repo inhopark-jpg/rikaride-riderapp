@@ -56,6 +56,16 @@ const INNER: Record<BtnOutlineContent, { main: string; sub: string; disabled: st
  */
 const PRESSED = 'enabled:active:bg-state-pressed-on-light data-[state=pressed]:bg-state-pressed-on-light'
 
+/**
+ * `btn-outline` — 테두리만 있는 아웃라인 버튼. Primary·Secondary 보다 강조가 낮은 액션에 쓴다.
+ *
+ * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
+ * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).
+ *
+ * ```tsx
+ * <BtnOutline mainText="다음" leadingIcon={<Glyph name="chevron-left" />} />
+ * ```
+ */
 export function BtnOutline({
   content = 'default',
   size = 'md',

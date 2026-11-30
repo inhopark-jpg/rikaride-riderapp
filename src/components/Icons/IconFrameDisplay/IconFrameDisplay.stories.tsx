@@ -37,7 +37,7 @@ async function expectFramesMatchText(canvasElement: HTMLElement) {
 }
 
 const meta = {
-  title: 'Components/Icons/IconFrameDisplay',
+  title: 'Components/Icons/Icon Frame/IconFrameDisplay',
   component: IconFrameDisplay,
   parameters: {
     layout: 'padded',

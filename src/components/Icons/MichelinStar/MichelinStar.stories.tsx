@@ -5,7 +5,7 @@ import { IconFrameStandalone } from '@/components/Icons/IconFrameStandalone'
 import { MichelinStar } from './MichelinStar'
 
 const meta = {
-  title: 'Components/Icons/MichelinStar',
+  title: 'Components/Icons/Icon Library/MichelinStar',
   component: MichelinStar,
   parameters: {
     layout: 'padded',

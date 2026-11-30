@@ -27,6 +27,16 @@ const INNER: Record<ContainedIconOverlayLightType, string> = {
  */
 const NEGATIVE = { '--glyph-negative': 'var(--color-surface-neutral-default-base)' } as CSSProperties
 
+/**
+ * `contained-icon-overlay-light` — 지도·사진 같은 바탕 위에 떠 있는, 밝은 반투명 원형 면의 컨테이너 아이콘.
+ *
+ * 안쪽에 `icon-frame-standalone`(`size-4`)이 들어 있어서 아이콘 크기는 고정이다.
+ * `icon` 에는 아이콘만 넘긴다 (`IconFrameStandalone` 으로 감싸지 않는다).
+ *
+ * ```tsx
+ * <ContainedIconOverlayLight icon={<Glyph name="sprout" />} />
+ * ```
+ */
 export function ContainedIconOverlayLight({ type = 'brand', className, style, ...rest }: ContainedIconOverlayLightProps) {
   return <_SkeletonContainedIcon {...rest} className={cx(SURFACE, INNER[type], className)} style={{ ...NEGATIVE, ...style }} />
 }

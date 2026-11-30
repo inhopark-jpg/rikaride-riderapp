@@ -5,7 +5,7 @@ import { IconFrameStandalone } from '@/components/Icons/IconFrameStandalone'
 import { BibGourmand } from './BibGourmand'
 
 const meta = {
-  title: 'Components/Icons/BibGourmand',
+  title: 'Components/Icons/Icon Library/BibGourmand',
   component: BibGourmand,
   parameters: {
     layout: 'padded',

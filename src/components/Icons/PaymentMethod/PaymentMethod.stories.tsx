@@ -35,7 +35,7 @@ async function expectMethod(svg: SVGSVGElement) {
 }
 
 const meta = {
-  title: 'Components/Icons/PaymentMethod',
+  title: 'Components/Icons/Icon Library/PaymentMethod',
   component: PaymentMethod,
   parameters: {
     layout: 'padded',

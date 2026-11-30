@@ -61,6 +61,16 @@ const PRESSED =
   'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
   'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
+/**
+ * `btn-secondary` — 주요 액션을 보완하는 보조 버튼. Primary 버튼과 함께 쓴다.
+ *
+ * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
+ * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).
+ *
+ * ```tsx
+ * <BtnSecondary mainText="다음" leadingIcon={<Glyph name="chevron-left" />} />
+ * ```
+ */
 export function BtnSecondary({
   content = 'default',
   floating = false,

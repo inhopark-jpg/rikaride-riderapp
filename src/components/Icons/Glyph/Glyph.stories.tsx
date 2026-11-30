@@ -43,7 +43,7 @@ async function expectPaint(svg: SVGSVGElement, negative: string) {
 }
 
 const meta = {
-  title: 'Components/Icons/Glyph',
+  title: 'Components/Icons/Icon Library/Glyph',
   component: Glyph,
   parameters: {
     layout: 'padded',

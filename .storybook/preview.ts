@@ -7,6 +7,10 @@ const preview: Preview = {
   // Every story gets a generated docs page.
   tags: ['autodocs'],
   parameters: {
+    options: {
+      // 사이드바 순서. Icons 는 쓰는 순서대로 — 프레임 → 컨테이너 → 아이콘 목록. 나머지는 기본(알파벳) 순서.
+      storySort: { order: ['Components', ['*', 'Icons', ['Icon Frame', 'Contained Icon', 'Icon Library']]] },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

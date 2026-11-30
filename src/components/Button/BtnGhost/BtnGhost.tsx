@@ -60,6 +60,16 @@ const PRESSED_ON_SURFACE =
   'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
   'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
+/**
+ * `btn-ghost` — 버튼 위계에서 가장 낮은 순위의 버튼. 기본적으로 배경 색이 없다.
+ *
+ * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
+ * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).
+ *
+ * ```tsx
+ * <BtnGhost mainText="다음" leadingIcon={<Glyph name="chevron-left" />} />
+ * ```
+ */
 export function BtnGhost({
   content = 'default',
   floating = false,

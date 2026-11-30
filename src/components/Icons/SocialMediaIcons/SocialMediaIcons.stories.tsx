@@ -27,7 +27,7 @@ async function expectFlat(svg: SVGSVGElement) {
 }
 
 const meta = {
-  title: 'Components/Icons/SocialMediaIcons',
+  title: 'Components/Icons/Icon Library/SocialMediaIcons',
   component: SocialMediaIcons,
   parameters: {
     layout: 'padded',
