@@ -56,10 +56,13 @@ const INNER: Record<BtnSecondaryContent, { main: string; sub: string; disabled: 
  * 일반·파괴 모두 같은 토큰이다 — 눌림 variant 4개를 `get_variable_defs` 로 확인했다.
  * Figma 의 fill 스택(위: 눌림색, 아래: 면)과 같게 background-image 로 깔아서 글자 아래에 놓인다.
  * `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시.
+ * 투명 그라디언트를 늘 깔아 두고 색만 바꿔서, 눌림색이 누를 때 즉시 덮이고 뗄 때 `linear/short` 로 사라진다 (index.css `transition-pressed`).
+ * 눌리면 크기가 `PRESS_SCALE` 배로 `spring/short` 를 따라 줄어든다 (index.css `pressed-scale`).
  */
 const PRESSED =
-  'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
-  'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
+  'bg-linear-to-r from-transparent to-transparent transition-pressed pressed-scale ' +
+  'enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
+  'data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
 /**
  * `btn-secondary` — 주요 액션을 보완하는 보조 버튼. Primary 버튼과 함께 쓴다.

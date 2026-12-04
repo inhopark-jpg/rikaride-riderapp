@@ -53,6 +53,10 @@
       "why": "반대 톤 면(inverse 맥락) 위의 눌림 덧칠 (§4)" },
     { "id": "pressed-on-brand", "match": "state/pressed/on-brand", "stacks": [["interactive/primary/surface/default"]],
       "why": "브랜드 대표색 면 위의 눌림 덧칠 — 브랜드마다 대표색 밝기가 달라 모드별로 방향이 정해진다 (§4)" },
+    { "id": "pressed-on-fixed-dark", "match": "state/pressed/on-fixed-dark", "stacks": [["surface/neutral/fixed-deep/base"]],
+      "why": "모드와 무관하게 고정된 어두운 면 위의 눌림 덧칠 — 면도 덧칠도 모드를 따라가지 않는다 (§4)" },
+    { "id": "pressed-on-fixed-light", "match": "state/pressed/on-fixed-light", "stacks": [["surface/neutral/fixed-pale/base"]],
+      "why": "모드와 무관하게 고정된 밝은 면 위의 눌림 덧칠 — 면도 덧칠도 모드를 따라가지 않는다 (§4)" },
     { "id": "fallback", "match": "**", "stacks": [["{surface}"]],
       "why": "위 어디에도 걸리지 않으면 기준면 위에 놓인다고 본다" }
   ],

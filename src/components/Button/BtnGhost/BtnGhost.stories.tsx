@@ -2,6 +2,7 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within } from '@storybook/test'
 import { THEMES } from '../../../../.storybook/story-helpers'
 import { glyphArgType } from '../../../../.storybook/icon-picker'
+import { PRESS_SCALE } from '@/lib/motion'
 import { BtnGhost } from './BtnGhost'
 import type { BtnGhostContent, BtnGhostOverlay, BtnGhostProps } from './types'
 
@@ -106,6 +107,7 @@ function resolveColor(scope: Element, value: string) {
 /**
  * 눌림은 CSS `:active` 가 처리한다. 이 스토리는 `data-state="pressed"` 로 눌린 모양을 고정해서 보여준다 (왼쪽 기본, 오른쪽 눌림).
  * 면이 없는(`overlay=none`) 버튼은 면 대신 글자·아이콘 위에 `state/pressed/on-dark`(흰색 20%)를 덧칠해 글자가 연해진다.
+ * 떠 있는(`floating`) 버튼은 눌리면 크기가 `PRESS_SCALE` 배로 줄어든다.
  */
 export const Pressed: Story = {
   render: (args) => (
@@ -115,6 +117,9 @@ export const Pressed: Story = {
     </div>
   ),
   play: async ({ canvasElement, args }) => {
+    // 떠 있는 버튼만 눌린 모양이 `PRESS_SCALE` 배로 줄어든다.
+    const pressedScale = getComputedStyle(canvasElement.querySelector<HTMLElement>('[data-check="pressed"]')!).scale
+    await expect(pressedScale).toBe(args.floating ? String(PRESS_SCALE) : 'none')
     if ((args.overlay ?? 'none') !== 'none' || args.floating) return
     const overlay = resolveColor(canvasElement, 'var(--color-state-pressed-on-dark)')
     for (const which of ['default', 'pressed'] as const) {

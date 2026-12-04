@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react'
-import { _PatternLoadingDotsLottie } from '@/components/Foundations/_PatternLoadingDotsLottie'
+import { _LoadingDotsLottie } from '@/components/Foundations/_LoadingDotsLottie'
 import { IconFrameBody } from '@/components/Icons/IconFrameBody'
 import type { SkeletonBtnElementLayout, SkeletonBtnProps, SkeletonBtnSize } from './types'
 
@@ -121,7 +121,7 @@ export function _SkeletonBtn({
         )}
       </span>
       {loading && (
-        <_PatternLoadingDotsLottie className="absolute top-1/2 left-1/2 h-size-16 -translate-x-1/2 -translate-y-1/2" />
+        <_LoadingDotsLottie className="absolute top-1/2 left-1/2 h-size-16 -translate-x-1/2 -translate-y-1/2" />
       )}
     </button>
   )

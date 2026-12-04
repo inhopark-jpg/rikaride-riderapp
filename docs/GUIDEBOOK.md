@@ -751,7 +751,7 @@ docs/
 | `component-structure-rule.md` | 스켈레톤/템플릿/패턴 3계층 판별 규칙 |
 | `section-layout-rule.md` | Figma 페이지 안의 섹션 구성(컴포넌트 레이아웃 / 페이지 레이아웃)과 기존 섹션을 읽는 법 |
 | `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 변환 알고리즘 + 스켈레톤/템플릿 속성 재선언 처리 |
-| `annotation-rule.md` | Figma 캔버스 주석 — variant 브래킷, 주소(platter·anchor), annotation, spec, 주석 섹션 |
+| `annotation-rule.md` | Figma 캔버스 주석 — variant 브래킷, 주소(platter·anchor), annotation, spec, 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석 |
 
 **CHANGELOG.md** 는 룰북 편집 이력을 기록한다. 사용자·Claude 누가 편집했든 남긴다.
 
@@ -796,6 +796,8 @@ src/
 ├── vite-env.d.ts           ← TypeScript 환경 타입
 ├── styles/
 │   └── theme.css           ← 자동 생성물. 직접 수정 금지
+├── lib/
+│   └── motion.ts           ← 모션 프리셋 (short·medium·long). 모션 값의 유일한 정본
 └── components/             ← 디자인 시스템 컴포넌트가 들어가는 곳
     └── {ComponentName}/    ← 각 컴포넌트는 4파일 세트
         ├── {ComponentName}.tsx

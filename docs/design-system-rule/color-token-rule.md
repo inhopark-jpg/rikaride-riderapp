@@ -67,7 +67,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 | 최상위 | 이름 | 규칙 |
 |---|---|---|
 | `interactive` | `interactive/{변이}/{surface\|stroke\|inner}/{상태}` | §3 |
-| `state` | `state/pressed/{on-light\|on-dark\|on-brand}` (색), `state/disabled/global` (불투명도) | §4 |
+| `state` | `state/pressed/{on-light\|on-dark\|on-brand\|on-fixed-dark\|on-fixed-light}` (색), `state/disabled/global` (불투명도) | §4 |
 | `styles` | `styles/{shadow\|gradient}/*` | §2-1 — 레이어에 직접 쓰지 않는다 |
 
 **면과 글자는 같은 그룹일 필요가 없습니다.** `inner` 는 아래 깔린 `surface` 의 그룹을 따라가지 않습니다. 글자·아이콘이 **실제로 얹히는 배경과의 대비**로 그룹과 맥락을 고릅니다 (§5). `surface/brand/*` 위에 `inner/neutral/*` 를 쓰는 것도 정상입니다.
@@ -190,7 +190,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 - `surface`·`stroke`·`inner` 에는 상태 어휘(`default`/`disabled` 등)가 없으므로, 상태별 색은 **variant 마다 스케일을 명시적으로** 지정합니다. pressed 표현은 여전히 §4 의 `state/pressed/*` 를 씁니다.
 - 상태 표현이 interactive 토큰으로 가능한데 취향으로 빌리지 않습니다.
 
-예: `pattern-switch` — on 트랙은 `interactive/ghost/surface/selected`, ghost 에 `surface/default` 가 없는 off 트랙과 disabled 트랙, 그리고 그래픽 요소인 knob 은 `surface/neutral/default/*` 에서 단계를 골라 빌린다.
+예: 스위치 — knob 처럼 어느 역할에도 맞지 않는 그래픽 요소는 차용 조건 1로 `surface` 에서 빌린다. 켜짐 트랙처럼 상태를 표현하는 면은 먼저 `interactive` 의 selected 토큰을 보고, 그 토큰으로 대비가 맞지 않을 때만 차용 조건 2로 빌린다.
 
 ## 4. `state` — 베이스 색이 아니라 상태를 덧입히는 레이어
 
@@ -201,13 +201,15 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 | `state/pressed/on-light` | 색 | **앱 기본 면**(`default` 맥락의 면 — 라이트 모드에서 밝은 면) 위에 얹는 눌림 오버레이 |
 | `state/pressed/on-dark` | 색 | **반대 톤 면**(`inverse` 맥락의 면 — 라이트 모드에서 진한 면) 위에 얹는 눌림 오버레이 |
 | `state/pressed/on-brand` | 색 | **브랜드 대표색(main) 면** 위에 얹는 눌림 오버레이. 브랜드마다 대표색의 밝기가 달라 브랜드 모드별로 밝은/어두운 덧칠이 정해진다 |
+| `state/pressed/on-fixed-dark` | 색 | **모드와 무관하게 고정된 어두운 면**(`fixed-*`) 위에 얹는 눌림 오버레이 |
+| `state/pressed/on-fixed-light` | 색 | **모드와 무관하게 고정된 밝은 면**(`fixed-*`) 위에 얹는 눌림 오버레이 |
 | `state/disabled/global` | 불투명도 | 비활성 상태를 레이어 **불투명도(opacity)** 로 표현. 그 레이어와 자손 전체가 함께 흐려진다 |
 
 ### pressed
 
 **대상 이름(`on-light`·`on-dark`·`on-brand`)은 오버레이 자신의 색이 아니라 그 아래 면을 가리킵니다.** `on-light`·`on-dark` 의 light/dark 는 **라이트 모드에서의** 면 밝기로 붙인 이름입니다. 다크 모드에서는 덮이는 면(`default`·`inverse`)의 톤이 맞바뀌므로 덧칠 방향도 함께 바뀝니다 — 다크의 `on-light` 는 진해진 기본 면 위라 밝게 덧칠합니다. 그래서 이름의 light/dark 를 지금 화면의 밝기로 읽지 말고, **어느 면 위인가**로 고릅니다.
 
-모드와 무관하게 고정된 면(`fixed-*`, 사진·지도) 위에서는 `on-light`·`on-dark` 어느 쪽도 두 모드에서 맞지 않습니다. 그 영역에 모드를 지정해서(§10) 맞춥니다.
+모드와 무관하게 고정된 면(`fixed-*`) 위에서는 `on-fixed-dark`·`on-fixed-light` 를 씁니다. 이 둘은 모드가 바뀌어도 값이 그대로라서, 이름의 dark/light 는 **아래 면의 실제 밝기**입니다. `fixed-deep` 이라도 밝은 면(노랑 계열 등)이면 `on-fixed-light` 입니다 (§1 「`color-semantic` 의 이름 구조」 — `deep`·`pale` 은 밝기가 아니라 진하기).
 
 이 토큰은 그 자체로 하나의 "베이스 색상"이 아니라, **이미 칠해진 면 위에 겹쳐서 눌림 상태를 표현하는 2차 레이어**입니다. 컴포넌트의 변이/상태를 판단할 때 이 토큰은 **판단 대상에서 제외**하세요 — 이걸 기준으로 변이나 상태를 추론하면 안 됩니다. 판단은 항상 그 아래 깔린 면(`surface`) 변수로 합니다.
 
@@ -328,6 +330,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 | 삭제/위험 액션 버튼 | `interactive/*-destructive/*` |
 | 버튼의 눌림 효과 | `state/pressed/{on-light\|on-dark}` — **아래 면**으로 고른다: 앱 기본 면이면 `on-light`, 반대 톤 면이면 `on-dark` (베이스 색 아님, §4) |
 | 브랜드 대표색 면 위의 눌림 효과 | `state/pressed/on-brand` (§4) |
+| 모드와 무관하게 고정된 면 위의 눌림 효과 | `state/pressed/{on-fixed-dark\|on-fixed-light}` — 아래 면의 실제 밝기로 고른다 (§4) |
 | 누를 수 있는 카드·리스트 행 (색이 바뀌는 상태 없음) | 그릇과 콘텐츠 모두 `surface`·`stroke`·`inner`, 눌림은 `state/pressed/*` (§3 「최상위 선택」) |
 | `surface`·`stroke`·`inner` 로 만든 그릇 전체의 비활성 | 가장 바깥 레이어의 opacity 에 `state/disabled/global` (§4) |
 | 상호작용 컴포넌트 안의 덜 강조된 보조 텍스트 | `interactive/{변이}/inner/subtle` (있다면, §3) |
@@ -413,6 +416,7 @@ color-semantic    ← 실제로 컴포넌트에 바인딩되는 토큰. 전부 c
 |---|---|
 | **기본 면·반대 톤 면 위의 눌림** (`state/pressed/on-light`, `on-dark`) | 이름은 라이트 모드 기준의 면 밝기입니다. 다크에서는 덮이는 면(`default`·`inverse`)의 톤이 맞바뀌므로 **덧칠 방향도 같이 바꿉니다** (§4) |
 | **브랜드 대표색 면 위의 눌림** (`state/pressed/on-brand`) | 미러가 아니라, 그 브랜드 대표색 면의 실제 밝기에 "밝은 면 → 어둡게, 진한 면 → 밝게" 를 **모드마다 다시 적용**합니다 |
+| **고정된 면 위의 눌림** (`state/pressed/on-fixed-*`) | 덮는 면이 모드를 따라가지 않으므로 미러링하지 않고 **라이트 값을 그대로** 둡니다 |
 | **불투명도** (`state/disabled/global`) | 색이 아니므로 모드와 무관하게 **같은 값**을 둡니다 |
 | **그림자 색** (`styles/shadow/*`) | 미러하면 밝은 색이 되어 그림자가 아니라 글로우가 됩니다. **어두운 색을 두 모드 모두 그대로** 둡니다. 다크에서 대비 수치는 라이트보다 낮게 나오지만(1.03~1.10 vs 1.12~1.61) **알파를 올려 수치를 맞추면 눈으로는 부자연스럽게 밝아집니다** — 어두운 배경에서 그림자가 약한 건 정상입니다. 수치로 보정하지 마세요. 다크에서 고도를 더 분명히 해야 하면 그림자가 아니라 **stroke** 로 표현합니다 |
 | **의미 신호 색**(파괴적 액션·경고 등) | 서피스 색이 아니라 **위험하다는 신호**이므로 모드가 바뀐다고 색조가 옮기면 안 됩니다. 미러하면 빨강이 파스텔로 풀려 경고로 안 읽힙니다. **색은 그대로 두고, 그 위의 `inner` 만 대비에 맞춰 고릅니다** |

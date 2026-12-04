@@ -2,6 +2,7 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within } from '@storybook/test'
 import { THEMES } from '../../../../.storybook/story-helpers'
 import { glyphArgType } from '../../../../.storybook/icon-picker'
+import { PRESS_SCALE } from '@/lib/motion'
 import { BtnSecondary } from './BtnSecondary'
 import type { BtnSecondaryContent } from './types'
 
@@ -79,9 +80,13 @@ export const Destructive: Story = {
   args: { content: 'destructive' },
 }
 
-/** 눌림은 CSS `:active` 가 처리한다. 이 스토리는 `data-state="pressed"` 로 눌린 모양을 고정해서 보여준다. */
+/** 눌림은 CSS `:active` 가 처리한다. 이 스토리는 `data-state="pressed"` 로 눌린 모양을 고정해서 보여준다. 눌리면 크기가 `PRESS_SCALE` 배로 줄어든다. */
 export const Pressed: Story = {
   render: (args) => <BtnSecondary {...args} data-state="pressed" />,
+  play: async ({ canvasElement }) => {
+    // 눌린 모양은 `PRESS_SCALE` 배로 줄어든 크기다.
+    await expect(getComputedStyle(within(canvasElement).getByRole('button')).scale).toBe(String(PRESS_SCALE))
+  },
 }
 
 /** 비활성 버튼은 클릭이 전달되지 않는다. */

@@ -11,7 +11,7 @@
 | Figma → 코드 (화면/컴포넌트 구현) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → 해당 토큰 룰 (주석을 읽어야 하면 `design-system-rule/annotation-rule.md`) |
 | 코드 → Figma (컴포넌트를 Figma에 만들 때) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → `design-system-rule/annotation-rule.md` |
 | Figma 섹션 정리·읽기 (Organize Sections 플러그인 작업 포함) | `design-system-rule/section-layout-rule.md` → `design-system-rule/component-structure-rule.md` → `design-system-rule/annotation-rule.md` |
-| Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, spec, 주석 섹션) | `design-system-rule/annotation-rule.md` → `design-system-rule/section-layout-rule.md` |
+| Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, spec, 주석 섹션, `navigation-indicator`, 모션 주석) | `design-system-rule/annotation-rule.md` → `design-system-rule/section-layout-rule.md` |
 | 컴포넌트/파일 이름 짓기 | `design-system-rule/design-to-dev-rule.md` |
 | 색을 고를 때 / 색이 맞는지 검증할 때 | `design-system-rule/color-token-rule.md` |
 | 간격·radius | `design-system-rule/shape-token-rule.md` |
@@ -40,7 +40,7 @@
 | `component-structure-rule.md` | 스켈레톤/템플릿/패턴 3계층 판별 2단계 테스트, 중첩 규칙, 빌딩블록·스코프 플래그, 네이밍 스키마, 페이지 배치 규칙 |
 | `section-layout-rule.md` | Figma 페이지 안의 섹션 구성. 컴포넌트 레이아웃(패밀리 → sub-group → template/pattern/building-block)과 페이지 레이아웃(흐름 → sub-group → page/sub page). **위치가 곧 사용 관계** — 빌딩블록은 쓰는 쪽을 모두 포함하는 가장 안쪽 섹션 아래. 기존 섹션을 읽어 레이어·공유 범위를 판별하는 절차 |
 | `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 기계적 변환 알고리즘(`.` → `_`, `pattern-` 을 앞으로) + 스켈레톤/템플릿 속성 재선언 처리 |
-| `annotation-rule.md` | Figma 캔버스 주석. variant 브래킷은 셋의 **위(X축)·왼쪽(Y축)에만**, 라벨은 `{속성}:` 줄바꿈 `{값}`. `address-platter` + `.address-anchor`(UI 이름과 같은 텍스트, 다른 곳에서 인스턴스로 가리킴). 레이어 하나는 annotation(카테고리 없음), 컴포넌트 전체는 spec, 예시·그림은 주석 섹션(fill 없음 + dashed stroke) |
+| `annotation-rule.md` | Figma 캔버스 주석. variant 브래킷은 셋의 **위(X축)·왼쪽(Y축)에만**, 라벨은 `{속성}:` 줄바꿈 `{값}`. `address-platter` + `.address-anchor`(UI 이름과 같은 텍스트, 다른 곳에서 인스턴스로 가리킴). 레이어 하나는 annotation(카테고리는 커스텀 모션만 `모션`), 컴포넌트 전체는 spec, 예시·그림은 주석 섹션(fill 없음 + dashed stroke). 화면 이동은 `navigation-indicator`(전환은 네이티브 칩), 커스텀 모션은 키프레임·바뀌는 것·토큰 양식 |
 
 ### 프로젝트 문서 (`docs/`)
 

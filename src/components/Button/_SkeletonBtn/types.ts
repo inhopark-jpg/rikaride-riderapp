@@ -19,7 +19,7 @@ export interface SkeletonBtnProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   /** `centered` 는 내용을 가운데로 모으고, `spread-out` 은 아이콘을 양 끝으로 벌린다. */
   elementLayout?: SkeletonBtnElementLayout
   /**
-   * 로딩 표시. 내용은 자리를 유지한 채 숨기고 가운데에 로딩 점(`_PatternLoadingDotsLottie`)을 보인다.
+   * 로딩 표시. 내용은 자리를 유지한 채 숨기고 가운데에 로딩 점(`_LoadingDotsLottie`)을 보인다.
    * 로딩 중에는 클릭(Enter·Space 포함)이 `onClick` 으로 전달되지 않고 form submit 도 일어나지 않는다.
    * 네이티브 `disabled` 는 쓰지 않으므로 활성 색 그대로 보이고 `aria-busy` 가 붙는다.
    */

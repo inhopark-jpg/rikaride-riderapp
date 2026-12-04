@@ -40,15 +40,17 @@ const INNER: Record<BtnPrimaryContent, { main: string; sub: string; disabled: st
  * 눌림. 면 위에 `state/pressed/*` 를 한 겹 덧칠한다 (color-token-rule.md §4).
  * Figma 의 fill 스택(위: 눌림색, 아래: 면)과 같게 background-image 로 깔아서 글자 아래에 놓인다.
  * `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시.
+ * 투명 그라디언트를 늘 깔아 두고 색만 바꿔서, 눌림색이 누를 때 즉시 덮이고 뗄 때 `linear/short` 로 사라진다 (index.css `transition-pressed`).
+ * 눌리면 크기가 `PRESS_SCALE` 배로 `spring/short` 를 따라 줄어든다 (index.css `pressed-scale`).
  * 일반 면(`interactive/primary` — 브랜드 대표색 면)은 on-brand, 파괴 면은 on-dark 를 쓴다.
  */
 const PRESSED: Record<BtnPrimaryContent, string> = {
   default:
-    'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-brand enabled:active:to-state-pressed-on-brand ' +
-    'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-brand data-[state=pressed]:to-state-pressed-on-brand',
+    'enabled:active:from-state-pressed-on-brand enabled:active:to-state-pressed-on-brand ' +
+    'data-[state=pressed]:from-state-pressed-on-brand data-[state=pressed]:to-state-pressed-on-brand',
   destructive:
-    'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-dark enabled:active:to-state-pressed-on-dark ' +
-    'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-dark data-[state=pressed]:to-state-pressed-on-dark',
+    'enabled:active:from-state-pressed-on-dark enabled:active:to-state-pressed-on-dark ' +
+    'data-[state=pressed]:from-state-pressed-on-dark data-[state=pressed]:to-state-pressed-on-dark',
 }
 
 /**
@@ -87,6 +89,7 @@ export function BtnPrimary({
         floating ? SURFACE[content].overlayLight : dimmed ? SURFACE[content].disabled : SURFACE[content].base,
         dimmed ? INNER[content].disabled : INNER[content].main,
         floating && 'shadow-mid backdrop-blur-uniform-mid',
+        pressable && 'bg-linear-to-r from-transparent to-transparent transition-pressed pressed-scale',
         pressable && PRESSED[content],
         // 로딩 중에는 눌리지 않으므로 pointer 커서를 쓰지 않는다.
         pressable ? 'cursor-pointer' : disabled && 'cursor-not-allowed',

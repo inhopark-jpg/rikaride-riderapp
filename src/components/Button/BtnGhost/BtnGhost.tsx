@@ -62,24 +62,26 @@ const INNER: Record<BtnGhostContent, { main: string; sub: string; disabled: stri
  * CLAUDE.md 토큰 규칙 「함께 허용」에 해당한다. `--glyph-positive-overlay`·`--pressed-ink` 는 같은 절의 로컬 변수다.
  */
 const PRESSED_ON_NONE =
+  'transition-pressed-ink ' +
+  '**:data-[slot=main-text]:bg-(image:--pressed-ink) **:data-[slot=main-text]:bg-clip-text **:data-[slot=main-text]:[-webkit-text-fill-color:transparent] ' +
+  '**:data-[slot=sub-text]:bg-(image:--pressed-ink) **:data-[slot=sub-text]:bg-clip-text **:data-[slot=sub-text]:[-webkit-text-fill-color:transparent] ' +
   'enabled:active:[--glyph-positive-overlay:var(--color-state-pressed-on-dark)] ' +
-  'enabled:active:**:data-[slot=main-text]:bg-(image:--pressed-ink) enabled:active:**:data-[slot=main-text]:bg-clip-text enabled:active:**:data-[slot=main-text]:[-webkit-text-fill-color:transparent] ' +
-  'enabled:active:**:data-[slot=sub-text]:bg-(image:--pressed-ink) enabled:active:**:data-[slot=sub-text]:bg-clip-text enabled:active:**:data-[slot=sub-text]:[-webkit-text-fill-color:transparent] ' +
-  'data-[state=pressed]:[--glyph-positive-overlay:var(--color-state-pressed-on-dark)] ' +
-  'data-[state=pressed]:**:data-[slot=main-text]:bg-(image:--pressed-ink) data-[state=pressed]:**:data-[slot=main-text]:bg-clip-text data-[state=pressed]:**:data-[slot=main-text]:[-webkit-text-fill-color:transparent] ' +
-  'data-[state=pressed]:**:data-[slot=sub-text]:bg-(image:--pressed-ink) data-[state=pressed]:**:data-[slot=sub-text]:bg-clip-text data-[state=pressed]:**:data-[slot=sub-text]:[-webkit-text-fill-color:transparent]'
+  'data-[state=pressed]:[--glyph-positive-overlay:var(--color-state-pressed-on-dark)]'
 
 /**
- * 글자에 깔 두 겹 (위: 눌림색, 아래: 그 글자의 원래 색). `--glyph-positive-overlay` 는 눌렸을 때만 버튼에 정의되므로
- * 평소에는 이 값이 무효가 되어 아무것도 그리지 않는다. `currentColor` 는 쓰는 자리(메인·보조 텍스트)의 글자색으로 풀린다.
+ * 글자에 깔 두 겹 (위: 눌림색, 아래: 그 글자의 원래 색). `currentColor` 는 쓰는 자리(메인·보조 텍스트)의 글자색으로 풀린다.
+ * 두 겹은 평소에도 깔려 있고 `--glyph-positive-overlay` 만 투명 ↔ 눌림색으로 바뀐다. 이 변수는 index.css 에서 <color> 로
+ * 등록되어 뗄 때 `linear/short` 로 전환되고(`transition-pressed-ink`, 누를 때는 즉시), 글자와 아이콘(Glyph)이 전환 중인 값을 물려받는다.
  */
 const PRESSED_INK = {
   '--pressed-ink':
     'linear-gradient(var(--glyph-positive-overlay), var(--glyph-positive-overlay)), linear-gradient(currentColor, currentColor)',
 } as CSSProperties
+/** 투명 그라디언트를 늘 깔아 두고 색만 바꿔서, 눌림색이 누를 때 즉시 덮이고 뗄 때 `linear/short` 로 사라진다 (index.css `transition-pressed`). */
 const PRESSED_ON_SURFACE =
-  'enabled:active:bg-linear-to-r enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
-  'data-[state=pressed]:bg-linear-to-r data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
+  'bg-linear-to-r from-transparent to-transparent transition-pressed ' +
+  'enabled:active:from-state-pressed-on-light enabled:active:to-state-pressed-on-light ' +
+  'data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
 /**
  * `btn-ghost` — 버튼 위계에서 가장 낮은 순위의 버튼. 기본적으로 배경 색이 없다.
@@ -126,6 +128,8 @@ export function BtnGhost({
         dimmed ? INNER[content].disabled : INNER[tone].main,
         floating && 'shadow-mid backdrop-blur-uniform-mid',
         pressable && (surface ? PRESSED_ON_SURFACE : PRESSED_ON_NONE),
+        // 떠 있는 버튼만 눌리면 크기가 `PRESS_SCALE` 배로 줄어든다 (Figma 주석, index.css `pressed-scale`).
+        pressable && floating && 'pressed-scale',
         // 로딩 중에는 눌리지 않으므로 pointer 커서를 쓰지 않는다.
         pressable ? 'cursor-pointer' : disabled && 'cursor-not-allowed',
         className,

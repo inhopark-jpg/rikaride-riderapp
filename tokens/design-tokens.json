@@ -1,6 +1,6 @@
 {
   "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/TOKENS.md 절차를 따르세요.",
-  "$generatedAt": "2026-11-30T10:19:22.389Z",
+  "$generatedAt": "2026-12-01T02:40:31.260Z",
   "color-primitive": {
     "$extensions": {
       "com.figma.modes": [
@@ -13628,6 +13628,23 @@
             }
           }
         },
+        "on-fixed-dark": {
+          "$type": "color",
+          "$value": "{color-primitive.neutral.light-alpha.200}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:3907:62501",
+            "com.figma.modeValues": {
+              "light/rikaride": "{color-primitive.neutral.light-alpha.200}",
+              "dark/rikaride": "{color-primitive.neutral.light-alpha.200}",
+              "light/govt-navy": "{color-primitive.neutral.light-alpha.300}",
+              "light/sky-blue": "{color-primitive.neutral.light-alpha.300}",
+              "light/coral-orange": "{color-primitive.neutral.light-alpha.300}",
+              "light/ocean-teal": "{color-primitive.neutral.light-alpha.300}",
+              "light/mango-yellow": "{color-primitive.neutral.light-alpha.300}",
+              "light/dusk-magenta": "{color-primitive.neutral.light-alpha.300}"
+            }
+          }
+        },
         "on-light": {
           "$type": "color",
           "$value": "{color-primitive.neutral.dark-alpha.50}",
@@ -13636,6 +13653,23 @@
             "com.figma.modeValues": {
               "light/rikaride": "{color-primitive.neutral.dark-alpha.50}",
               "dark/rikaride": "{color-primitive.neutral.light-alpha.50}",
+              "light/govt-navy": "{color-primitive.neutral.dark-alpha.50}",
+              "light/sky-blue": "{color-primitive.neutral.dark-alpha.50}",
+              "light/coral-orange": "{color-primitive.neutral.dark-alpha.50}",
+              "light/ocean-teal": "{color-primitive.neutral.dark-alpha.50}",
+              "light/mango-yellow": "{color-primitive.neutral.dark-alpha.50}",
+              "light/dusk-magenta": "{color-primitive.neutral.dark-alpha.50}"
+            }
+          }
+        },
+        "on-fixed-light": {
+          "$type": "color",
+          "$value": "{color-primitive.neutral.dark-alpha.50}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:3907:62502",
+            "com.figma.modeValues": {
+              "light/rikaride": "{color-primitive.neutral.dark-alpha.50}",
+              "dark/rikaride": "{color-primitive.neutral.dark-alpha.50}",
               "light/govt-navy": "{color-primitive.neutral.dark-alpha.50}",
               "light/sky-blue": "{color-primitive.neutral.dark-alpha.50}",
               "light/coral-orange": "{color-primitive.neutral.dark-alpha.50}",

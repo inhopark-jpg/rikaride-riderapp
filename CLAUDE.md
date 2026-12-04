@@ -44,6 +44,8 @@ Figma 디자인 시스템을 코드로 옮기는 프로젝트다. **상세 규�
 
 예외: 로고·국기처럼 고유 색이 있는 아이콘은 `src/assets/icons/` 의 SVG·PNG 파일 안에서만 색 코드를 쓴다. 컴포넌트 코드는 여전히 토큰만 쓴다.
 
+모션은 디자인 토큰이 아니다. 시간·곡선 값은 `src/lib/motion.ts` 의 프리셋(`spring('short')`·`linear('short')`, CSS 는 `var(--motion-linear-short)` 등)으로만 쓰고, 컴포넌트에 시간·곡선 숫자나 Tailwind `duration-*`·`ease-*` 유틸을 직접 쓰지 않는다. Figma `Motion` 페이지의 토큰 표는 `motion.ts` 의 사본이다 — 값을 바꾸면 그 표도 같이 고친다. Storybook `Motion` 페이지(`src/docs/Motion/`)는 같은 문서다: 토큰 표는 `motion.ts` 에서 자동 계산되고, 번역표(`nativeTransitions.ts`)와 고르는 법 문장은 Figma 표·spec 과 손으로 맞춘다.
+
 `src/styles/theme.css` 는 **자동 생성물이다. 직접 수정하면 다음 빌드에 덮어써진다.** 값을 바꾸려면 `tokens/design-tokens.json` 을 고치고 `npm run tokens:build` 를 실행한다.
 
 ## 컴포넌트 구조
@@ -93,6 +95,12 @@ btn-ghost/pattern-go-back    → PatternBtnGhostGoBack.tsx
 에이전트는 **새 컨텍스트에서 시작한다.** 지금 세션에서 읽은 룰북 내용은 전달되지 않으므로, 에이전트가 스스로 `docs/README.md` 를 읽고 필요한 룰북을 Read 하게 되어 있다. 위임할 때 룰북 내용을 프롬프트에 복사해 넣지 마라 — 사본이 생기면 원본과 어긋난다.
 
 Figma 를 다루는 에이전트에 위임할 때는 **아래 "Figma 파일" 섹션의 fileKey 와 승인된 계획을 프롬프트에 넣는다.** 서브에이전트는 사용자에게 질문할 수 없으므로 승인은 항상 메인이 받는다.
+
+`figma-implementer` 에 위임할 때는 작업 난이도를 보고 Agent 도구의 `model` 을 고른다. 에이전트 파일에는 `model:` 이 없어 고르지 않으면 메인과 같은 모델이 돈다. 모델은 에이전트가 시작되기 전에 정해지므로 이 판단은 메인이 한다.
+
+- 단순 — 구조가 하나이고 룰북·기존 컴포넌트로 답이 정해지는 구현(변형 추가, 기존 패턴 반복): `model: sonnet`
+- 복잡 — 중첩 레이어 판별, 모드 오버라이드, liquid-glass 처럼 판단이 필요한 구현: 모델을 지정하지 않는다
+- 고른 모델과 이유를 4단계 계획 보고서에 한 줄로 적어 승인받는다
 
 ## Figma 파일
 

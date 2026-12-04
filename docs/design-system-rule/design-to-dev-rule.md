@@ -22,8 +22,8 @@
 | 템플릿 | `btn-ghost` | `BtnGhost` |
 | 패턴 | `btn-ghost/pattern-go-back` | `PatternBtnGhostGoBack` |
 | 빌딩블록 + 패턴 | `.btn-ghost/pattern-save-item` | `_PatternBtnGhostSaveItem` |
-| 템플릿 없는 패턴 | `pattern-loading-overlay` | `PatternLoadingOverlay` |
-| 템플릿 없는 빌딩블록 패턴 | `.pattern-scrim` | `_PatternScrim` |
+| 템플릿 없는 패턴 | `pattern-empty-result` | `PatternEmptyResult` |
+| 템플릿 없는 빌딩블록 패턴 | `.pattern-copyright` | `_PatternCopyright` |
 
 ---
 

@@ -52,9 +52,10 @@ const INNER: Record<BtnOutlineContent, { main: string; sub: string; disabled: st
 /**
  * 눌림. 면이 없어서 `state/pressed/on-light` 가 곧 면이 된다 (color-token-rule.md §4).
  * 세 content 모두 같은 토큰이다 — 눌림 variant 3개를 `get_variable_defs` 로 확인했다.
- * `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시.
+ * `:active` 는 실제 누름, `data-state="pressed"` 는 눌린 모양 고정 표시. 면 색이 누를 때 즉시, 뗄 때 `linear/short` 로 바뀐다 (index.css `transition-pressed`).
+ * 눌리면 크기가 `PRESS_SCALE` 배로 `spring/short` 를 따라 줄어든다 (index.css `pressed-scale`).
  */
-const PRESSED = 'enabled:active:bg-state-pressed-on-light data-[state=pressed]:bg-state-pressed-on-light'
+const PRESSED = 'transition-pressed pressed-scale enabled:active:bg-state-pressed-on-light data-[state=pressed]:bg-state-pressed-on-light'
 
 /**
  * `btn-outline` — 테두리만 있는 아웃라인 버튼. Primary·Secondary 보다 강조가 낮은 액션에 쓴다.

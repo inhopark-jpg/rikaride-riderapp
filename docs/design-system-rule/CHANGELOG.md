@@ -14,6 +14,23 @@
 
 ---
 
+## 2026-12-04
+- **annotation-rule.md** §8 「양식」·「예」 — 모션 주석의 `적용:` 줄·키프레임 블록·`플랫폼:` 줄 사이에 빈 줄 — 한 덩어리로 붙어 있어 읽기 어려웠다 (사용자 지시)
+- **annotation-rule.md** §8 「양식」·「토큰 고르기」·「예」, §9 — 바로 바뀌는 경우의 이름을 `즉시` → `instant`, 토큰·칩 이름은 번역하지 않음, 곡선(spring·linear)을 어디에 쓸지 제약을 두지 않음(모션마다 고름) — 사용자가 Figma spec 을 직접 고쳐 정함: 국문 이름은 slide-in 을 '옆으로-밀기' 라 부르는 것과 같고, 곡선 적용 범위를 못 박을 이유가 없다 (사용자 승인)
+- **annotation-rule.md** §7 「전환 칩」·§8 「토큰 고르기」 — Figma `Motion` 페이지 표 이름을 따라 `native-transition` → `native-motion`, `motion-token` → `custom-motion` — Figma 섹션·표 이름 변경 (사용자 승인)
+- **annotation-rule.md** §1 표·§8 「위치」, **FIGMA-GUIDEBOOK.md** §4 주석 달기 — 모션 annotation 위치를 브래킷 라벨로 못 박지 않고 "모션이 가장 잘 드러나는 곳"으로(보통 도착 variant 브래킷 라벨, 레이어, 주석 섹션 안) — 브래킷이 아닌 자리에 달아야 하는 경우가 생겨도 규칙 위반이 되지 않게 (사용자 승인)
+- **annotation-rule.md** §1 「주석 종류」, **FIGMA-GUIDEBOOK.md** §4 주석 달기 — 주석 글(annotation·spec·주석 컴포넌트 텍스트)에 코드 파일·경로, 문서 파일, Storybook 등 Figma 밖 자료를 언급하지 않고 규칙 자체를 적음 — Figma 만 보는 사람은 워크스페이스·룰북·Storybook 의 존재를 몰라 혼동한다 (사용자 승인)
+- **annotation-rule.md** §9 오류 패턴 예시 — 칩 예시에서 `modal` 을 `dialog` 로 — 전체 화면으로 덮어 띄우는 `page.*.modal` 칩을 삭제했다 (쓰는 화면이 없고, 사용자가 의도한 fade 와 달랐다) (사용자 승인)
+- **annotation-rule.md** §7 「전환 칩」·§9, **FIGMA-GUIDEBOOK.md** §4 주석 달기 — 전환 칩 이름은 움직임이 아니라 이동의 의미(stack·modal 등)로 짓고 각 플랫폼 기본 움직임을 따름, 칩은 화면 이동·화면 위에 뜨는 요소에만(화면 안 요소의 등장·사라짐은 커스텀 모션), 칩마다 「쓰는 때」를 벗어나지 않음 — slide-in·fade 처럼 모양을 가리키는 이름이 "두 플랫폼 모두 그 모양으로 구현"으로 읽혀 플랫폼 기본값을 따르게 하려는 의도와 어긋났다 (사용자 승인)
+- **annotation-rule.md** 머리말·§0·§1·§4, 새 §7 「화면 이동 — navigation-indicator」·§8 「모션 주석」, 오류 패턴 §7→§9, **FIGMA-GUIDEBOOK.md** §4 주석 달기, **README.md**·**GUIDEBOOK.md** 설명 — annotation 카테고리 `모션` 신설(정의된 카테고리에 해당할 때만 카테고리를 단다), 화면 이동·네이티브 전환은 navigation-indicator 칩으로, 커스텀 모션은 키프레임·바뀌는 것·토큰(spring/linear × short/medium/long) 양식과 variant 범위(`적용:`)·플랫폼 줄로 적음 — 개발자가 카테고리 없는 모션 주석을 알아보지 못했고, 네이티브와 커스텀 모션을 적는 법이 정해져 있지 않았다 (사용자 승인 — 섹션별 승인)
+
+## 2026-12-02
+- **component-structure-rule.md** §1 레이어 표·템플릿 설명·복합 템플릿·「레이어 판별 — 2단계 테스트」 사전 확인과 2단계·「중첩 규칙」·스켈레톤 안 부품의 색, §3 핵심 스키마 예시·추가 규칙 4·6, §7 오류 패턴 표, **design-to-dev-rule.md** §2 변환 표, **FIGMA-GUIDEBOOK.md** 레이어 표·판별·중첩·이름 표 — 콘텐츠 자리가 처음부터 없는 컴포넌트는 패턴이 아니라 템플릿으로 정함 (`pattern-` 없음). 레이어는 수정 가능한 속성 개수가 아니라 소유하는 것(§6)으로 가른다. 콘텐츠의 범위를 "의미를 전하는 텍스트·아이콘과 그것을 담은 중첩 인스턴스"로 명시하고, 스켈레톤이 콘텐츠 자리가 없는 빌딩블록 템플릿을 부품으로 담을 수 있게 함. 템플릿 없는 패턴 예시를 고정 문구가 있는 가상 이름으로 교체 — 스위치·스크림·그라디언트 레이어·로딩 로티가 수정할 것이 없다는 이유만으로 `pattern-` 이 붙어 이름이 어색했고, 같은 논리면 자기 색을 가진 이미지(국기·브랜드 아이콘)도 모두 패턴이 되어야 했다. 단색 아이콘 글리프의 레이어는 이번에 정하지 않음 (사용자 승인 — 섹션별 승인)
+
+## 2026-12-01
+- **color-token-rule.md** §3 「최상위 선택」 차용 예시, **.claude/CLAUDE.md** 「룰북 편집 프로토콜」, **tokens/verify-rulebook.mjs** ④ — 차용 예시를 `pattern-switch` 의 토큰 연결 대신 일반 명사 "스위치"와 차용 조건 1·2 로 다시 적음. 예시 하나에 실제 컴포넌트 이름과 구체 토큰 경로를 함께 쓰지 않는다는 원칙을 프로토콜에 추가하고, 한 줄에 둘이 함께 있으면 `rulebook:verify` 가 경고하게 함 — Figma 의 `pattern-switch` 가 다른 토큰(`surface/info/fixed-deep/*`·`surface/neutral/inverse/*`·`surface/neutral/fixed-pale/*`)으로 바뀌어 예시가 틀린 말이 됐다. 현재 연결을 받아 적은 예시는 Figma 가 바뀔 때마다 고쳐야 한다 (사용자 승인 — 섹션별 승인)
+- **color-token-rule.md** §1 최상위 표·§4 표와 「pressed」·§7 치트시트·§9 「다크모드 값을 산출하는 방법」 예외표, **FIGMA-GUIDEBOOK.md** 최상위 목록·눌림 설명·치트시트, **tokens/audit-rules.json** `contextRules` — `state/pressed/on-fixed-dark`·`on-fixed-light` 추가. 모드와 무관하게 고정된 면(`fixed-*`) 위의 눌림은 이 둘을 쓰고 아래 면의 실제 밝기로 고르며, 다크에서도 라이트 값을 그대로 둔다. 「pressed」의 "고정된 면·사진·지도 위에서는 그 영역에 모드를 지정한다"는 문장은 이 규칙으로 바꾸고 사진·지도는 정하지 않음. 감사는 각각 `surface/neutral/fixed-deep/base`·`fixed-pale/base` 위에서 잰다 — `on-light`·`on-dark` 는 모드를 따라 뒤집혀 고정된 면 위에서 한쪽 모드의 덧칠 방향이 반대가 됐고(`pattern-switch` 켜짐 트랙), 모드 지정은 모드를 따라가야 하는 레이어가 함께 있는 컴포넌트에는 쓸 수 없었다. 사진·지도까지 정하는 것은 과하다고 판단 (사용자 승인 — 섹션별 승인)
+
 ## 2026-11-30
 - **effect-token-rule.md** §5 「gradient」 표 방향 행, **FIGMA-GUIDEBOOK.md** 그라디언트 설명 — 방향 뜻을 "불투명한 쪽이 붙는 곳"에서 "사라지는 쪽"으로 고침. 같은 행의 예시(`down` 은 위가 진하고 아래로 사라짐)·실제 토큰과 어긋나는 문장이었음 (사용자 승인 — 섹션별 승인)
 - **effect-token-rule.md** §2 「uniform vs progressive」 progressive 설명·§6 치트시트 — progressive blur 방향 접미사를 `-downward`/`-upward` 에서 `-down`/`-up`/`-left`/`-right` 로 (그라디언트와 같은 뜻: 흐림이 사라지는 쪽). Figma 에서 스타일·변수 이름을 `mid-down`·`mid-up` 으로 바꾸고 가로 방향 `mid-left`·`mid-right` 를 추가함 — `.pattern-gradient-layer` 좌우 variant 의 흐림이 세로로 걸려 있던 문제 (사용자 승인 — 섹션별 승인)
