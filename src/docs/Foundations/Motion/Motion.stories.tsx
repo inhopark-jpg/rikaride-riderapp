@@ -5,10 +5,10 @@ import { motion } from 'motion/react'
 import { BtnOutline } from '@/components/Button/BtnOutline'
 import { MOTION, handoff, linear, spring } from '@/lib/motion'
 import type { MotionPreset } from '@/lib/motion'
-import { DocPage, withStoryNote } from '../DocPage'
+import { DocPage } from '../DocPage'
 import { CAPTION, CELL, HEAD, LABEL, TABLE } from '../docTable'
-import { FIGMA } from '../docTokens'
 import { NATIVE_TRANSITIONS } from './nativeTransitions'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /*
  * Figma `Motion` 페이지와 같은 문서 — `custom-motion` 표(+ 재생)와 spec 「커스텀 모션」, `native-motion` 표와 spec 「네이티브 모션」.
@@ -174,9 +174,8 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { page: DocPage, description: { component: 'Figma `Motion` 페이지와 같은 내용이다.' } },
-    design: { type: 'figma', url: FIGMA + '4031-1369' },
+    design: { type: 'figma', url: figmaNode('4031-1369') },
   },
-  decorators: [withStoryNote],
 } satisfies Meta
 
 export default meta

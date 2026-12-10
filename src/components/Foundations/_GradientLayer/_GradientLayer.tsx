@@ -43,7 +43,10 @@ function blurLayer(radius: string, fadeTo: string): CSSProperties {
 }
 
 /**
- * `.gradient-layer` —콘텐츠 가장자리를 서피스 색으로 녹여 없애는 그라디언트 막.
+ * 콘텐츠 위에 얹어 그라디언트로 자연스럽게 페이드 처리하는 스크림 레이어 컴포넌트입니다.
+ * - 이미지 위 텍스트 가독성 확보, 스크롤 영역 엣지 페이드, 섹션 경계 처리 등에 활용
+ * - type / direction / background-blur 세 가지 프로퍼티 조합으로 8가지 variant 제공
+ * - 배경색 변수와 연결되어 다크/라이트 모드 전환 시 자동 대응
  *
  * Figma 처럼 흐림이 아래(뒤 콘텐츠를 흐림), 그라디언트 색이 위에 놓인다. 두 층은 같은 칸에 겹쳐 쌓아(grid)
  * 위치 지정 없이 이 요소의 크기를 그대로 채운다 — 크기·위치는 쓰는 쪽이 `className` 으로 준다.

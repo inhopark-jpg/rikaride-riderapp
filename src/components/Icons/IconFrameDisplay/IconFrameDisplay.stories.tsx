@@ -5,6 +5,7 @@ import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { IconFrameDisplay } from './IconFrameDisplay'
 import type { IconFrameDisplaySize } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /** display Text Style 스텝 ↔ icon-frame 모드. display 는 bold 하나뿐이다 (text-style-rule.md §3). */
 const STEPS: Array<{ size: IconFrameDisplaySize; label: string; textStyle: string }> = [
@@ -43,7 +44,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=118-445',
+      url: figmaNode('118-445'),
     },
   },
   decorators: [withIconPicker],

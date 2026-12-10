@@ -5,6 +5,7 @@ import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { IconFrameStandalone } from './IconFrameStandalone'
 import type { IconFrameStandaloneSize } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 const SIZES: IconFrameStandaloneSize[] = [
   'size-1',
@@ -25,7 +26,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=118-745',
+      url: figmaNode('118-745'),
     },
   },
   decorators: [withIconPicker],

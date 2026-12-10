@@ -19,7 +19,7 @@ const INNER: Record<BadgeGhostType, string> = {
 }
 
 /**
- * `badge-ghost` — 면 없이 색 글자·아이콘만 있는 배지.
+ * 면 없이 색 글자·아이콘만 있는 배지.
  *
  * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서 배지 `size` 에 맞춰 아이콘 크기가 정해진다.
  * `leadingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).

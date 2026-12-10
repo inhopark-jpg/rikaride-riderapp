@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { _GradientLayer } from '@/components/Foundations/_GradientLayer'
 import type { GradientLayerDirection, GradientLayerType } from '@/components/Foundations/_GradientLayer/types'
 import { Backdrop } from '../Backdrop'
-import { DocPage, withStoryNote } from '../DocPage'
-import { FIGMA, TOKENS } from '../docTokens'
+import { DocPage } from '../DocPage'
+import { TOKENS } from '../docTokens'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /*
  * Figma `Colors` 페이지의 gradient — spec 「gradient」와 같은 문장, 색상 스타일마다 예시 하나.
@@ -49,9 +50,8 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { page: DocPage, description: { component: GRADIENT_GUIDE } },
-    design: { type: 'figma', url: FIGMA + '3558-50376' },
+    design: { type: 'figma', url: figmaNode('3558-50376') },
   },
-  decorators: [withStoryNote],
 } satisfies Meta
 
 export default meta

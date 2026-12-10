@@ -53,7 +53,10 @@ const PRESSED_INK = {
 } as CSSProperties
 
 /**
- * `radio` — 여러 항목 중 정확히 1개를 고르는 라디오 버튼.
+ * - 여러 항목 중 정확히 1개를 선택하는 라디오 버튼
+ * - .skeleton/radio 를 감싸며 size·label 은 스켈레톤 속성을 노출해서 사용
+ * - 아이콘 + 우측 레이블 구조 (interactive/ghost 그룹)
+ * - selected=true 여도 색상은 변하지 않음 — 아이콘 형태로만 구분
  *
  * 선택돼도 색은 그대로이고 아이콘 모양(`radio-button` · `radio-button-checked`)만 바뀐다.
  * 같은 `name` 을 준 라디오끼리 한 그룹이 된다. 레이블을 눌러도 선택된다.

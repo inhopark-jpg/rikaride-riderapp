@@ -5,6 +5,7 @@ import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { IconFrameHeadline } from './IconFrameHeadline'
 import type { IconFrameHeadlineSize } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /** headline Text Style 스텝 ↔ icon-frame 모드. headline 은 bold 하나뿐이다 (text-style-rule.md §3). */
 const STEPS: Array<{ size: IconFrameHeadlineSize; label: string; textStyle: string }> = [
@@ -43,7 +44,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=118-361',
+      url: figmaNode('118-361'),
     },
   },
   decorators: [withIconPicker],

@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
 import { SOCIAL_MEDIA_ICONS_SET_NODE, SOCIAL_MEDIA_ICON_NODES, SOCIAL_PLATFORMS } from '@/assets/icons/manifest'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { SocialMediaIcons } from './SocialMediaIcons'
 
-const FIGMA = 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id='
-const node = (id: string) => FIGMA + id.replace(':', '-')
 const PLATFORMS = SOCIAL_PLATFORMS.map((p) => p.platform)
 
 function resolveColor(scope: Element, value: string) {
@@ -31,7 +29,7 @@ const meta = {
   component: SocialMediaIcons,
   parameters: {
     layout: 'padded',
-    design: { type: 'figma', url: node(SOCIAL_MEDIA_ICONS_SET_NODE) },
+    design: { type: 'figma', url: figmaNode(SOCIAL_MEDIA_ICONS_SET_NODE) },
   },
   args: { platform: 'Facebook', flat: false },
   argTypes: {
@@ -44,7 +42,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  parameters: { design: { type: 'figma', url: node(SOCIAL_MEDIA_ICON_NODES.Facebook.color) } },
+  parameters: { design: { type: 'figma', url: figmaNode(SOCIAL_MEDIA_ICON_NODES.Facebook.color) } },
   play: async ({ canvasElement }) => {
     const svg = canvasElement.querySelector<SVGSVGElement>('svg[data-platform="Facebook"]')!
     await expect(svg).toHaveAttribute('data-flat', 'false')

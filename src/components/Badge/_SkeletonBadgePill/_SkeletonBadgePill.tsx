@@ -50,7 +50,7 @@ const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1,
 const ROOT = 'inline-flex shrink-0 items-center justify-center overflow-clip rounded-global-radius-full'
 
 /**
- * `.skeleton/badge-pill` — 모든 pill 배지의 형태.
+ * 모든 배지의 베이스가 되는 컴포넌트이며 배지의 사이즈, 레이아웃, 그리고 표시 가능한 내부 요수들을 정의합니다. 해당 컴포넌트의 색상을 변경하여 다양한 형태의 배지를 만들 수 있습니다.
  *
  * - `xs`: 높이 `size-4`, 너비는 높이를 따라간다(Figma 비율 잠금 → `aspect-square`). 내용은 그리지 않는다
  *   (Figma 에서도 내용이 투명도 0 으로 4×4 밖에 잘려 보이지 않는다).

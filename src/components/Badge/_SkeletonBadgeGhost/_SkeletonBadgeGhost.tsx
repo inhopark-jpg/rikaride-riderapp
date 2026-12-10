@@ -47,7 +47,8 @@ const SIZE: Record<
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
 /**
- * `.skeleton/badge-ghost` — 면 없는 배지의 형태.
+ * 모든 배지의 베이스가 되는 컴포넌트이며 배지의 사이즈, 레이아웃, 그리고 표시 가능한 내부 요수들을 정의합니다. 해당 컴포넌트의 색상을 변경하여 다양한 형태의 배지를 만들 수 있습니다.
+ *
  * [앞 아이콘] [텍스트] 를 가운데 정렬. 아이콘 프레임은 루트의 `data-icon-scale` 을 물려받는다.
  */
 export function _SkeletonBadgeGhost({

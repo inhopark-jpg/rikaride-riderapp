@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { glyphArgType } from '../../../../.storybook/icon-picker'
 import { _SkeletonBadgeGhost } from './_SkeletonBadgeGhost'
 import type { SkeletonBadgeGhostSize } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /**
  * Figma 스켈레톤이 형태가 보이도록 칠해 둔 자리표시 글자색(`inner/neutral/default/base`)을 토큰 유틸로 옮긴 것이다.
@@ -20,7 +21,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=2498-12571',
+      url: figmaNode('2498-12571'),
     },
   },
   args: {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within } from '@storybook/test'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import type { SkeletonCheckboxSize } from '../_SkeletonCheckbox'
 import { Checkbox } from './Checkbox'
 import type { CheckboxSelected } from './types'
@@ -22,7 +22,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=2390-478',
+      url: figmaNode('2390-478'),
     },
   },
   args: {

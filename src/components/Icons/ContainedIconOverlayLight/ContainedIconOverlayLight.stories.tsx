@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
 import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { ContainedIconOverlayLight } from './ContainedIconOverlayLight'
 import type { ContainedIconOverlayLightType } from './types'
 
@@ -40,7 +40,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=2075-15917',
+      url: figmaNode('2075-15917'),
     },
   },
   args: {

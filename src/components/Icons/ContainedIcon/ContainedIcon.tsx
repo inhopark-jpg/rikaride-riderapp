@@ -31,7 +31,7 @@ const NEGATIVE: Record<ContainedIconType, string> = {
 }
 
 /**
- * `contained-icon` — 아이콘을 원형 면 안에 담아 상태·카테고리를 색으로 구분한다.
+ * 아이콘을 원형 배경 안에 담아 표시하는 프레임입니다. 상태나 카테고리를 색상으로 구분할 때 사용합니다.
  *
  * 안쪽에 `icon-frame-standalone`(`size-4`)이 들어 있어서 아이콘 크기는 고정이다.
  * `icon` 에는 아이콘만 넘긴다 (`IconFrameStandalone` 으로 감싸지 않는다).

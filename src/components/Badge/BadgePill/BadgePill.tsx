@@ -28,7 +28,7 @@ const DOT: Record<BadgePillType, string> = {
 }
 
 /**
- * `badge-pill` — 색 면이 있는 pill 배지.
+ * 색 면이 있는 pill 배지.
  *
  * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서 배지 `size` 에 맞춰 아이콘 크기가 정해진다.
  * `leadingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).

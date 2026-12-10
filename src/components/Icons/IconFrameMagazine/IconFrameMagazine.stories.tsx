@@ -5,6 +5,7 @@ import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { IconFrameMagazine } from './IconFrameMagazine'
 import type { IconFrameMagazineSize } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /** magazine Text Style 스텝 ↔ icon-frame 모드. magazine 은 regular·bold 두 굵기이고, 굵기는 프레임 선택과 무관하다. */
 const STEPS: Array<{ size: IconFrameMagazineSize; label: string; textStyle: string }> = [
@@ -38,7 +39,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=150-981',
+      url: figmaNode('150-981'),
     },
   },
   decorators: [withIconPicker],

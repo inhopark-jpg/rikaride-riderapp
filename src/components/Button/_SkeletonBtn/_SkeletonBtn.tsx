@@ -35,6 +35,9 @@ const TEXT_GROUP: Record<SkeletonBtnElementLayout, Record<SkeletonBtnSize, strin
 /** Figma 텍스트 노드에 켜져 있는 OpenType 기능 (Text Style 5속성에는 포함되지 않는다). */
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
+/**
+ * 모든 버튼의 베이스가 되는 컴포넌트이며 버튼의 사이즈, 레이아웃, 그리고 표시 가능한 내부 요소들을 정의합니다. 해당 컴포넌트의 색상을 변경하여 Primary, Secondary, Outlined 등 다양한 버튼 스타일을 만들 수 있습니다.
+ */
 export function _SkeletonBtn({
   size = 'lg',
   elementLayout = 'centered',

@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, waitFor } from '@storybook/test'
 import { COUNTRY_CODES, COUNTRY_FLAG_NODES, COUNTRY_FLAG_SET_NODE, COUNTRY_FLAG_SIZES } from '@/assets/icons/manifest'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { CountryFlag } from './CountryFlag'
 
-const FIGMA = 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id='
-const node = (id: string) => FIGMA + id.replace(':', '-')
 
 function resolveColor(scope: Element, value: string) {
   const probe = document.createElement('span')
@@ -39,7 +37,7 @@ const meta = {
   component: CountryFlag,
   parameters: {
     layout: 'padded',
-    design: { type: 'figma', url: node(COUNTRY_FLAG_SET_NODE) },
+    design: { type: 'figma', url: figmaNode(COUNTRY_FLAG_SET_NODE) },
   },
   args: { countryCode: 'KR' },
   argTypes: {
@@ -51,7 +49,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  parameters: { design: { type: 'figma', url: node(COUNTRY_FLAG_NODES.KR) } },
+  parameters: { design: { type: 'figma', url: figmaNode(COUNTRY_FLAG_NODES.KR) } },
   play: async ({ canvasElement }) => {
     await expectFlag(canvasElement.querySelector<SVGSVGElement>('svg[data-country-code="KR"]')!)
   },

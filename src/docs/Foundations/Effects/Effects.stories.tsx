@@ -3,9 +3,10 @@ import { expect } from '@storybook/test'
 import { _GradientLayer } from '@/components/Foundations/_GradientLayer'
 import type { GradientLayerDirection } from '@/components/Foundations/_GradientLayer/types'
 import { Backdrop } from '../Backdrop'
-import { DocPage, withStoryNote } from '../DocPage'
+import { DocPage } from '../DocPage'
 import { CAPTION, CELL, HEAD, LABEL, SUB, TABLE } from '../docTable'
-import { FIGMA, attrMode, leaves, node, valueIn } from '../docTokens'
+import { attrMode, leaves, node, valueIn } from '../docTokens'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /*
  * Figma `Effects` 페이지의 문서 — spec 「효과」와 같은 문장, 효과를 실제로 건 예시, 값 표.
@@ -130,9 +131,8 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { page: DocPage, description: { component: GUIDE } },
-    design: { type: 'figma', url: FIGMA + '3558-50374' },
+    design: { type: 'figma', url: figmaNode('3558-50374') },
   },
-  decorators: [withStoryNote],
 } satisfies Meta
 
 export default meta

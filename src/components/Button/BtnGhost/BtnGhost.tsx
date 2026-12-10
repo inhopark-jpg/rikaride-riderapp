@@ -84,7 +84,13 @@ const PRESSED_ON_SURFACE =
   'data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
 /**
- * `btn-ghost` — 버튼 위계에서 가장 낮은 순위의 버튼. 기본적으로 배경 색이 없다.
+ * - 버튼 위계에서 가장 낮은 순위의 버튼 컴포넌트
+ * - 기본적으로 배경 색상 없음
+ * - overlay 속성으로 연한 배경 선택 가능 (none / default / light / brand)
+ * - Destructive / Non-destructive 두 가지 용도 지원
+ * - 아이콘, 메인 텍스트, 서브 텍스트 포함 형태 및 더보기(말줄임) 형태 지원
+ *
+ * `liquid-glass=true` 는 웹에서 만들지 않는다 — iOS 는 Liquid Glass 를 쓴다.
  *
  * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
  * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).

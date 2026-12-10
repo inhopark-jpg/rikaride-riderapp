@@ -7,8 +7,6 @@ import themeCss from '@/styles/theme.css?raw'
  * 문서에 값을 손으로 옮겨 적지 않으므로 Figma 에서 재추출하면 표도 따라 바뀐다.
  */
 
-export const FIGMA = 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id='
-
 interface Leaf {
   $type: string
   $value: unknown

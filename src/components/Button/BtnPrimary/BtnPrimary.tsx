@@ -54,7 +54,13 @@ const PRESSED: Record<BtnPrimaryContent, string> = {
 }
 
 /**
- * `btn-primary` — 주요 액션(CTA)용 버튼.
+ * - 주요 액션을 위한 기본 버튼 컴포넌트
+ * - 페이지 내에서 가장 중요한 CTA(Call to Action)에 사용
+ * - 브랜드 색상 사용
+ * - Destructive / Non-destructive 두 가지 용도 지원
+ * - 아이콘, 메인 텍스트, 서브 텍스트 포함 형태 및 더보기(말줄임) 형태 지원
+ *
+ * `liquid-glass=true` 는 웹에서 만들지 않는다 — iOS 는 Liquid Glass 를 쓴다.
  *
  * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
  * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).

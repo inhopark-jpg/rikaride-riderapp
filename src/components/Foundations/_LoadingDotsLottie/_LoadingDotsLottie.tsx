@@ -9,6 +9,10 @@ const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(
 /** 가로세로 비율은 Lottie 원본(w × h) 그대로 고정이다. 크기는 쓰는 쪽이 너비나 높이 토큰 하나로 정한다 (Figma 인스턴스와 같다). */
 const ASPECT_RATIO = `${loadingDots.w} / ${loadingDots.h}`
 
+/**
+ * 앱 내에서 사용되는 기본 로딩 애니메이션입니다.
+ * 애니메이션 lottie 파일 원본은 다음 폴더에서 받을 수 있습니다: 구글 드라이브
+ */
 export function _LoadingDotsLottie({ className, style, ...rest }: LoadingDotsLottieProps) {
   const containerRef = useRef<HTMLSpanElement>(null)
 

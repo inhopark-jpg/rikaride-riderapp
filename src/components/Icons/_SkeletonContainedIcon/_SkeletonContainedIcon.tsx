@@ -4,7 +4,9 @@ import type { SkeletonContainedIconProps } from './types'
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')
 
 /**
- * `.skeleton/contained-icon` — 원형 면 + 사방 `spacing-8` padding + `icon-frame-standalone`(`size-4`).
+ * 모든 컨테이너 아이콘의 베이스가 되는 컴포넌트이며 원형 면의 크기와 안쪽 아이콘 프레임을 정의합니다. 해당 컴포넌트의 색상을 변경하여 다양한 형태의 컨테이너 아이콘을 만들 수 있습니다.
+ *
+ * 원형 면 + 사방 `spacing-8` padding + `icon-frame-standalone`(`size-4`).
  * 너비는 `size/size-48` 고정, 높이는 Figma 의 고정 비율(1:1)처럼 너비를 따른다 — chevron 같은 좁은 아이콘이 들어가도 정사각형이다.
  * 색은 갖지 않는다. 템플릿이 `className` 으로 면색(`bg-*`)과 아이콘색(`text-*`)을 넣는다.
  */
