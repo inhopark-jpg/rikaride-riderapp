@@ -15,7 +15,7 @@
 
 ## 절차
 
-전체 맥락과 보고 형식은 `docs/TOKENS.md`에 있습니다. 여기는 명령만 적습니다.
+전체 맥락과 보고 형식은 `docs/code-rule/TOKENS.md`에 있습니다. 여기는 명령만 적습니다.
 
 ```
 1. figma-dump.js 의 step1_listCollections 를 use_figma 로 실행

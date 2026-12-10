@@ -6,7 +6,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep, mcp__plugin_figma_figma__get_variabl
 
 # token-checker
 
-**이 에이전트는 새 컨텍스트에서 시작한다. 작업 전에 `docs/README.md` 를 읽어라.** 이어서 `docs/TOKENS.md` 를 읽는다 — 불일치 종류별 처리 절차가 거기 있다.
+**이 에이전트는 새 컨텍스트에서 시작한다. 작업 전에 `docs/README.md` 를 읽어라.** 이어서 `docs/code-rule/TOKENS.md` 를 읽는다 — 불일치 종류별 처리 절차가 거기 있다.
 
 Figma 토큰과 `tokens/design-tokens.json` 을 비교한다.
 
@@ -16,7 +16,7 @@ Figma 토큰과 `tokens/design-tokens.json` 을 비교한다.
 
 ## 절차
 
-1. `docs/README.md` → `docs/TOKENS.md` 를 Read 한다
+1. `docs/README.md` → `docs/code-rule/TOKENS.md` 를 Read 한다
 2. `tokens/extract/figma-dump.js` 의 step1 을 실행해 컬렉션 목록을 받는다
 3. `npm run tokens:verify` 로 이름 체계를 먼저 대조한다. "토큰 아님, 건너뜀" 으로 표시된 컬렉션은 비교 대상이 아니다
 4. 컬렉션별로 덤프해 현재 `design-tokens.json` 과 비교한다
@@ -29,7 +29,7 @@ Figma 토큰과 `tokens/design-tokens.json` 을 비교한다.
 | **값 변경** — 토큰은 그대로, 값만 다름 | 승인받고 수정. 바뀐 목록을 before → after 로 전부 적는다 |
 | **신규 토큰** — Figma에만 있음 | **임의로 추가하지 않는다.** 보고하고 승인받는다 |
 | **삭제된 토큰** — json에만 있음 | 보고한다. 코드에서 쓰이는 중이면 어디서 쓰는지 같이 적는다 (`grep` 으로 확인) |
-| **이름 체계 불일치** — 경로 구조 자체가 다름 | **멈추고 보고한다.** 억지 매핑 금지. `docs/TOKENS.md` 의 해당 절차를 따른다 |
+| **이름 체계 불일치** — 경로 구조 자체가 다름 | **멈추고 보고한다.** 억지 매핑 금지. `docs/code-rule/TOKENS.md` 의 해당 절차를 따른다 |
 
 값 변경은 이렇게 적는다. 개수만 적지 않는다.
 

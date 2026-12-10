@@ -14,6 +14,12 @@
 
 ---
 
+## 2026-12-11
+- (룰북 본문 변경 없음) **docs/** 폴더 개편 — `GUIDEBOOK.md`·`FIGMA-GUIDEBOOK.md` → `human-guide/`, `TOKENS.md` → `code-rule/`, `docs/README.md` 에 「폴더 기준」 신설, `rulebook:verify` 가 `code-rule/` 도 검사. 이 폴더는 Figma 와 그 안의 디자인 시스템을 읽고 만들고 고치는 법만 담는다 (사용자 결정)
+
+## 2026-12-10
+- **annotation-rule.md** §5 「컴포넌트 설명 — description · spec」(+머리말·§0·§1·§4·§9), **component-structure-rule.md** §3 「variant 로 묶을지…」, **README.md**·**FIGMA-GUIDEBOOK.md** §4·**GUIDEBOOK.md** §3-B 요약 — 컴포넌트 전체 설명은 description 이 기본, 사람이 캔버스에서 꼭 봐야 하는 것과 description 칸이 없는 대상은 spec 또는 annotation(정해진 기준 없이 상황에 맞게), description 의 내용을 캔버스 주석에 반복하지 않음 — 실제 설명 대부분이 description 에 있고, 같은 내용을 두 곳에 두지 않기 위해 (사용자 지시)
+
 ## 2026-12-07
 - (룰북 본문 변경 없음, Figma·Storybook) 전환 칩 `overlay.tooltip` 삭제, 스낵바·툴팁에 커스텀 모션 주석 — 둘 다 iOS 에 네이티브가 없어 §7 「전환 칩」 규칙상 커스텀 모션이다 (사용자 지시)
 - **annotation-rule.md** §8 「위치」·「양식」·「예」 — `·` 줄을 `{바뀌는 것}: {토큰}` 으로(가운뎃점 대신 쌍점), 해당 variant 가 없는 등장·사라짐은 키프레임 값 `hidden` → `shown`, 컴포넌트 전체가 나타나고 사라지는 모션은 컴포넌트 세트에 단다 — 가운뎃점이 바뀌는 것 안의 `·`(배경색·글자)와 구분되지 않았고, 스낵바·툴팁 모션을 적을 자리가 없었다 (사용자 지시)

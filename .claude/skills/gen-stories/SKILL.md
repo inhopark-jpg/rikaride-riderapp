@@ -10,6 +10,10 @@ description: "컴포넌트 Props를 분석해서 Storybook CSF3 story를 자동 
 - `/gen-story`, `/gen-all-stories` 커맨드에서 호출
 - 컴포넌트 구현 후 스토리 생성 시
 
+## 먼저 읽을 것
+
+`docs/code-rule/storybook-rule.md` 를 Read 한다. title·스토리 이름·설명·숨김·play·모드 규칙은 전부 거기 있다. 이 스킬은 절차만 담는다.
+
 ## rikaride 4파일 구조
 
 컴포넌트 폴더에 다음 4개 파일이 모두 있어야 완결:
@@ -22,21 +26,14 @@ description: "컴포넌트 Props를 분석해서 Storybook CSF3 story를 자동 
 ## 절차
 
 1. `{Name}.tsx` 의 props 인터페이스 분석 (`types.ts` 도 함께 확인)
-2. Union type → variant 별 story, Boolean → 상태별 story 자동 감지
+2. props 가운데 Figma variant·속성에 해당하는 것만 스토리로 만든다 (`storybook-rule.md` §4). props 에 있다고 Figma 에 없는 변형을 만들지 않는다
 3. CSF3 + TypeScript + `satisfies Meta<typeof {Name}>` 사용
-4. **개별 스토리에 `tags: ['autodocs']` 를 붙이지 않음** — `.storybook/preview.ts` 에서 전역 활성화되어 있음
+4. title·스토리 이름·숨김 태그는 `storybook-rule.md` §2·§4·§5 대로
 5. `argTypes` 에 public props 매핑
-6. `play` function 최소 1개 포함 (`@storybook/test` 에서 `expect`, `userEvent` 등 import)
-7. `parameters.design.url` 에 Figma 프레임 URL 이 있으면 연결
-
-## title 규칙
-
-- `src/components/{패밀리}/{Name}/` → `Components/{패밀리}/{Name}` (예: `Button/BtnPrimary` → `Components/Button/BtnPrimary`)
-- 패밀리 안에 묶음이 있으면 `Components/{패밀리}/{묶음}/{Name}` — 지금은 Icons 만 (`Icon Frame`·`Contained Icon`·`Icon Library`). 같은 패밀리의 기존 스토리 title 을 보고 맞춘다
-- 스켈레톤·내부 패턴(`_Skeleton*`·`_Pattern*`)은 meta 에 `tags: ['!dev', '!autodocs']` — 사이드바·문서에서 숨긴다
+6. 상호작용이 있는 컴포넌트면 `play` 로 동작을 검증한다 (`@storybook/test` 에서 `expect`, `userEvent` 등 import). 없으면 생략
+7. `parameters.design` 에 Figma 노드 링크 연결 (`storybook-rule.md` §4 「값과 링크」)
 
 ## 하지 말 것
 
-- `autodocs` 를 개별 스토리에 태그로 붙이지 마세요 (중복 활성화)
 - 4파일 중 `types.ts`, `index.ts` 가 없으면 스토리만 생성하고 나머지 누락 사실을 보고하세요 (이 스킬은 스토리만 만듬 — 다른 파일은 스코프 밖)
-- 하드코딩된 색상·치수 리터럴을 스토리에 넣지 마세요 (visual regression 용 예외 스토리는 별도 승인)
+- 컴포넌트 JSDoc(설명)를 지어내지 마세요. Figma description 이 없으면 보고합니다 (`storybook-rule.md` §4)

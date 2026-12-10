@@ -217,7 +217,7 @@ building-block 섹션이 아닌 섹션의 맨 아래 줄에 놓인 building-bloc
 | variant 가 어느 속성 값인지 | `section-indicator` 브래킷 | 셋의 **위(X축)·왼쪽(Y축)에만** |
 | 이 UI 가 무엇인지, 이름 | `address-platter` + `.address-anchor` | UI 근처, 같은 섹션 |
 | 컴포넌트 안 특정 레이어 | Figma annotation (카테고리 없음 — 커스텀 모션만 `모션`) | 그 레이어 |
-| 컴포넌트 전체 | Figma spec | 주제 옆, 같은 섹션 |
+| 컴포넌트 전체 | 컴포넌트 description (캔버스에서 꼭 봐야 하면 Figma spec 또는 annotation) | description 은 컴포넌트에, spec 은 주제 옆 같은 섹션, annotation 은 그 레이어 |
 | 적용 예시·그림 설명 | 주석 섹션 | 주제 옆, 같은 섹션 |
 | 어떤 조건·상호작용에서 어느 화면으로, 어떤 전환으로 가는지 | `navigation-indicator` | 출발 UI 옆, 같은 섹션 |
 | 직접 정의한 모션 (커스텀 모션) | Figma annotation + `모션` 카테고리 | 모션이 가장 잘 드러나는 곳 — 보통 도착 variant 의 브래킷 라벨 |
@@ -228,7 +228,8 @@ building-block 섹션이 아닌 섹션의 맨 아래 줄에 놓인 building-bloc
 - **컴포넌트 셋 테두리**: Figma 기본 보라 점선(`#8A38F5`, 1 / dash 10·5 / INSIDE, radius 5)을 지우지 않는다. 스크립트로 만든 셋에는 빠지므로 직접 넣는다.
 - **navigation-indicator**: 출발 UI 옆에 두고 "어디로, 어떤 조건에서, 어떤 전환으로"를 적는다. 전환은 네이티브 칩만 — 플랫폼이 그리는 전환이다. 플랫폼이 열어 둔 설정값(bottom sheet 높이 등)은 칩 그대로 두고 `비고:` 에 적고, 그 밖을 바꾸거나 시간·곡선을 정해야 하면 커스텀 모션. 칩마다 바꿀 수 있는 것과 iOS·Android 이름은 `Motion` 페이지 번역표. 칩은 들어가거나 뜰 때 하나만 — 뒤로 가기·닫힘은 플랫폼이 반대로 재생한다. 화면 이동 칩(`page.slide-in`·`page.fade`)은 두 플랫폼 모두 그 모습으로 구현한다. 표의 「쓰는 때」에서만 쓰고, 화면 안 요소의 등장·사라짐은 커스텀 모션으로.
 - **커스텀 모션**: 모션이 가장 잘 드러나는 곳(보통 도착 variant 의 브래킷 라벨, 아니면 움직이는 레이어·주석 섹션 안)에 `모션` 카테고리 annotation. 키프레임 줄 + 바뀌는 것마다 한 줄 + 토큰(`spring/short` 등, 숫자 없이). 일부 variant 만이면 `적용:` 줄, 플랫폼마다 다르면 `플랫폼:` 줄.
-- **주석 글에 Figma 밖 자료를 적지 않는다**: 코드 파일·경로, 문서 파일, Storybook 을 언급하지 않고 규칙 자체를 적는다. Figma 안의 페이지·표·anchor 는 가리켜도 된다.
+- **description 과 캔버스 주석 나누기**: description 에 있는 내용을 spec·annotation 에 다시 쓰지 않는다. 꼭 봐야 하는 것과 description 칸이 없는 대상(문서 페이지 등)은 spec 또는 annotation 중 상황에 맞게 — 예: 한 줄짜리·특정 레이어는 annotation, 컴포넌트 전체의 긴 설명은 spec.
+- **주석 글·description 에 Figma 밖 자료를 적지 않는다**: 코드 파일·경로, 문서 파일, Storybook 을 언급하지 않고 규칙 자체를 적는다. Figma 안의 페이지·표·anchor 는 가리켜도 된다.
 
 ---
 

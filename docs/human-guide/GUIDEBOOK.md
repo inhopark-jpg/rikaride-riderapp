@@ -32,7 +32,7 @@ Figma 디자인 시스템을 React 컴포넌트로 옮기는 프로젝트다. �
 
 - **Figma 가 진실의 원천** — 색상, 간격, 폰트, 컴포넌트 형태 전부 Figma 가 원본이다. 코드는 Figma 를 반영한다.
 - **디자인 토큰이 자동으로 CSS 변수가 된다** — Figma 변수를 추출해서 스크립트로 CSS 로 변환한다. 색상값을 코드에 직접 쓰지 않는다.
-- **컴포넌트는 Storybook 에서 검증한다** — 만든 컴포넌트는 Storybook 스토리로 시각적으로 확인한다.
+- **Storybook 은 웹 참고 구현이다** — 사용자가 쓰는 것은 iOS·Android 앱이고, Storybook 은 Figma 를 웹으로 옮겨 개발자(네이티브 포함)가 보고 옮길 수 있게 한 것이다. 만든 컴포넌트를 여기서 확인하고, Figma 와 어긋나지 않게 유지한다. 규칙은 `docs/code-rule/storybook-rule.md`.
 - **Claude Code 로 대부분의 작업을 한다** — 파일을 손으로 만들기보다 AI 에게 자연어로 요청한다.
 
 작업 시작 전 필요한 것:
@@ -258,12 +258,12 @@ Figma 에서 language 변수 몇 개 값이 바뀌었어. 반영해줘.
 
 #### B-1. 사용자가 직접 편집
 
-**언제**: `docs/design-system-rule/*.md` 를 에디터로 직접 여는 경우.
+**언제**: `docs/design-system-rule/*.md`·`docs/code-rule/*.md` 를 에디터로 직접 여는 경우.
 
 **절차:**
 1. 룰북 편집
 2. 관련 다른 룰북(§참조로 걸린 것들)도 함께 확인
-3. `docs/design-system-rule/CHANGELOG.md` 에 한 줄 기록
+3. 고친 룰북이 있는 폴더의 `CHANGELOG.md` 에 한 줄 기록
 ```
 ## 2026-09-27
 - color-token-rule.md §5 — 글자 대비 기준값 조정 — 브랜드 확장 대응
@@ -368,8 +368,8 @@ Button 컴포넌트 스토리 만들어줘.
 
 **자동으로 벌어지는 일:**
 - Button 의 props 인터페이스 분석
-- 각 variant 별 스토리 생성
-- play function 최소 1개 포함
+- Figma 에 있는 variant 별 스토리 생성 (Figma 에 없는 변형은 만들지 않음)
+- 누르기 같은 상호작용이 있으면 play function 으로 동작 검증
 
 ---
 
@@ -501,11 +501,11 @@ QA 돌려줘, Figma 원본이랑 비교까지.
 
 **프롬프트 예시:**
 ```
-docs/TOKENS.md 절차대로 토큰 부트스트랩 해줘. 이 Figma 파일 씀: <URL>
+docs/code-rule/TOKENS.md 절차대로 토큰 부트스트랩 해줘. 이 Figma 파일 씀: <URL>
 ```
 
 **자동으로 벌어지는 일:**
-1. `docs/TOKENS.md` Read
+1. `docs/code-rule/TOKENS.md` Read
 2. `figma-dump.js` 의 step1 실행 → 컬렉션 목록 확인
 3. `npm run tokens:verify` 로 룰북 전제와 이름 대조 (다르면 여기서 멈추고 보고)
 4. 컬렉션마다 step2 실행 → 변수 덤프
@@ -700,7 +700,7 @@ rikaride/
 | `npm run tokens:build` | `design-tokens.json` → `theme.css` 생성 |
 | `npm run tokens:extract` | Figma 덤프 → `design-tokens.json` |
 | `npm run tokens:verify` | 컬렉션 이름이 룰북 전제와 맞는지 대조 |
-| `npm run rulebook:verify` | 룰북이 언급한 토큰이 실제로 있는지 대조 |
+| `npm run rulebook:verify` | 룰북 정합성 검사 — 라우터·§참조·토큰·코드 경로 |
 | `npm run typecheck` | 타입 검사만 |
 
 ---
@@ -709,12 +709,16 @@ rikaride/
 
 ```
 docs/
-├── README.md               ← 문서 라우터. "어떤 상황에 어떤 문서를 읽을지" 표 (Claude 전용)
-├── GUIDEBOOK.md            ← 지금 이 문서. Claude Code로 작업하는 법
-├── FIGMA-GUIDEBOOK.md      ← 사람이 Figma에서 직접 작업하는 법 (Claude는 안 읽음)
-├── TOKENS.md               ← 토큰 부트스트랩·업데이트 절차
+├── README.md               ← 문서 라우터. 폴더 기준과 "어떤 상황에 어떤 문서를 읽을지" 표 (Claude 전용)
 ├── DESIGN.md               ← 제품 성격·디자인 원칙 (규칙 아님)
-└── design-system-rule/     ← 룰북 11개 + 변경 로그
+├── human-guide/            ← 사람용 안내 (Claude는 기준으로 안 읽음)
+│   ├── GUIDEBOOK.md        ← 지금 이 문서. Claude Code로 작업하는 법
+│   └── FIGMA-GUIDEBOOK.md  ← 사람이 Figma에서 직접 작업하는 법
+├── code-rule/              ← 코드 룰북 — 코드(Storybook 포함)를 다루는 법 + 변경 로그
+│   ├── storybook-rule.md   ← 스토리를 만들고 고치는 규칙
+│   ├── TOKENS.md           ← 토큰 부트스트랩·업데이트 절차
+│   └── CHANGELOG.md
+└── design-system-rule/     ← 디자인 시스템 룰북 — Figma 를 읽는 법 + 변경 로그
     ├── color-token-rule.md
     ├── shape-token-rule.md
     ├── typography-token-rule.md
@@ -729,15 +733,15 @@ docs/
     └── CHANGELOG.md
 ```
 
-**README.md** 는 "이럴 때 이 문서를 읽어라" 는 분기표를 담은 라우터다. Claude 가 작업 전 이 파일을 먼저 읽고, 표에서 해당 행을 찾아 지정된 룰북을 읽는다.
+**README.md** 는 "이럴 때 이 문서를 읽어라" 는 분기표를 담은 라우터다. Claude 가 작업 전 이 파일을 먼저 읽고, 표에서 해당 행을 찾아 지정된 룰북을 읽는다. 어떤 문서가 어느 폴더에 들어가는지의 기준(「폴더 기준」)도 여기 있다 — Figma 를 다루는 법은 `design-system-rule/`, 코드를 다루는 법은 `code-rule/`, 사람용 안내는 `human-guide/`.
 
 **TOKENS.md** 는 Figma 에서 토큰을 처음 뽑는 부트스트랩 절차와, 이후 값·이름·모드가 바뀌었을 때 대응 절차를 담는다. **주 대상은 Claude** — 사용자가 이 문서의 명령을 직접 실행할 필요는 없다. [2-E-1](#e-1-토큰-부트스트랩) 의 프롬프트만 치면 Claude 가 이 절차대로 진행한다.
 
 **DESIGN.md** 는 "왜 이 프로젝트가 이런 결정을 했는가" 같은 배경 설명. 규칙이 아니라 맥락.
 
-**FIGMA-GUIDEBOOK.md** 는 아래 룰북 11개 중 사람이 Figma에서 직접 컴포넌트를 만들거나 토큰·스타일을 적용할 때 필요한 부분만 사람이 읽기 쉽게 정리한 요약본이다. Claude는 이 문서를 읽지 않고 룰북 원문을 직접 읽는다 — 이 문서와 룰북 원문이 어긋나면 원문이 맞다.
+**FIGMA-GUIDEBOOK.md** 는 아래 디자인 시스템 룰북 중 사람이 Figma에서 직접 컴포넌트를 만들거나 토큰·스타일을 적용할 때 필요한 부분만 사람이 읽기 쉽게 정리한 요약본이다. Claude는 이 문서를 읽지 않고 룰북 원문을 직접 읽는다 — 이 문서와 룰북 원문이 어긋나면 원문이 맞다.
 
-**`design-system-rule/`** 의 11개 룰북은 이 프로젝트의 **기준 문서** 다. Claude 가 컴포넌트를 만들거나 토큰을 다룰 때 반드시 참조한다.
+**`design-system-rule/`** 의 룰북은 `code-rule/` 과 함께 이 프로젝트의 **기준 문서** 다. Claude 가 컴포넌트를 만들거나 토큰을 다룰 때 반드시 참조한다.
 
 | 룰북 | 다루는 것 |
 |---|---|
@@ -751,7 +755,7 @@ docs/
 | `component-structure-rule.md` | 스켈레톤/템플릿/패턴 3계층 판별 규칙 |
 | `section-layout-rule.md` | Figma 페이지 안의 섹션 구성(컴포넌트 레이아웃 / 페이지 레이아웃)과 기존 섹션을 읽는 법 |
 | `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 변환 알고리즘 + 스켈레톤/템플릿 속성 재선언 처리 |
-| `annotation-rule.md` | Figma 캔버스 주석 — variant 브래킷, 주소(platter·anchor), annotation, spec, 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석 |
+| `annotation-rule.md` | Figma 캔버스 주석 — variant 브래킷, 주소(platter·anchor), annotation, description·spec, 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석 |
 
 **CHANGELOG.md** 는 룰북 편집 이력을 기록한다. 사용자·Claude 누가 편집했든 남긴다.
 
@@ -776,7 +780,7 @@ tokens/
 
 **build-theme.mjs** 는 위 JSON 을 읽어 `src/styles/theme.css` 를 만든다. `npm run tokens:build` 가 이걸 실행한다.
 
-**verify-rulebook.mjs** 는 룰북이 언급한 토큰 경로가 `design-tokens.json` 에 실제로 있는지 대조한다. 룰북과 현실의 어긋남을 조기에 잡기 위한 정보성 검사. `npm run rulebook:verify` 가 실행한다.
+**verify-rulebook.mjs** 는 두 룰북 폴더(`design-system-rule/`·`code-rule/`)를 검사한다 — 라우터가 모든 룰북을 가리키는지, §참조가 맞는지, 언급한 토큰 경로가 `design-tokens.json` 에 있는지, 예시에 실제 연결을 적지 않았는지, 언급한 코드 경로가 실제로 있는지. 룰북과 현실의 어긋남을 조기에 잡기 위한 정보성 검사. `npm run rulebook:verify` 가 실행한다.
 
 **extract/figma-dump.js** 는 Figma Plugin API 를 부르는 JavaScript. `use_figma` MCP 를 통해 실행되어 Figma 변수를 컬렉션 단위로 덤프한다.
 
@@ -888,7 +892,7 @@ src/
 
 | 증상 | 원인 | 대응 |
 |---|---|---|
-| `theme.css` 가 비어 있음 | `design-tokens.json` 이 아직 없음 | `docs/TOKENS.md` 절차대로 부트스트랩 |
+| `theme.css` 가 비어 있음 | `design-tokens.json` 이 아직 없음 | `docs/code-rule/TOKENS.md` 절차대로 부트스트랩 |
 | 유틸 클래스가 안 먹음 (`bg-...`) | 참조하는 CSS 변수가 존재 안 함 (토큰 삭제·rename 후) | `/design-audit` 로 잡기 |
 | primitive 토큰을 썼는데 스타일이 안 남 | primitive 는 CSS 로 방출 안 됨 (rikaride 정책) | semantic 토큰으로 교체 |
 | Figma 파일 붙였는데 추출이 안 됨 | 컬렉션 이름이 룰북 전제와 다름 | `tokens:verify` 결과대로 세 가지 중 선택 (Figma 이름 수정 / 룰북 수정 / 룰북 적용 안 함) |
@@ -907,8 +911,8 @@ src/
 ## 5. 참고 자료
 
 - `docs/README.md` — 룰북 라우터 (어떤 상황에 어떤 룰북을 볼지, Claude 전용)
-- `docs/FIGMA-GUIDEBOOK.md` — 사람이 Figma에서 직접 작업할 때 보는 가이드 (컴포넌트 구조·토큰·스타일 적용법)
-- `docs/TOKENS.md` — 토큰 부트스트랩과 업데이트 절차
+- `docs/human-guide/FIGMA-GUIDEBOOK.md` — 사람이 Figma에서 직접 작업할 때 보는 가이드 (컴포넌트 구조·토큰·스타일 적용법)
+- `docs/code-rule/TOKENS.md` — 토큰 부트스트랩과 업데이트 절차
 - `docs/DESIGN.md` — 제품 성격과 디자인 원칙
-- `docs/design-system-rule/CHANGELOG.md` — 룰북 변경 이력
+- `docs/design-system-rule/CHANGELOG.md`, `docs/code-rule/CHANGELOG.md` — 룰북 변경 이력
 - `CLAUDE.md`, `.claude/CLAUDE.md` — Claude 가 따르는 규칙

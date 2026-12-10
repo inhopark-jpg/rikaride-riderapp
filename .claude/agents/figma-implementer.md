@@ -64,8 +64,7 @@ URL에서 `fileKey` 와 `node-id` 를 뽑는다. 다음이 불분명하면 **구
 - 토큰은 생성된 유틸 또는 `var(--...)` 로만 쓴다. 리터럴 금지
 - `language` 변수가 걸린 텍스트는 문자열을 하드코딩하지 않고 6자 ID 를 키로 쓴다. i18n 인프라가 아직 없으면 Plan 에서 보고하고 처리 방식을 승인받는다
 - 스켈레톤에 해당하는 컴포넌트는 **색상을 갖지 않는다** (`component-structure-rule.md` §1, 예외 없음)
-- 스토리는 CSF3, `parameters.design` 에 받은 Figma URL 을 넣는다
-- 상호작용이 있으면 play function 을 붙인다
+- 스토리는 `docs/code-rule/storybook-rule.md` 대로 만든다 — CSF3, Figma variant 만, 컴포넌트 JSDoc 첫 문단 = Figma description, `parameters.design` 에 Figma 링크, 상호작용이 있으면 play
 - `disabled` 등 상태 속성은 패턴을 거치더라도 화면까지 전달되어야 한다 (§6)
 
 ## 5. Evaluate

@@ -72,13 +72,13 @@
 
 ## 룰북 편집 프로토콜
 
-룰북(`docs/design-system-rule/*.md`) 은 여러 파일이 서로 §번호로 참조하므로, 한 파일만 보고 판단하면 연쇄 영향을 놓치기 쉽다. **Claude 에게 룰북 수정을 위임할 때** 지켜야 할 순서:
+룰북(`docs/design-system-rule/*.md`·`docs/code-rule/*.md`) 은 여러 파일이 서로 §번호로 참조하므로, 한 파일만 보고 판단하면 연쇄 영향을 놓치기 쉽다. **Claude 에게 룰북 수정을 위임할 때** 지켜야 할 순서:
 
 1. **관련 룰북 전부 Read.** 수정 대상뿐 아니라 이 룰북을 §참조로 인용하는 다른 룰북까지 함께 읽는다.
-2. **영향받는 섹션 전부 열거.** "이 편집으로 A.md §3, B.md §5, C.md §1이 함께 영향받는다" 식으로 리스트업해 사용자에게 보여준다. `docs/GUIDEBOOK.md`·`docs/FIGMA-GUIDEBOOK.md`에 같은 내용이 요약돼 있으면 그것도 목록에 포함한다.
+2. **영향받는 섹션 전부 열거.** "이 편집으로 A.md §3, B.md §5, C.md §1이 함께 영향받는다" 식으로 리스트업해 사용자에게 보여준다. `docs/human-guide/GUIDEBOOK.md`·`docs/human-guide/FIGMA-GUIDEBOOK.md`에 같은 내용이 요약돼 있으면 그것도 목록에 포함한다.
 3. **각 섹션 수정안을 개별 승인.** 한 번에 전부가 아니라 섹션 단위로. 어느 하나가 반려되면 그 이전 승인분은 커밋하지 않는다.
-4. **`docs/design-system-rule/CHANGELOG.md` 에 한 줄 기록.** 뭘 바꿨고 왜 바꿨는지.
-5. **`npm run rulebook:verify` 로 정합성 확인.** 라우터 커버리지·§참조 검사는 항상 유효하다. 룰북 경로 ↔ 토큰 대조는 `tokens/design-tokens.json` 부트스트랩 이후에만 유효하고, `language` 변수 예시는 이 파일에 없으므로 "없음" 으로 나오는 게 정상이다.
+4. **고친 룰북이 있는 폴더의 `CHANGELOG.md` 에 한 줄 기록** (`docs/design-system-rule/CHANGELOG.md` 또는 `docs/code-rule/CHANGELOG.md`). 뭘 바꿨고 왜 바꿨는지.
+5. **`npm run rulebook:verify` 로 정합성 확인.** 두 룰북 폴더를 함께 검사한다. 라우터 커버리지·§참조·코드 경로 검사는 항상 유효하다. 룰북 경로 ↔ 토큰 대조는 `tokens/design-tokens.json` 부트스트랩 이후에만 유효하고, `language` 변수 예시는 이 파일에 없으므로 "없음" 으로 나오는 게 정상이다.
 
 사용자가 직접 편집할 때도 4·5 를 지키면 룰북과 현실 사이의 드리프트를 조기에 잡을 수 있다.
 

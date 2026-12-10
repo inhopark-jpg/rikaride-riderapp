@@ -28,7 +28,7 @@ const OUT = join(ROOT, 'src/i18n/locales')
 
 if (!existsSync(SRC)) {
   console.error(`\n❌ ${SRC} 가 없습니다.`)
-  console.error('   figma-dump.js 의 step2 로 language 컬렉션을 덤프하세요. 절차: docs/TOKENS.md\n')
+  console.error('   figma-dump.js 의 step2 로 language 컬렉션을 덤프하세요. 절차: docs/code-rule/TOKENS.md\n')
   process.exit(1)
 }
 

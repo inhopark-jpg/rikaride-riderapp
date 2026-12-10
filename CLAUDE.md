@@ -44,9 +44,7 @@ Figma 디자인 시스템을 코드로 옮기는 프로젝트다. **상세 규�
 
 예외: 로고·국기처럼 고유 색이 있는 아이콘은 `src/assets/icons/` 의 SVG·PNG 파일 안에서만 색 코드를 쓴다. 컴포넌트 코드는 여전히 토큰만 쓴다.
 
-모션은 디자인 토큰이 아니다. 시간·곡선 값은 `src/lib/motion.ts` 의 프리셋(`spring('short')`·`linear('short')`, CSS 는 `var(--motion-linear-short)` 등)으로만 쓰고, 컴포넌트에 시간·곡선 숫자나 Tailwind `duration-*`·`ease-*` 유틸을 직접 쓰지 않는다. Figma `Motion` 페이지의 토큰 표는 `motion.ts` 의 사본이다 — 값을 바꾸면 그 표도 같이 고친다. Storybook `Foundations/Motion` 페이지(`src/docs/Foundations/Motion/`)는 같은 문서다: 토큰 표는 `motion.ts` 에서 자동 계산되고, 번역표(`nativeTransitions.ts`)와 고르는 법 문장은 Figma 표·spec 과 손으로 맞춘다.
-
-Storybook `Foundations` 의 Colors·Typography·Effects(`src/docs/Foundations/`)는 Figma 같은 이름 페이지의 문서다. 표와 값은 `design-tokens.json`·`theme.css` 에서 자동으로 읽고, 설명 문장만 Figma spec 과 손으로 맞춘다.
+모션은 디자인 토큰이 아니다. 시간·곡선 값은 `src/lib/motion.ts` 의 프리셋(`spring('short')`·`linear('short')`, CSS 는 `var(--motion-linear-short)` 등)으로만 쓰고, 컴포넌트에 시간·곡선 숫자나 Tailwind `duration-*`·`ease-*` 유틸을 직접 쓰지 않는다. Figma `Motion` 페이지의 토큰 표는 `motion.ts` 의 사본이다 — 값을 바꾸면 그 표도 같이 고친다.
 
 `src/styles/theme.css` 는 **자동 생성물이다. 직접 수정하면 다음 빌드에 덮어써진다.** 값을 바꾸려면 `tokens/design-tokens.json` 을 고치고 `npm run tokens:build` 를 실행한다.
 
@@ -78,10 +76,12 @@ btn-ghost/pattern-go-back    → PatternBtnGhostGoBack.tsx
 
 ## Storybook
 
-- **CSF3** — `satisfies Meta<typeof X>` + `StoryObj<typeof meta>`
-- **autodocs** — `.storybook/preview.ts` 에서 전역 활성화되어 있다. 스토리마다 붙일 필요 없다
-- **play function** — 상호작용이 있는 컴포넌트는 play 로 동작을 검증한다
-- `parameters.design` 에 Figma 노드 URL 을 넣는다 (addon-designs)
+상세 규칙은 `docs/code-rule/storybook-rule.md`. 요약:
+
+- Storybook 은 웹 참고 구현이다. 정본은 Figma 이고, 둘이 어긋나지 않게 한다
+- **CSF3** — `satisfies Meta<typeof X>` + `StoryObj<typeof meta>`. autodocs 는 `.storybook/preview.ts` 에서 전역으로 켜져 있다
+- 스토리는 Figma variant 만, 컴포넌트 설명은 JSDoc 첫 문단 = Figma description
+- 상호작용이 있으면 play, `_` 컴포넌트는 숨김, `parameters.design` 에 Figma 링크
 - 컴포넌트를 만들면 스토리도 같이 만든다. 훅이 누락을 경고한다
 
 ## 에이전트 위임 규칙
@@ -126,7 +126,7 @@ nodeId 만 적지 않는다 — 사용자는 `2705:12380` 을 보고 어떤 레�
 
 ## 룰북을 고치지 마라
 
-`docs/design-system-rule/` 의 11개 파일은 이 프로젝트의 기준 문서다.
+`docs/design-system-rule/`(Figma 를 읽는 법) 과 `docs/code-rule/`(코드를 다루는 법) 의 룰북은 이 프로젝트의 기준 문서다. 폴더 기준은 `docs/README.md` 「폴더 기준」.
 
 - 내용을 다른 문서로 복사하거나 요약해 옮기지 않는다. 경로로 참조만 한다
 - 논리적 모순이나 코드와 맞지 않는 부분을 발견해도 **승인 없이 고치지 않는다.** 보고한다

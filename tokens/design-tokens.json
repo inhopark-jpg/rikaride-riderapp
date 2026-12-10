@@ -1,5 +1,5 @@
 {
-  "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/TOKENS.md 절차를 따르세요.",
+  "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/code-rule/TOKENS.md 절차를 따르세요.",
   "$generatedAt": "2026-12-01T02:40:31.260Z",
   "color-primitive": {
     "$extensions": {
