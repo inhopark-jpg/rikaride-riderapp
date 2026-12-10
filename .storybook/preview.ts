@@ -10,8 +10,16 @@ const preview: Preview = {
   tags: ['autodocs'],
   parameters: {
     options: {
-      // 사이드바 순서. Motion 문서가 맨 위(Figma Motion 페이지와 같은 내용). Icons 는 쓰는 순서대로 — 프레임 → 컨테이너 → 아이콘 목록. 나머지는 기본(알파벳) 순서.
-      storySort: { order: ['Motion', 'Components', ['*', 'Icons', ['Icon Frame', 'Contained Icon', 'Icon Library']]] },
+      // 사이드바 순서. Foundations 가 맨 위이고 그 안은 Figma 페이지 순서(Colors → Typography → Effects → Motion).
+      // Colors 안은 semantic → 원색 → gradient. Icons 는 쓰는 순서대로 — 프레임 → 컨테이너 → 아이콘 목록. 나머지는 기본(알파벳) 순서.
+      storySort: {
+        order: [
+          'Foundations',
+          ['Colors', ['Semantic', 'Primitive', 'Gradient'], 'Typography', 'Effects', 'Motion'],
+          'Components',
+          ['*', 'Icons', ['Icon Frame', 'Contained Icon', 'Icon Library']],
+        ],
+      },
     },
     // Actions 패널 기록을 끈다. 클릭 기록은 넘겨받은 클릭 이벤트(버튼 요소 포함)를 통째로 직렬화해서 화면을 멈추게 한다 —
     // Docs 페이지에서 뗄 때 약 0.5초 멈춰 눌림색 모션이 즉시처럼 보였다. 호출 검사는 play 함수의 `fn()` 이 그대로 한다.

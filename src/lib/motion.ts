@@ -15,8 +15,9 @@ import type { Transition } from 'motion/react'
  * 스프링 환산:
  * - Motion `visualDuration` — 눈에 보이는 도착 시간. 내부에서 stiffness = (2π / (1.2 × visualDuration))² 로 바꾼다
  *   (motion-dom `spring.mjs`).
- * - SwiftUI `.spring(duration:bounce:)` — stiffness = (2π / duration)² 라서 duration 이 Motion 의 1.2배다.
- * - Compose `spring(dampingRatio, stiffness)` — dampingRatio = 1 − bounce. Compose 에는 질량 인자가 없다.
+ * - iOS `duration`·`bounce` (SwiftUI `.spring`, UIKit `springDuration` 공통) — stiffness = (2π / duration)² 라서 duration 이 Motion 의 1.2배다.
+ * - Android `dampingRatio`·`stiffness` (Compose `spring`, View `SpringForce` 공통) — dampingRatio = 1 − bounce. 질량 인자가 없다.
+ * 프레임워크는 개발이 정하므로 값은 프레임워크와 무관한 이름으로만 넘긴다.
  *
  * bounce 는 0 이상으로만 쓴다. 음수(과감쇠)는 Motion 이 따로 보정해서 위 환산이 맞지 않는다.
  */
@@ -62,14 +63,14 @@ export function motionCssVariables() {
   ])
 }
 
-/** 네이티브 핸드오프 값 — 같은 프리셋의 SwiftUI·Compose 표현. */
+/** 네이티브 핸드오프 값 — 같은 프리셋의 iOS·Android 스프링 값. */
 export function handoff(preset: MotionPreset) {
   const { visualDuration, bounce } = MOTION[preset]
   const duration = visualDuration * 1.2
   return {
     spring: {
-      swiftUI: { duration, bounce },
-      compose: { dampingRatio: 1 - bounce, stiffness: ((2 * Math.PI) / duration) ** 2 },
+      ios: { duration, bounce },
+      android: { dampingRatio: 1 - bounce, stiffness: ((2 * Math.PI) / duration) ** 2 },
     },
     linear: { duration: visualDuration },
   }

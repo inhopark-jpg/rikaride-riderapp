@@ -5,6 +5,9 @@ import { motion } from 'motion/react'
 import { BtnOutline } from '@/components/Button/BtnOutline'
 import { MOTION, handoff, linear, spring } from '@/lib/motion'
 import type { MotionPreset } from '@/lib/motion'
+import { DocPage, withStoryNote } from '../DocPage'
+import { CAPTION, CELL, HEAD, LABEL, TABLE } from '../docTable'
+import { FIGMA } from '../docTokens'
 import { NATIVE_TRANSITIONS } from './nativeTransitions'
 
 /*
@@ -12,13 +15,12 @@ import { NATIVE_TRANSITIONS } from './nativeTransitions'
  * 커스텀 모션 표의 iOS·Android 값은 `src/lib/motion.ts` 에서 계산하고, 네이티브 모션 표는 Figma 표의 사본(`nativeTransitions.ts`)이다.
  */
 
-const FIGMA = 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id='
-
 /** Figma spec 「커스텀 모션」과 같은 문장. 한쪽을 고치면 다른 쪽도 고친다. */
 const CUSTOM_GUIDE = `
 - 커스텀 모션은 iOS·Android 기본 모션이 아니라 직접 정의한 모션이다 (버튼 누름, 스위치 등).
 - 토큰은 곡선 × 시간이다. 곡선(curve)은 spring·linear 두 가지, 시간(duration)은 short·medium·long 세 가지가 있다.
 - \`instant\` 는 전환 없이 바로 바뀐다는 뜻이다.
+- 표의 iOS·Android 칸은 같은 토큰을 각 플랫폼의 값으로 옮긴 것이다. 어떤 프레임워크로 만들지는 개발에서 정한다.
 - OS 의 '동작 줄이기'(접근성 설정)가 켜지면 크기·위치는 움직이지 않고 바로 바뀌며, 색·투명도 전환만 남는다.
 
 「재생」으로 움직임을 보고, 「모두 재생」으로 여섯 개를 나란히 비교한다.
@@ -26,11 +28,15 @@ const CUSTOM_GUIDE = `
 
 /** Figma spec 「네이티브 모션」과 같은 문장. 한쪽을 고치면 다른 쪽도 고친다. */
 const NATIVE_GUIDE = `
-- 네이티브 모션은 iOS·Android 가 기본으로 제공하는 전환을 그대로 쓰는 모션이다 — 화면 이동, dialog·bottom sheet·tooltip 이 뜨고 닫히는 것처럼 화면 단위로 일어나는 것. 시간·곡선을 따로 정하지 않는다.
+- 네이티브 모션은 플랫폼이 그리는 화면 전환이다. 시간·곡선·경로를 우리가 정하지 않아서 유지 보수가 가장 적다. 화면 이동, dialog·bottom sheet 가 뜨고 닫히는 것처럼 화면 단위로 일어나는 것에 쓴다.
+- 플랫폼 기본 전환과, HIG·Material 이 정해 둔 전환이 여기에 든다.
 - navigation-indicator 의 animation 줄에 전환 칩으로 적는다.
-- 칩 이름은 움직임이 아니라 이동의 의미다. 같은 칩이라도 iOS 와 Android 의 실제 움직임은 다를 수 있고, 각 플랫폼의 기본값을 따른다. 플랫폼마다 어떻게 보이는지는 아래 표에 있다.
+- 칩은 들어가거나 뜰 때의 전환 하나만 적는다. 뒤로 가거나 닫힐 때는 플랫폼이 같은 전환을 반대 방향으로 재생하므로 따로 적지 않는다.
+- 표의 「바꿀 수 있는 것」은 플랫폼이 설정으로 열어 둔 값이다 (예: bottom sheet 높이 72%). 바꿔도 네이티브이고, 칩은 그대로 두고 navigation-indicator 의 비고 줄에 적는다.
+- 그 밖의 것을 바꾸거나 시간·곡선·경로를 정해야 하면 커스텀 모션이다. 한 플랫폼에서만 그렇더라도 커스텀 모션으로 적고, 플랫폼을 밝힌다.
+- 화면 이동 칩(page.*)의 이름은 보이는 움직임이고, 두 플랫폼 모두 같은 모습으로 만든다. 화면 위에 뜨는 요소의 칩(overlay.*)은 그 요소의 플랫폼 기본 등장을 쓴다.
 - 칩마다 쓰는 때가 정해져 있다. 표의 「쓰는 때」 밖에서는 쓰지 않는다. 화면 안 요소(이미지·텍스트 등)가 나타나고 사라지는 것은 칩이 아니라 커스텀 모션으로 적는다.
-- 한 플랫폼이라도 기본 전환이 없으면 칩을 만들지 않고 커스텀 모션으로 적는다.
+- 표의 iOS·Android 칸은 그 전환을 플랫폼에서 부르는 이름이다. 어떤 프레임워크로 만들지는 개발에서 정한다.
 `
 
 type Curve = 'spring' | 'linear'
@@ -41,27 +47,23 @@ const TOKENS = CURVES.flatMap((curve) => PRESETS.map((preset) => ({ curve, prese
 
 const USE: Record<Curve, string> = { spring: '크기·위치', linear: '색·투명도' }
 
-/** 같은 프리셋의 SwiftUI·Compose 표현을 표에 적을 글자로. */
+/** 같은 프리셋의 iOS·Android 값을 표에 적을 글자로 — 프레임워크 코드가 아니라 값만. */
 function platformValues(curve: Curve, preset: MotionPreset) {
   const values = handoff(preset)
   if (curve === 'spring') {
-    const { duration, bounce } = values.spring.swiftUI
-    const { dampingRatio, stiffness } = values.spring.compose
+    const { duration, bounce } = values.spring.ios
+    const { dampingRatio, stiffness } = values.spring.android
     return {
-      ios: `.spring(duration: ${duration.toFixed(2)}, bounce: ${bounce})`,
-      android: `spring(dampingRatio = ${dampingRatio}f, stiffness = ${stiffness.toFixed(1)}f)`,
+      ios: `spring · duration ${duration.toFixed(2)} · bounce ${bounce}`,
+      android: `spring · dampingRatio ${dampingRatio} · stiffness ${stiffness.toFixed(1)}`,
     }
   }
   const { duration } = values.linear
   return {
-    ios: `.linear(duration: ${duration})`,
-    android: `tween(${Math.round(duration * 1000)}, easing = LinearEasing)`,
+    ios: `linear · ${duration}s`,
+    android: `linear · ${Math.round(duration * 1000)}ms`,
   }
 }
-
-const CELL = 'border border-solid border-stroke-neutral-default-low p-global-spacing-12 text-left align-middle'
-const TABLE = 'border-collapse bg-surface-neutral-default-base text-style-body-regular-b6 text-inner-neutral-default-base'
-const HEAD = `${CELL} text-style-body-medium-b6`
 
 /**
  * 여섯 토큰 모두 같은 움직임(원이 트랙 끝으로 이동)으로 보여서 곡선·시간 차이만 비교되게 한다 — 곡선을 어디에 쓸지는 정해져 있지 않다.
@@ -95,9 +97,10 @@ function TokenTable() {
         onClick={() => setOn(Object.fromEntries(TOKENS.map(({ key }) => [key, !allOn])))}
       />
       <table className={TABLE}>
+        <caption className={CAPTION}>custom-motion</caption>
         <thead>
           <tr>
-            {['token', '쓰는 곳', '미리보기', '', 'iOS (SwiftUI)', 'Android (Compose)'].map((label, i) => (
+            {['token', '쓰는 곳', '미리보기', '', 'iOS', 'Android'].map((label, i) => (
               <th key={i} className={HEAD}>
                 {label}
               </th>
@@ -109,7 +112,9 @@ function TokenTable() {
             const { ios, android } = platformValues(curve, preset)
             return (
               <tr key={key}>
-                <td className={`${CELL} text-style-body-medium-b6`}>{key}</td>
+                <td className={CELL}>
+                  <span className={LABEL}>{key}</span>
+                </td>
                 <td className={`${CELL} text-inner-neutral-default-low`}>{USE[curve]}</td>
                 <td className={CELL}>
                   <Preview curve={curve} preset={preset} on={!!on[key]} />
@@ -136,9 +141,10 @@ function TokenTable() {
 function NativeTransitionTable() {
   return (
     <table className={TABLE}>
+      <caption className={CAPTION}>native-motion</caption>
       <thead>
         <tr>
-          {['칩', '쓰는 때', 'iOS', 'Android'].map((label) => (
+          {['칩', '쓰는 때', '움직임', '바꿀 수 있는 것', 'iOS', 'Android'].map((label) => (
             <th key={label} className={HEAD}>
               {label}
             </th>
@@ -146,10 +152,14 @@ function NativeTransitionTable() {
         </tr>
       </thead>
       <tbody>
-        {NATIVE_TRANSITIONS.map(({ chip, when, ios, android }) => (
+        {NATIVE_TRANSITIONS.map(({ chip, when, motion, adjustable, ios, android }) => (
           <tr key={chip}>
-            <td className={`${CELL} text-style-body-medium-b6`}>{chip}</td>
+            <td className={CELL}>
+              <span className={LABEL}>{chip}</span>
+            </td>
             <td className={CELL}>{when}</td>
+            <td className={CELL}>{motion}</td>
+            <td className={CELL}>{adjustable}</td>
             <td className={CELL}>{ios}</td>
             <td className={CELL}>{android}</td>
           </tr>
@@ -160,12 +170,13 @@ function NativeTransitionTable() {
 }
 
 const meta = {
-  title: 'Motion',
+  title: 'Foundations/Motion',
   parameters: {
     layout: 'padded',
-    docs: { description: { component: 'Figma `Motion` 페이지와 같은 내용이다.' } },
+    docs: { page: DocPage, description: { component: 'Figma `Motion` 페이지와 같은 내용이다.' } },
     design: { type: 'figma', url: FIGMA + '4031-1369' },
   },
+  decorators: [withStoryNote],
 } satisfies Meta
 
 export default meta
