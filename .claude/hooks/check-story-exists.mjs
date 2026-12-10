@@ -21,8 +21,9 @@ const payload = readStdin()
 const filePath = payload?.tool_input?.file_path
 if (!filePath) process.exit(0)
 
-// src/components/{Name}/{Name}.tsx 만 대상. 스토리·타입 파일 저장에는 반응하지 않는다.
-const m = filePath.match(/src[/\\]components[/\\]([^/\\]+)[/\\]\1\.tsx$/)
+// src/components/{패밀리}/{Name}/{Name}.tsx 만 대상. 스토리·타입 파일 저장에는 반응하지 않는다.
+// 패밀리 폴더는 한 단계다 (Button/, Foundations/). {Name} 은 폴더명과 파일명이 같아야 한다.
+const m = filePath.match(/src[/\\]components[/\\][^/\\]+[/\\]([^/\\]+)[/\\]\1\.tsx$/)
 if (!m) process.exit(0)
 
 const dir = dirname(filePath)

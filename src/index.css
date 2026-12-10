@@ -1,4 +1,95 @@
 @import 'tailwindcss';
 
+/* font-family 토큰의 'Pretendard' 를 설치 여부와 무관하게 쓰도록 웹폰트로 싣는다.
+   dynamic-subset 은 화면에 나온 글자 범위만 내려받는다 (굵기당 통파일은 1MB 이상). */
+@import 'pretendard/dist/web/static/pretendard-dynamic-subset.css';
+
+/* magazine 카테고리의 'Noto Serif KR'. 굵기는 magazine 토큰에 있는 regular(400)·bold(700) 만 싣는다.
+   글자 범위(unicode-range)별로 쪼개져 있어 화면에 나온 글자 조각만 내려받는다. */
+@import '@fontsource/noto-serif-kr/400.css';
+@import '@fontsource/noto-serif-kr/700.css';
+
 /* 자동 생성된 디자인 토큰. tokens/build-theme.mjs 가 만듭니다 — theme.css 를 직접 고치지 마세요. */
 @import './styles/theme.css';
+
+/* display 카테고리의 'Paperlogy'(rikaride/korean)·'Clash Grotesk'(rikaride/english). npm 패키지가 없어
+   원본 TTF·OTF 를 woff2 로 바꿔 src/assets/fonts/ 에 둔다. 굵기는 각 모드의 display bold 값 하나씩만 싣는다
+   — 토큰 굵기가 바뀌면 해당 굵기 파일을 다시 넣고 아래 font-weight 를 맞춘다 (@font-face 는 var() 를 못 받는다).
+   Paperlogy 는 글자 범위로 쪼개지 않은 통파일이다. */
+@font-face {
+  font-family: 'Paperlogy';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./assets/fonts/Paperlogy-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('./assets/fonts/ClashGrotesk-Medium.woff2') format('woff2');
+}
+
+/* 눌림 모션 — 시간·곡선은 src/lib/motion.ts 의 프리셋이고, 값(`--motion-*`)은 스토리 래퍼가 넣는다.
+   - 색: 누를 때는 즉시, 뗄 때 `linear/short` 로 전환된다. 보통 클릭은 0.1초쯤이라 누를 때도 전환을 걸면 색이 덜 차고,
+     덜 찬 전환을 되돌리면 브라우저가 시간을 줄여 뗄 때 즉시 꺼져 보인다. 그래서 눌린 상태로 들어갈 때만 색 전환을 끈다.
+     눌림은 면 위에 그라디언트 한 겹(`--tw-gradient-from/to`)으로 덧칠하는데, Tailwind 가 이 둘을 <color> 로 등록해 두어
+     색 변화가 전환된다. 그라디언트가 없다가 생기면 전환이 안 되므로 쓰는 쪽은 투명 그라디언트를 기본으로 깔아 둔다.
+     면 색(background-color)도 함께 전환한다 — 스위치는 켜고 끌 때(뗄 때) 트랙 색이 같이 바뀐다.
+   - 크기: 누를 때·뗄 때 모두 `spring/short` 로 움직인다 — 반쯤 줄었다 돌아와도 자연스러워서 색처럼 끄지 않는다.
+     크기를 실제로 줄이는 것은 아래 `pressed-scale` 이고, 그것을 붙인 버튼만 줄어든다.
+   - OS '동작 줄이기'(prefers-reduced-motion)가 켜져 있으면 크기는 움직이지 않고 바로 바뀌고, 색 전환만 남는다
+     — Motion 컴포넌트의 `MotionConfig reducedMotion="user"` 와 같은 동작. */
+@utility transition-pressed {
+  transition:
+    --tw-gradient-from var(--motion-linear-short),
+    --tw-gradient-to var(--motion-linear-short),
+    background-color var(--motion-linear-short),
+    scale var(--motion-spring-short);
+
+  &:enabled:active,
+  &[data-state='pressed'] {
+    transition: scale var(--motion-spring-short);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition:
+      --tw-gradient-from var(--motion-linear-short),
+      --tw-gradient-to var(--motion-linear-short),
+      background-color var(--motion-linear-short);
+
+    &:enabled:active,
+    &[data-state='pressed'] {
+      transition: none;
+    }
+  }
+}
+
+/* 누름 크기 — 눌린 버튼이 `--motion-press-scale`(src/lib/motion.ts) 배율로 줄어든다. 전환은 `transition-pressed` 가 건다.
+   눌린 모양 고정 표시(`data-state="pressed"`)도 줄어든 크기로 보여준다. */
+@utility pressed-scale {
+  &:enabled:active,
+  &[data-state='pressed'] {
+    scale: var(--motion-press-scale);
+  }
+}
+
+/* 글자·아이콘 위 눌림색(btn-ghost 면 없는 버튼). <color> 로 등록해야 전환되고, 자식(글자·Glyph)이 전환 중인 값을 물려받는다.
+   등록하지 않으면 평소엔 정의되지 않은 변수라 Glyph 의 `var(…, transparent)` 로 풀렸다 — 초깃값 transparent 로 같게 둔다. */
+@property --glyph-positive-overlay {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* 누를 때 즉시, 뗄 때 `linear/short` — 이유는 위 `transition-pressed` 와 같다. */
+@utility transition-pressed-ink {
+  transition: --glyph-positive-overlay var(--motion-linear-short);
+
+  &:enabled:active,
+  &[data-state='pressed'] {
+    transition: none;
+  }
+}

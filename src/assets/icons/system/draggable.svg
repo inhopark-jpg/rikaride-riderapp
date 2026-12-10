@@ -1,0 +1,8 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="draggable">
+<g id="positive">
+<path d="M3 9L3 10L13 10L13 9L3 9Z" fill="#090B0D" class="fill"/>
+<path d="M3 6L3 7L13 7L13 6L3 6Z" fill="#090B0D" class="fill"/>
+</g>
+</g>
+</svg>

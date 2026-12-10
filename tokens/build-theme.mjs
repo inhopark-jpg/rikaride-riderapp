@@ -21,7 +21,8 @@
  *
  * 매핑 표:
  *   color-primitive      *방출 안 함*
- *   color-semantic       interactive/primary/bg/default → --color-interactive-primary-bg-default
+ *   color-semantic       interactive/primary/surface/default → --color-interactive-primary-surface-default
+ *                        state/disabled/global (불투명도) → --opacity-state-disabled-global
  *   shape-primitive      *방출 안 함*
  *   shape-semantic       spacing/surface-margin/base    → --spacing-surface-margin-base
  *                        radius/surface-radius/low      → --radius-surface-radius-low
@@ -30,6 +31,7 @@
  *   typeface-primitive   *방출 안 함*
  *   typeface-semantic    font-family/display            → --font-display
  *                        font-weight/body/bold          → --font-weight-body-bold
+ *                        (값이 regular/medium/bold 같은 이름이면 400/500/700 으로 바꿔 낸다)
  *                        font-size/body/b3              → --text-body-b3
  *                        line-height/body/b3            → --leading-body-b3
  *                                                       + --text-body-b3--line-height (짝 방출)
@@ -37,6 +39,7 @@
  *                        (합성)                          → --shadow-mid: var(...) var(...) ...
  *                        background-blur/uniform/high/blur → --blur-uniform-high
  *                        background-blur/progressive/*  → --blur-progressive-*  (유틸 없음)
+ *                        (background-blur 반경은 Figma 단위라 CSS blur() 의 2배 — calc(값 / 2) 로 낸다)
  *                        liquid-glass/high/glass/frost  → --liquid-glass-high-frost (유틸 없음)
  *
  * effect 가 5필드 + 합성을 둘 다 내는 이유:
@@ -73,7 +76,9 @@ const OUT = resolve(ROOT, 'src/styles/theme.css')
 /** 컬렉션 → 방출 규칙. emit:false 면 alias 해석에만 쓰고 CSS 로 내지 않는다. */
 const NAMESPACE_MAP = {
   'color-primitive': { emit: false },
-  'color-semantic': { emit: true, ns: 'color', modeAttr: 'data-theme' },
+  // 색이 아닌 불투명도 변수(state/disabled/global)는 --color-* 에 두면 bg-/text- 유틸이 생겨 버린다.
+  // $type 이 number 인 것만 --opacity-* 로 보내 opacity-* 유틸이 되게 한다 (color-token-rule.md §4).
+  'color-semantic': { emit: true, ns: 'color', byType: { number: 'opacity' }, modeAttr: 'data-theme' },
   'shape-primitive': { emit: false },
   'shape-semantic': { emit: true, ns: null, byHead: { spacing: 'spacing', radius: 'radius', size: 'spacing' } },
   'typeface-primitive': { emit: false },
@@ -118,11 +123,31 @@ const NAMESPACE_MAP = {
 
 /** Tailwind 가 유틸을 생성하는 네임스페이스. 나머지는 var() 로만 쓰인다. */
 const UTILITY_NAMESPACES = new Set([
-  'color', 'spacing', 'radius', 'font', 'font-weight', 'text', 'leading', 'shadow', 'blur',
+  'color', 'opacity', 'spacing', 'radius', 'font', 'font-weight', 'text', 'leading', 'shadow', 'blur',
 ])
+
+/** Figma 의 font-weight 변수 값은 이름("medium")이지만 CSS font-weight 는 숫자만 받는다. */
+const FONT_WEIGHT_NUMBERS = {
+  thin: 100, extralight: 200, ultralight: 200, light: 300, regular: 400, normal: 400,
+  medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, ultrabold: 800, black: 900, heavy: 900,
+}
 
 const warnings = []
 const errors = []
+
+/** Figma 값 → CSS 값 환산. 네임스페이스에 따라 단위·표기가 다른 두 경우만 다룬다. */
+function toCssValue(ns, varName, formatted) {
+  if (ns === 'font-weight' && !/^\d+$/.test(formatted)) {
+    const n = FONT_WEIGHT_NUMBERS[formatted.toLowerCase().replace(/[^a-z]/g, '')]
+    if (n == null) {
+      errors.push(`${varName} 의 값 "${formatted}" 를 CSS font-weight 숫자로 바꿀 수 없습니다 — FONT_WEIGHT_NUMBERS 확인이 필요합니다.`)
+      return formatted
+    }
+    return String(n)
+  }
+  if (ns === 'blur' && /^-?\d+(\.\d+)?px$/.test(formatted)) return `calc(${formatted} / 2)`
+  return formatted
+}
 
 function slug(s) {
   return String(s)
@@ -136,8 +161,9 @@ function slug(s) {
  * 토큰 경로 → { varName, ns } 또는 null(방출 안 함).
  * @param {string} collection 최상위 컬렉션 이름
  * @param {string[]} segs 컬렉션 아래 경로 세그먼트
+ * @param {string} [type] 토큰의 $type — byType 이 있는 컬렉션에서만 본다
  */
-function mapName(collection, segs) {
+function mapName(collection, segs, type) {
   const rule = NAMESPACE_MAP[collection]
   if (!rule) {
     warnings.push(`알 수 없는 컬렉션 "${collection}" — 방출하지 않고 건너뜁니다.`)
@@ -145,7 +171,7 @@ function mapName(collection, segs) {
   }
   if (!rule.emit) return null
 
-  let ns = rule.ns
+  let ns = rule.byType?.[type] ?? rule.ns
   let rest = segs
 
   if (rule.byHead) {
@@ -197,7 +223,7 @@ const ALIAS_RE = /^\{([^}]+)\}$/
  * DTCG alias 를 최종 값까지 펼친다. 모드가 지정되면 그 모드의 값을 우선 사용한다.
  * 순환 참조는 에러로 잡는다.
  */
-function resolveValue(value, root, mode, seen = new Set()) {
+function resolveValue(value, root, mode, collection, pathToVar, seen = new Set()) {
   if (typeof value !== 'string') return value
   const m = value.match(ALIAS_RE)
   if (!m) return value
@@ -214,7 +240,20 @@ function resolveValue(value, root, mode, seen = new Set()) {
     errors.push(`alias 대상을 찾을 수 없습니다: {${target}}`)
     return null
   }
-  return resolveValue(valueForMode(node, mode), root, mode, seen)
+
+  // 다른 컬렉션의 "방출되는" 토큰을 가리키면 값을 펼치지 않고 var() 참조로 둔다.
+  // 컬렉션마다 모드 축이 달라서(effects 는 `Mode 1` 하나, color-semantic 은 명도×브랜드),
+  // 여기서 리터럴로 펼치면 참조하는 쪽 모드 이름을 대상 컬렉션에서 못 찾아 기본 모드 값으로 굳는다.
+  // 그러면 [data-theme] 를 바꿔도 그림자 색만 라이트 값에 남는다 (effect-token-rule.md §1).
+  const targetCollection = target.split('.')[0]
+  if (targetCollection !== collection && NAMESPACE_MAP[targetCollection]?.emit) {
+    const varName = pathToVar?.get(target)
+    if (varName) return `var(${varName})`
+    errors.push(`컬렉션을 넘는 alias 의 대상 변수명을 찾지 못했습니다: {${target}}`)
+    return null
+  }
+
+  return resolveValue(valueForMode(node, mode), root, mode, collection, pathToVar, seen)
 }
 
 /** 토큰 노드에서 해당 모드의 원시 값을 꺼낸다. 없으면 기본 $value. */
@@ -283,6 +322,10 @@ function main() {
   const vars = new Map()
   const owner = new Map() // 충돌 검사용: varName → 최초 소유 경로
 
+  // 1차 패스 — 경로 → CSS 변수명을 먼저 전부 채운다.
+  // 값 계산보다 반드시 먼저 해야 한다: 컬렉션을 넘는 alias 를 var() 참조로 내보내려면
+  // 그 시점에 대상의 변수명을 이미 알고 있어야 한다 (resolveValue 참고).
+  const plan = []
   for (const collection of collections) {
     const rule = NAMESPACE_MAP[collection]
     if (!rule) {
@@ -295,7 +338,7 @@ function main() {
 
     for (const { path, token } of flatten(root[collection])) {
       const dotted = [collection, ...path].join('.')
-      const mapped = mapName(collection, path)
+      const mapped = mapName(collection, path, token.$type)
       if (!mapped) continue
 
       const prev = owner.get(mapped.varName)
@@ -305,16 +348,26 @@ function main() {
       }
       owner.set(mapped.varName, dotted)
       pathToVar.set(dotted, mapped.varName)
-
-      const byMode = new Map()
-      const modeList = modes.length ? modes : [null]
-      for (const mode of modeList) {
-        const raw = resolveValue(valueForMode(token, mode), root, mode)
-        const formatted = formatValue(raw, token.$type)
-        if (formatted != null) byMode.set(mode, formatted)
-      }
-      vars.set(mapped.varName, { ...mapped, collection, byMode, defaultMode, modeAttr: rule.modeAttr })
+      plan.push({ collection, rule, modes, defaultMode, token, mapped })
     }
+  }
+
+  // 2차 패스 — 모드별 값 계산
+  for (const p of plan) {
+    const byMode = new Map()
+    const modeList = p.modes.length ? p.modes : [null]
+    for (const mode of modeList) {
+      const raw = resolveValue(valueForMode(p.token, mode), root, mode, p.collection, pathToVar)
+      const formatted = formatValue(raw, p.token.$type)
+      if (formatted != null) byMode.set(mode, toCssValue(p.mapped.ns, p.mapped.varName, formatted))
+    }
+    vars.set(p.mapped.varName, {
+      ...p.mapped,
+      collection: p.collection,
+      byMode,
+      defaultMode: p.defaultMode,
+      modeAttr: p.rule.modeAttr,
+    })
   }
 
   if (errors.length) {
@@ -347,6 +400,26 @@ function main() {
     ])
   }
 
+  // --- 그라디언트 색상 스타일 → CSS linear-gradient ------------------------
+  // 스톱 색이 color-semantic 의 var() 를 참조하므로 [data-theme] 전환을 그대로 따라온다.
+  // 여기서 색을 리터럴로 박으면 다크모드에서 그라디언트만 라이트로 남는다
+  // (effect-token-rule.md §5).
+  const gradients = []
+  for (const [styleName, def] of Object.entries(root.$paintStyles ?? {})) {
+    const stops = []
+    for (const st of def.stops ?? []) {
+      const m = String(st.color).match(ALIAS_RE)
+      const varName = m ? pathToVar.get(m[1]) : null
+      if (m && !varName) {
+        warnings.push(`색상 스타일 "${styleName}" 의 스톱이 가리키는 ${m[1]} 가 방출되지 않습니다 — 리터럴로 남습니다.`)
+      }
+      const color = varName ? `var(${varName})` : String(st.color)
+      stops.push(`${color} ${Math.round(st.position * 1000) / 10}%`)
+    }
+    if (!stops.length) continue
+    gradients.push([`--${slug(styleName)}`, `linear-gradient(${def.angle ?? 180}deg, ${stops.join(', ')})`])
+  }
+
   // --- font-size 와 line-height 짝 방출 -----------------------------------
   const pairedLineHeights = []
   for (const name of vars.keys()) {
@@ -371,6 +444,7 @@ function main() {
   }
   for (const [ns, entries] of [...grouped].sort((a, b) => a[0].localeCompare(b[0]))) {
     L.push(`  /* ${ns}${UTILITY_NAMESPACES.has(ns) ? '' : ' — 유틸 없음, var() 로 사용'} */`)
+    if (ns === 'blur') L.push('  /* Figma 배경 블러 반경은 CSS blur() 의 2배 단위라 절반으로 환산한다 */')
     for (const [name, v] of entries.sort((a, b) => a[0].localeCompare(b[0]))) {
       const value = v.byMode.get(v.defaultMode) ?? v.byMode.get(null) ?? [...v.byMode.values()][0]
       if (value != null) L.push(`  ${name}: ${value};`)
@@ -380,6 +454,11 @@ function main() {
   if (composedShadows.length) {
     L.push('  /* shadow 합성 — 개별 5필드를 var() 로 참조한다 (effect-token-rule.md §1) */')
     for (const [n, v] of composedShadows) L.push(`  ${n}: ${v};`)
+    L.push('')
+  }
+  if (gradients.length) {
+    L.push('  /* 그라디언트 색상 스타일 — 스톱 색은 color-semantic var() 라 모드를 따라간다 (effect-token-rule.md §5) */')
+    for (const [n, v] of gradients.sort((a, b) => a[0].localeCompare(b[0]))) L.push(`  ${n}: ${v};`)
     L.push('')
   }
   if (pairedLineHeights.length) {
@@ -459,7 +538,7 @@ function main() {
   writeFileSync(OUT, L.join('\n'))
 
   const modeCount = [...axes.values()].reduce((n, m) => n + m.size, 0)
-  console.log(`✅ theme.css 생성 — 변수 ${vars.size}개, 모드 ${modeCount}개, Text Style ${styleNames.length}개`)
+  console.log(`✅ theme.css 생성 — 변수 ${vars.size}개, 모드 ${modeCount}개, Text Style ${styleNames.length}개, 그라디언트 ${gradients.length}개`)
   if (warnings.length) {
     console.warn(`\n⚠️  경고 ${warnings.length}건:`)
     for (const w of warnings) console.warn(`   • ${w}`)

@@ -4,6 +4,8 @@
 
 **이 문서는 요약본이다.** 진짜 기준은 항상 `docs/design-system-rule/*.md` 원문이고, 여기 내용과 원문이 어긋나면 **원문이 맞다**. 원문이 바뀌면 이 문서도 같이 갱신해야 한다 — 각 섹션 제목 옆에 원문 경로를 적어뒀으니, 뭔가 이상하면 그 파일을 먼저 확인한다.
 
+**Figma 편집을 Claude 에게 맡길 수도 있다** — 컴포넌트 생성, 화면 조립, 하드코딩 텍스트 찾기와 번역 제안 등. 방법은 [GUIDEBOOK §2-F](GUIDEBOOK.md#f-figma-직접-편집-claude-에게-맡기기). 직접 작업한 뒤 이 문서의 규칙을 지켰는지는 `/figma-audit` 으로 검사할 수 있다 ([GUIDEBOOK §2-D-3](GUIDEBOOK.md#d-3-figma-구조-검사)).
+
 디자인 토큰의 값(색상 hex, 간격 숫자 등)은 이 문서에도, 어떤 룰북에도 없다. 전부 `tokens/design-tokens.json` 또는 Figma 변수 패널에서 직접 조회한다. 여기서 다루는 건 "어떤 토큰을 왜 쓰는가"뿐이다. (예외: [§4](#4-섹션-정리하기)의 섹션 간격·배경색은 토큰이 아니라 캔버스 정리용 고정값이라 룰북과 이 문서에 직접 적는다.)
 
 ---
@@ -34,25 +36,26 @@
 | 레이어 | 정의하는 것 | 콘텐츠(텍스트/아이콘) |
 |---|---|---|
 | **스켈레톤** | 형태 — radius, height, padding, gap, icon size | 없음 (색 소유 없음 — 칠한 색은 자리표시, 무채색 권장) |
-| **템플릿** | 스킨 — 색상, 상태, 엘리베이션 | 플레이스홀더, 수정 가능 |
+| **템플릿** | 스킨 — 색상, 상태, 엘리베이션 | 플레이스홀더, 수정 가능 — 또는 처음부터 없음 (토글 스위치, 반투명 막) |
 | **패턴** | 스킨 + 고정된 의미 | 완전히 고정 (데이터 슬롯 `{item_name}` 제외) |
 
 ### 어떤 레이어인지 판별하는 법 (2단계 테스트, 순서대로)
 
+0. **스켈레톤이 될 수 없는 경우인가?** 템플릿을 담았거나, 퍼블리시되는 패턴을 담았거나, 자신이 빌딩블록이 아니면서 패턴을 담았으면 → 1번을 건너뛰고 2번으로. (빌딩블록 패턴과 콘텐츠 자리가 없는 빌딩블록 템플릿은 스켈레톤의 부품일 수 있어 여기서 세지 않는다.)
 1. **색상/상태/엘리베이션을 소유하는가?** (칠해진 색이 아니라 그 색을 여기서 정하는지) → 아니오면 **스켈레톤**. 끝. (수정 가능한 속성이 하나도 없어도 스켈레톤이다 — "고정이냐 수정 가능이냐"는 질문 자체가 이 레이어엔 안 통한다.)
-2. **텍스트/아이콘/중첩 인스턴스 중 여전히 수정 가능한 게 있는가?** → 있으면 **템플릿**, 없으면 **패턴**.
+2. **텍스트/아이콘/중첩 인스턴스 중 여전히 수정 가능한 게 있는가?** → 있으면 **템플릿**, 없으면 **패턴**. (고정된 콘텐츠를 켜고 끄기만 하는 표시 boolean·데이터 슬롯은 "수정 가능"에 넣지 않는다.) 단, 콘텐츠 자리가 처음부터 없으면 묻지 않고 **템플릿** — 고정할 콘텐츠가 없으면 패턴이 아니다. 콘텐츠는 의미를 전하는 텍스트·아이콘과 그것을 담은 중첩 인스턴스이고, 콘텐츠 자리가 없는 템플릿의 인스턴스는 콘텐츠가 아니다.
 
-다른 기준(예: "형제 인스턴스가 다르게 쓸 것 같다")은 쓰지 않는다 — 사람마다 판단이 달라지는 문제 때문에 폐기됐다.
+다른 기준(예: "형제 인스턴스가 다르게 쓸 것 같다")은 쓰지 않는다 — 사람마다 판단이 달라진다.
 
 ### 중첩 규칙
 
 ```
-스켈레톤 → 스켈레톤만 중첩 가능
+스켈레톤 → 스켈레톤, 빌딩블록 패턴, 콘텐츠 자리가 없는 빌딩블록 템플릿만 중첩 가능
 템플릿   → 스켈레톤, 템플릿, 패턴 전부 중첩 가능
 패턴     → 스켈레톤, 템플릿, 패턴 전부 중첩 가능
 ```
 
-자기 자신과 같거나 아래 레이어만 중첩할 수 있다. 스켈레톤 안에 템플릿/패턴이 들어가면 색상 규칙 위반이다. (예외: `icon-frame-*`은 스켈레톤에 들어갈 수 있다)
+자기 자신과 같거나 아래 레이어만 중첩할 수 있다. 스켈레톤 안에 템플릿이나 퍼블리시되는 패턴이 들어가면 색상 규칙 위반이다. 부품인 빌딩블록(`.` 접두사) 중 패턴과 콘텐츠 자리가 없는 템플릿은 들어갈 수 있다. 그 색은 그 컴포넌트가 정한 것이고, 스켈레톤이 고른 색 변형은 자리표시다. (예외: `icon-frame-*`도 스켈레톤에 들어갈 수 있다)
 
 ### 속성은 누가 소유하는가
 
@@ -70,15 +73,13 @@
 - **빌딩블록**: 인스턴스가 화면에 직접 배치되지 않는 컴포넌트. 스켈레톤은 항상 빌딩블록. 이름 앞에 `.` 접두사. "단독 사용 불가 = 스켈레톤"이라고 넘겨짚지 않는다 — 별개의 질문이다.
 - **스코프(전역/전용)**: 이름에 표시하지 않는다. 컴포넌트가 위치한 페이지가 스코프를 나타낸다.
 
-### 타입(type) 분화 — 언제 별도 컴포넌트로 쪼개는가
+### variant 로 묶을지, 별도 컴포넌트로 나눌지
 
-같은 스켈레톤을 공유하고 모든 속성이 동일한 옵션들 → **하나의 컴포넌트 셋**(variant)으로 관리한다.
+먼저 묻는다: **같은 인스턴스가 사용 중에 오가는 상태인가, 처음에 골라 쓰는 타입인가?**
 
-다음 둘 중 하나면 **별도 컴포넌트로 분리**한다:
-- 속성 중 하나라도 갈라진다 (예: 하나만 `floating` 속성이 있음)
-- 합친 배리언트 수가 대략 50개를 넘는다
-
-이때 타입을 subgroup으로 이름에 포함한다 (`btn-ghost`, `btn-primary` 각각 별도 컴포넌트).
+- **상태**(pressed, disabled, collapsed/expanded, 시스템이 크기를 바꿔 보여주는 위젯 형태 등) → **하나의 컴포넌트 셋**. 상태마다 레이아웃이 다르거나 일부 상태에서만 쓰는 속성이 있어도 묶는다.
+- **타입**(btn-primary / btn-ghost 등) → 같은 스켈레톤에 속성이 전부 같으면 하나의 셋, 속성이 하나라도 갈라지면 **별도 컴포넌트**로 나누고 타입을 subgroup 으로 이름에 넣는다.
+- 합친 배리언트가 대략 50개를 넘으면 타입 축에서 나눈다.
 
 > 단순히 색상만 다르고(예: `type: default | destructive`) 나머지 속성이 전부 같다면 분리 사유가 아니다 — 하나의 컴포넌트에 `type` 속성으로 둔다.
 
@@ -116,12 +117,13 @@
 |---|---|---|
 | 스켈레톤 | `.skeleton/{family}-{subgroup}` | `.skeleton/btn` |
 | 템플릿 | `{family}-{subgroup}` | `btn-ghost` |
-| 패턴 | `{family}-{subgroup}/pattern-{name}` | `btn-ghost/pattern-go-back` |
+| 패턴 (템플릿을 활용) | `{template}/pattern-{name}` | `btn-primary/pattern-go-back` |
+| 패턴 (템플릿 없이 만듦) | `pattern-{family}-{name}` | `.pattern-gnb-new-label` |
 
-- `subgroup`은 선택 사항, 항상 하이픈(`-`)으로 결합. 슬래시(`/`)는 딱 두 경우에만: `.skeleton/`, 그리고 `family-subgroup/pattern-name`.
+- `subgroup`은 선택 사항, 항상 하이픈(`-`)으로 결합. 슬래시(`/`)는 딱 두 경우에만: `.skeleton/`, 그리고 `{template}/pattern-{name}` — 특정 템플릿을 활용한 패턴일 때만. 템플릿 없이 만든 패턴은 슬래시 없이 `pattern-` 을 맨 앞에 둔다.
 - **이름은 "그것이 무엇인지"로 짓는다** — 위치나 구성 요소로 짓지 않는다. 나쁜 예: `btn-layout-with-cancel-and-confirm-buttons/pattern-x`. 좋은 예: `btn-layout/pattern-cancel-confirm`.
 - **"default", "main" 같은 이름을 패턴 이름으로 쓰지 않는다.** 패턴은 자기 자신을 설명하는 구체적인 이름이어야 한다.
-- `pattern-`는 스켈레톤에 절대 안 붙는다. 콘텐츠가 고정된 모든 패턴엔 항상 붙는다(대응하는 열린 템플릿이 실제로 있는지 여부와 무관).
+- `pattern-`는 스켈레톤에 절대 안 붙는다. 콘텐츠가 고정된 모든 패턴엔 항상 붙는다(대응하는 열린 템플릿이 실제로 있는지 여부와 무관). 콘텐츠 자리가 처음부터 없는 컴포넌트에는 안 붙는다 — 템플릿이다.
 
 **Figma에서 이 규칙대로 이름을 붙이면, Claude가 코드로 옮길 때 이름이 기계적으로 변환된다** (`.` → `_`, `pattern-`가 맨 앞으로, PascalCase):
 
@@ -170,14 +172,14 @@ Figma 페이지 안의 컴포넌트와 화면은 **Section 중첩**으로 정리
 | sub-group | **이름 없음** — 이름 없는 섹션은 sub-group 에만 쓴다 |
 | template / pattern | 안에 든 컴포넌트 이름과 **글자 하나까지 같게** (`btn-primary`) |
 | building-block | 항상 `building-block` (컴포넌트 이름 아님) |
-| 메모(`적용 예시` 등) | 자유. **배경 투명** |
+| 주석 섹션(`적용 예시` 등) | 자유. **fill 없음 + dashed stroke** ([주석 달기](#주석-달기)) |
 
 섹션 하나에는 **주제 컴포넌트(또는 화면) 하나**만 넣는다. (예외: 아이콘 글리프는 분류별 섹션으로 묶는다)
 
 ### 컴포넌트 레이아웃 (패밀리·Foundations Figma 페이지)
 
 - 패밀리 섹션 안에 sub-group 을 가로로 놓는다. **sub-group = 같은 빌딩블록(주로 스켈레톤)을 함께 쓰는 템플릿·패턴의 묶음.** 공유하는 게 없으면 따로 sub-group 을 만든다 (복합 템플릿, 독립 패턴도 각자).
-- template 섹션은 위에서부터 **pattern 섹션 줄 → 템플릿 본문(주석·메모 포함) → building-block 줄**. 패턴은 이름 앞부분이 가리키는 template 섹션에 넣는다 (`btn-ghost/pattern-go-back` → `btn-ghost` 섹션).
+- template 섹션은 위에서부터 **pattern 섹션 줄 → 템플릿 본문(주석·주석 섹션 포함) → building-block 줄**. 패턴은 이름 앞부분이 가리키는 template 섹션에 넣는다 (`btn-ghost/pattern-go-back` → `btn-ghost` 섹션).
 - building-block 섹션 안에는 빌딩블록 하나(패턴이 있는 템플릿이면 위에 pattern 줄), 그 아래에 그 빌딩블록이 쓰는 빌딩블록들 (재귀).
 - 형제끼리 높이를 맞추지 않는다.
 
@@ -194,11 +196,11 @@ Figma 페이지 안의 컴포넌트와 화면은 **Section 중첩**으로 정리
 2. 아니면 → 쓰는 것들을 **모두 포함하는 가장 안쪽 섹션의 맨 아래** (템플릿 하나만 쓰면 그 template 섹션, 여럿이 쓰면 sub-group / 화면 하나만 쓰면 그 page 섹션, 여럿이면 그들을 포함하는 섹션)
 3. 이 Figma 페이지 안에 쓰는 곳이 없으면 → 독립 sub-group
 
-맨 아래 줄의 building-block 섹션은 부모 섹션이 더 넓으면 그 폭까지 늘린다 (같은 줄에 여럿이면 각자 폭 유지).
+building-block 섹션이 아닌 섹션의 맨 아래 줄에 놓인 building-block 섹션은 부모 섹션이 더 넓으면 그 폭까지 늘린다 (같은 줄에 여럿이면 각자 폭 유지). building-block 섹션 안에 중첩된 building-block 섹션(재료의 재료)은 자기 내용 폭을 유지한다.
 
 ### 배경색과 간격 (캔버스 고정값)
 
-- 배경: 최상위 **투명** → 흰색 `#FFFFFF` → `#F2F2F2` → `#E6E6E6` → `#F2F2F2` … 깊이마다 번갈아. 메모 섹션은 투명으로 두고 순서에서 건너뛴다.
+- 배경: 최상위 **투명** → 흰색 `#FFFFFF` → `#F2F2F2` → `#E6E6E6` → `#F2F2F2` … 깊이마다 번갈아. 주석 섹션은 fill 없이 두고 순서에서 건너뛴다.
 - 간격: 섹션 안쪽 여백 100 / 형제 사이 100 / 컴포넌트 레이아웃 위아래 띠 사이 200 / 페이지 레이아웃 띠 사이·sub-group 사이 1000.
 
 ### 하지 말 것
@@ -206,87 +208,172 @@ Figma 페이지 안의 컴포넌트와 화면은 **Section 중첩**으로 정리
 - 작은 흰색 컴포넌트가 안 보인다고 **배경용 섹션으로 감싸지 않는다** — 이름 없는 섹션은 sub-group 으로 읽힌다. 필요하면 섹션이 아닌 배경 frame 을 뒤에 깐다.
 - 컴포넌트 이름을 바꾸고 섹션 이름을 그대로 두지 않는다 — 둘은 항상 같아야 한다.
 
+### 주석 달기
+
+*(원문: `annotation-rule.md`)*
+
+| 설명할 것 | 도구 | 위치 |
+|---|---|---|
+| variant 가 어느 속성 값인지 | `section-indicator` 브래킷 | 셋의 **위(X축)·왼쪽(Y축)에만** |
+| 이 UI 가 무엇인지, 이름 | `address-platter` + `.address-anchor` | UI 근처, 같은 섹션 |
+| 컴포넌트 안 특정 레이어 | Figma annotation (카테고리 없음 — 커스텀 모션만 `모션`) | 그 레이어 |
+| 컴포넌트 전체 | Figma spec | 주제 옆, 같은 섹션 |
+| 적용 예시·그림 설명 | 주석 섹션 | 주제 옆, 같은 섹션 |
+| 어떤 조건·상호작용에서 어느 화면으로, 어떤 전환으로 가는지 | `navigation-indicator` | 출발 UI 옆, 같은 섹션 |
+| 직접 정의한 모션 (커스텀 모션) | Figma annotation + `모션` 카테고리 | 모션이 가장 잘 드러나는 곳 — 보통 도착 variant 의 브래킷 라벨 |
+
+- **브래킷 라벨**은 `{속성}:` 줄바꿈 `{값}` 두 줄. 한 축에 속성이 여럿이면 덜 자주 바뀌는 속성이 바깥. 값이 하나뿐인 속성은 생략. 라벨끼리, 다른 주석과 겹치지 않게 간격을 넓힌다.
+- **anchor** 는 platter 안에 메인 컴포넌트로 만들고, 텍스트는 UI 이름과 글자 하나까지 같게. 다른 곳에서 이 UI 를 가리킬 때 anchor 인스턴스를 놓으면 go to main component 로 원본에 갈 수 있다. 새 UI 의 anchor 는 복제해서 새 메인 컴포넌트로.
+- **주석 섹션**: fill 없음, stroke 검정 2 / dash 8·8 / OUTSIDE. 배경을 칠하면 구조 섹션으로 오독된다.
+- **컴포넌트 셋 테두리**: Figma 기본 보라 점선(`#8A38F5`, 1 / dash 10·5 / INSIDE, radius 5)을 지우지 않는다. 스크립트로 만든 셋에는 빠지므로 직접 넣는다.
+- **navigation-indicator**: 출발 UI 옆에 두고 "어디로, 어떤 조건에서, 어떤 전환으로"를 적는다. 전환은 네이티브 칩만 — 플랫폼이 그리는 전환이다. 플랫폼이 열어 둔 설정값(bottom sheet 높이 등)은 칩 그대로 두고 `비고:` 에 적고, 그 밖을 바꾸거나 시간·곡선을 정해야 하면 커스텀 모션. 칩마다 바꿀 수 있는 것과 iOS·Android 이름은 `Motion` 페이지 번역표. 칩은 들어가거나 뜰 때 하나만 — 뒤로 가기·닫힘은 플랫폼이 반대로 재생한다. 화면 이동 칩(`page.slide-in`·`page.fade`)은 두 플랫폼 모두 그 모습으로 구현한다. 표의 「쓰는 때」에서만 쓰고, 화면 안 요소의 등장·사라짐은 커스텀 모션으로.
+- **커스텀 모션**: 모션이 가장 잘 드러나는 곳(보통 도착 variant 의 브래킷 라벨, 아니면 움직이는 레이어·주석 섹션 안)에 `모션` 카테고리 annotation. 키프레임 줄 + 바뀌는 것마다 한 줄 + 토큰(`spring/short` 등, 숫자 없이). 일부 variant 만이면 `적용:` 줄, 플랫폼마다 다르면 `플랫폼:` 줄.
+- **주석 글에 Figma 밖 자료를 적지 않는다**: 코드 파일·경로, 문서 파일, Storybook 을 언급하지 않고 규칙 자체를 적는다. Figma 안의 페이지·표·anchor 는 가리켜도 된다.
+
 ---
 
 ## 5. 색상 적용하기
 
 *(원문: `color-token-rule.md`)*
 
-### 2단계 구조 + 3분해
+### 2단계 구조 + 이름 구조
 
 ```
-color-primitive  ← 원색 팔레트 + 투명도 램프
+color-primitive  ← 원색 램프 + 색상군마다의 투명도 램프 (main-alpha / dark-alpha / light-alpha)
 color-semantic   ← 실제로 컴포넌트에 바인딩. color-primitive를 참조
 ```
 
-**컴포넌트에는 항상 `color-semantic`만 쓴다.** 이름은 항상 `{그룹}/{역할}/{상태 또는 스케일}` 3부분으로 분해된다.
+**컴포넌트에는 항상 `color-semantic`만 쓴다.** 이름은 `{역할}/{그룹}/{맥락}/{스케일}` 이다.
 
-- **역할**은 그룹마다 공통 3가지: `bg`(배경), `border`(테두리), `inner`(텍스트 또는 아이콘 색).
-- 한 레이어의 색은 **항상 하나의 그룹 안에서만** 결정한다 — 배경이 `brand`면 그 안 텍스트도 `brand/inner/*`여야 한다. 다른 그룹(`white/inner/*` 등)을 섞지 않는다.
+- **역할** 3가지: `surface`(면), `stroke`(테두리·구분선), `inner`(면 위의 텍스트·아이콘).
+- **그룹**은 세 역할 공통: `neutral`·`brand`·`success`·`error`·`warning`·`info`.
+- **맥락**도 세 역할 공통: `default`·`inverse`·`fixed-deep`·`fixed-pale`. `surface` 에서는 면의 톤, `stroke`·`inner` 에서는 선·글자 자신의 톤이다 — 같은 맥락 이름끼리 짝이 아니다.
+- `deep`·`pale` 은 밝기가 아니라 **진하기**다. 색 그룹의 진한 쪽은 그 자체로 밝을 수 있다(노랑 계열 등). 이름으로 짝을 정하지 말고 대비를 잰다.
+- 이 구조를 따르지 않는 최상위 셋: `interactive/{변이}/{surface|stroke|inner}/{상태}`, `state/pressed/{on-light|on-dark|on-brand|on-fixed-dark|on-fixed-light}`·`state/disabled/global`, `styles/{shadow|gradient}/*`.
+- **면과 글자는 같은 그룹일 필요가 없다.** 글자는 실제로 얹히는 배경과의 대비로 고른다 (아래 「글자 고르기」).
 
-### 그룹은 두 종류, 서로 다른 어휘
+### 최상위마다 다른 어휘
 
-| | Interactive (`interactive/`로 시작) | Non-interactive (그 외 전부) |
+| | `interactive` | `surface` | `stroke` · `inner` | `styles` |
+|---|---|---|---|---|
+| 마지막 세그먼트 | **상태**: `default`, `disabled`, `selected`, `selected-brand`, `overlay-light`, `overlay-default`, `overlay-brand`, `subtle`, `placeholder`, `brand` | `lowest`~`base` (불투명) · `high`~`highest` (반투명) | `lowest`~`base` | 역할마다 고정 목록 |
+| "기본값" 이름 | `default` | `base` | `base` | 없음 |
+| 레이어에 직접 바인딩 | 예 | 예 | 예 | **아니오** |
+
+| 맥락 | 라이트 | 다크 |
 |---|---|---|
-| 세 번째 세그먼트 | **상태**: `default`, `pressed`, `disabled`, `selected` | **스케일**: `base`, `low`, `high`, `lightest`, `darkest` 등 |
-| "기본값" 이름 | `default` | **`base`** (`default`라는 이름 자체가 없음) |
+| `default` | 면 연하게 · 선·글자 진하게 | 면 진하게 · 선·글자 연하게 |
+| `inverse` | `default` 의 반대 | `default` 의 반대 |
+| `fixed-deep` | 진하게 | 진하게 (모드와 무관) |
+| `fixed-pale` | 연하게 | 연하게 (모드와 무관) |
 
-헷갈리지 않는다 — non-interactive에 `default`를 찾지 않고, interactive에 `lightest`/`darkest`를 기대하지 않는다.
+| 역할 | 스케일 |
+|---|---|
+| `surface` `base`·`low`·`lower`·`lowest` | 불투명. 아래로 갈수록 물러난 면 — 모든 그룹·맥락·모드에서 어두워진다 |
+| `surface` `high`·`higher`·`highest` | 반투명. `high` 가 가장 많이 비친다 |
+| `stroke` `base`~`lowest` | 테두리 세기. `base` 만 불투명. **surface 단계와 짝이 아니다** |
+| `inner` `base`~`lowest` | 강조 단계. `base` 만 불투명, `lowest` 는 장식·비활성 수준 |
 
-### Interactive 그룹: bg/border/inner는 따로 논다
+어휘를 섞지 않는다 — `stroke`·`inner` 에 `high` 를, `surface` 에 `default` 상태를 찾지 않는다.
 
-패턴: `interactive/{비중}/{bg|border|inner}/{상태}`. 비중: `primary` > `secondary` > `outline` > `ghost` (+ 각각 `-destructive`).
+### `styles` 그룹: 레이어가 아니라 Style이 소비한다 (원문: `color-token-rule.md` §2-1)
 
-**핵심: 세 역할(bg/border/inner)의 상태가 항상 같이 바뀌는 게 아니다.** disabled 상태에서 배경은 `bg/default`를 유지한 채 `inner/disabled`만 바뀌는 경우가 있다 — `bg`의 상태를 보고 `inner`도 같은 상태일 거라 넘겨짚지 않는다. 판단 우선순위: ① `bg/` 변수 ② 컴포넌트 자체 property(`state` 등) ③ `border/` 변수(bg 없을 때만) ④ 그 외 변수.
+`styles/shadow/{low|mid|high}` 와 `styles/gradient/{overlay|solid|transparent}` 는 **Effect Style·색상 Style이 참조하는 색**이다. 레이어에는 Style을 적용하고, Style이 이 토큰을 참조한다.
 
-원하는 상태의 `inner` 토큰이 없으면 `inner/default`로 대체한다 — 정상적인 폴백이다. `inner/sub`(보조 텍스트/아이콘)가 이미 쓰여있는 자리는 `default`로 강제로 바꾸지 않는다 — 의도된 선택이다.
+- **레이어별 색 선택 규칙(대비 판정, 상태 판정, QA 순회)의 대상이 아니다.** QA 중 `styles` 토큰을 만나면 위반이 아니라 "Style이 소비하는 토큰"으로 보고 넘어간다.
+- 반대로 **레이어가 `styles` 토큰을 직접 물고 있으면 위반**이다 — Style을 적용해야 할 자리다.
+- 존재 이유는 모드다. `effects` 컬렉션과 색상 스타일에는 모드 축이 없어서, 그림자·그라디언트 색을 primitive에 직접 걸면 다크모드에서 영원히 안 바뀐다. `color-semantic` 안으로 끌어오면 **이 컬렉션의 모드 하나만 전환해서 색·그림자·그라디언트가 함께 따라온다.**
 
-`interactive/state-overlay/{light|dark}/pressed`는 베이스 색이 아니라 **이미 칠해진 `bg/` 위에 겹치는 덧칠 레이어**다 — 그룹/상태 판단 대상에서 제외한다. 어두운 배경에는 `light`, 밝은 배경에는 `dark`. 배경 토큰이 색상 모드에 따라 밝아지기도 어두워지기도 하면 `brand`를 쓴다 — 고정하면 일부 모드에서 눌림이 안 보인다.
+### Interactive: surface/stroke/inner는 따로 논다
 
-### 그룹 종류 선택: 상호작용 여부가 먼저 (원문: `color-token-rule.md` §3)
+패턴: `interactive/{변이}/{surface|stroke|inner}/{상태}`. 변이: `primary` > `secondary` > `outline` > `ghost` (+ 각각 `-destructive`).
 
-- **정적 컴포넌트**(누르거나 조작하지 않는 것)는 그래픽 요소로 보고 처음부터 non-interactive 그룹을 쓴다.
-- **상호작용 컴포넌트**는 `interactive/*`가 1순위. 단 ① knob·트랙처럼 bg/border/inner 어디에도 안 맞는 그래픽 요소, ② interactive 토큰으로는 대비가 부족/과한 경우엔 **그 레이어만** non-interactive를 빌린다.
-- 빌린 레이어부터 새 그룹 컨텍스트(자손은 그룹 일치 유지). 상태별 색은 variant마다 스케일로 지정, pressed는 계속 `state-overlay`. 같은 상태를 표현할 interactive 토큰이 있으면 빌리지 않는다.
+**핵심: 세 역할의 상태가 항상 같이 바뀌는 게 아니다.** disabled 에서 면은 `surface/default`를 유지한 채 `inner/disabled`만 바뀌는 경우가 있다 — 면의 상태를 보고 글자도 같은 상태일 거라 넘겨짚지 않는다. 판단 우선순위: ① `surface/` 변수 ② 컴포넌트 자체 property(`state` 등) ③ `stroke/` 변수(surface 없을 때만) ④ 그 외 변수.
 
-### Non-interactive 그룹: 스케일이 아니라 그룹 일치가 기준
+원하는 상태의 토큰이 없으면 `default`로 대체한다 — 정상적인 폴백이다. `inner/subtle`(보조 텍스트/아이콘)이 이미 쓰여있는 자리는 `default`로 강제로 바꾸지 않는다 — 의도된 선택이다. 반투명 상태(`overlay-*`) 위의 글자는 아래 「글자 고르기」를 따른다.
 
-패턴: `{그룹}/{bg|bg-ghost|border|border-ghost|inner}/{스케일}`. 그룹: `brand`, `white`, `black`, `success`, `error`, `warning`, `info`.
+`interactive` 에는 `fixed-*` 맥락이 없다. 고정된 면 안에 버튼 같은 컴포넌트가 들어가면 토큰을 바꾸지 말고 그 영역에 모드를 지정한다 (아래 「모드(테마)와 서브트리 오버라이드」).
 
-같은 그룹 안에서는 어떤 스케일을 쓰든 전부 정상(디자이너 재량). **문제는 그룹 자체가 어긋났을 때**다 — 예: `white` 배경 위에 `black/inner/lower`. 고칠 때는 역할+스케일은 유지한 채 그룹만 바꾼다.
+`state/pressed/*`는 베이스 색이 아니라 **이미 칠해진 면 위에 겹치는 덧칠 레이어**다 — 변이/상태 판단 대상에서 제외한다. **대상 이름은 그 아래 면을 가리킨다**: 앱 기본 면(`default`) 위에는 `on-light`, 반대 톤 면(`inverse`) 위에는 `on-dark`, 브랜드 대표색 면 위에는 `on-brand`. light/dark 는 라이트 모드 기준이라 다크에서는 덧칠 방향이 면과 함께 바뀐다. 모드와 무관하게 고정된 면(`fixed-*`) 위에는 `on-fixed-dark`·`on-fixed-light` — 모드가 바뀌어도 값이 그대로라 이름이 아래 면의 실제 밝기다 (밝은 `fixed-deep` 위에는 `on-fixed-light`). 비활성은 `state/disabled/global`(불투명도 40%)을 레이어 opacity 에 건다 — 색 상태 토큰이 없는 그릇 전체를 흐릴 때, 가장 바깥 레이어 하나에만.
 
-`-ghost` 접미사(`bg-ghost`, `border-ghost`)는 **반투명 유리(glassmorphism) 배경/테두리** 전용이다 — "배경 없는 버튼"이라는 뜻이 아니다.
+### 최상위 선택: 색이 상태를 표현하는가 (원문: `color-token-rule.md` §3)
+
+누를 수 있는지가 아니라 **색이 상태에 따라 바뀌는가**로 정한다. pressed 는 어느 쪽이든 `state/pressed/*` 라 판단에서 뺀다.
+
+- **권장 `interactive`** — 버튼·칩·토글·입력·탭처럼 상태가 색으로 정의되는 컨트롤.
+- **권장 `surface`·`stroke`·`inner`** — 카드·리스트 행·배너처럼 누를 수 있지만 색 상태가 pressed 뿐인 그릇. 비활성은 `state/disabled/global`.
+- **괜찮음** — 그 그릇에 selected 같은 색 상태가 있으면, 상태 레이어(면·테두리)만 `interactive` 상태 토큰, 안쪽 콘텐츠는 non-interactive. 각 상태 배경에서 대비를 다시 잰다.
+- **비권장** — 상태 색을 non-interactive 단계로 직접 만들기(브랜드별 상태 색에서 벗어남), 정적 요소에 `interactive`.
+- 그릇 안의 컴포넌트 인스턴스(카드 안 버튼 등)는 그 컴포넌트의 기준을 따른다.
+- `interactive` 컨트롤 안에서는 ① knob·트랙처럼 어느 역할에도 안 맞는 그래픽 요소, ② interactive 토큰으로는 대비가 부족/과한 경우에만 **그 레이어만** `surface`·`stroke`·`inner` 를 빌린다. 빌린 레이어부터 새 컨텍스트, 상태별 색은 variant마다 스케일로 지정, pressed는 계속 `state/pressed/*`.
+
+### 면 고르기: 맥락과 단계로 (원문: `color-token-rule.md` §5)
+
+- **맥락** — 앱과 같이 뒤집혀야 하면 `default`, 기준 면과 반대 톤이면 `inverse`, 모드와 무관하게 늘 진하거나 연해야 하면 `fixed-deep`·`fixed-pale`.
+- **단계** — 아래가 비치지 않는 면은 불투명(`base`~`lowest`), 아래에 있는 것 위에 떠 있거나 덧칠하는 면(스낵바·GNB·다이얼로그·플로팅 버튼·구분 블록)은 반투명(`high`~`highest`). blur·liquid-glass 는 추정 근거일 뿐 조건이 아니다.
+- 반투명 세 단계 중에서는 **그 위 텍스트의 가독성**을 보고 고른다. 떠 있는 요소는 필요하면 그림자나 `stroke` 를 보탠다. 기준면보다 올라온 불투명 단계는 없다.
+- `stroke` 도 실제 배경 위에서 보이는 맥락을 고른다. 권장 대비 수치는 없고, 묻히지 않는지만 본다.
+
+### 글자 고르기: 실제 배경과의 대비로 (원문: `color-token-rule.md` §5)
+
+**누가 고르든 기준은 하나 — 그 글자·아이콘이 얹힌 배경과의 대비.**
+
+1. **실제 배경을 정한다.** 반투명 면(`high`~`highest`, interactive 의 `overlay-*`)이면 그 뒤에 비치는 것까지 합성한 색이다. 같은 면이라도 밝은 면 위와 어두운 사진 위에서는 맞는 글자가 다르다.
+2. **모든 모드에서 잰다.**
+3. **맥락을 고른다.** 배경이 모드를 따라가면 `default`/`inverse`, 모드와 무관하게 진하거나 연하면 `fixed-deep`/`fixed-pale`.
+4. **그룹을 고른다.** 본문은 `inner/neutral/*`. 색 그룹 잉크는 아이콘·그래픽에 쓴다. 면이 `brand` 라고 글자가 `brand` 일 필요는 없다.
+5. 권장 기준: 본문 4.5, 큰 글자·아이콘 3.0 (`base` 기준). 위반선이 아니다 — 최종 판단은 화면을 보고 한다. 수치는 반올림하지 않는다(4.47 은 미달). `low`~`lowest` 는 의도적으로 약한 단계.
+
+하나의 토큰으로 모든 배경을 덮지 않는다. 네 맥락 모두 읽기 어려우면 그 서브트리를 한쪽 모드로 고정하는 것을 검토한다. **검증에서 대비 미달은 위반이 아니라 "권장 미달"이다** — 그룹이 다른 것도 위반이 아니다. 수치만 맞추려고 같은 자리를 반복해서 고치지 않는다.
 
 ### icon-frame의 positive/negative
 
 | 서브레이어 | 규칙 |
 |---|---|
-| `positive` | 텍스트와 동일 — 소속 그룹의 `inner/*` |
-| `negative` | `inner/`를 절대 안 씀 — 부모의 `bg/`를 그대로 따라감 (배경을 오려내는 넉아웃) |
+| `positive` | 텍스트와 동일 — `inner`, 실제 배경과의 대비로 고름 |
+| `negative` | `inner`를 절대 안 씀 — 부모의 `surface`를 그대로 따라감 (배경을 오려내는 넉아웃) |
 
-`negative`는 부모가 불투명이면 부모와 완전히 같은 `bg/`, 반투명이면 `{그룹}/bg/default`(또는 non-interactive는 `base`), 그것도 없으면 `white/bg/base`로 폴백. **판단은 항상 부모 기준**이지 자기 자신의 바인딩을 거꾸로 근거로 쓰지 않는다. 평소 숨김 상태(`visible: false`)로 있어도 값은 항상 맞아야 한다.
+`negative`는 부모가 불투명이면 부모와 완전히 같은 `surface`, 반투명이면 같은 그룹의 불투명 면(`interactive/{변이}/surface/default` 또는 `surface/{그룹}/{맥락}/base`), 그것도 없으면 `surface/neutral/default/base`로 폴백. 근사가 합성 배경과 맞지 않는 자리는 위반이 아니라 확인 대상이다. **판단은 항상 부모 기준**이지 자기 자신의 바인딩을 거꾸로 근거로 쓰지 않는다. 평소 숨김 상태(`visible: false`)로 있어도 값은 항상 맞아야 한다.
 
 ### 모드(테마)와 서브트리 오버라이드
 
-`color-semantic`은 여러 모드(브랜드 컬러 테마)를 갖는다. **모드는 화면 전체 단위가 아니라 노드/서브트리 단위로 지역 오버라이드될 수 있다** — 화면 전체가 `light/sky-blue`여도 특정 버튼 인스턴스만 `light/black`으로 개별 지정돼 있으면 그 버튼(과 자손)만 다른 색으로 보인다. 명시적 지정이 없으면 가장 가까운 상위 노드의 모드를 물려받는다.
+`color-semantic`은 여러 모드(명도 × 브랜드)를 갖는다. **모드는 화면 전체 단위가 아니라 노드/서브트리 단위로 지역 오버라이드될 수 있다** — 화면 전체가 `light/sky-blue`여도 특정 버튼 인스턴스만 `light/rikaride`으로 개별 지정돼 있으면 그 버튼(과 자손)만 다른 색으로 보인다. 명시적 지정이 없으면 가장 가까운 상위 노드의 모드를 물려받는다.
+
+영역을 모드와 무관하게 고정할 때 기준은 **그 안에 컴포넌트 인스턴스가 있는가** 하나다.
+
+| 고정할 대상 | 방법 |
+|---|---|
+| 레이어 하나 (사진 위 글자, 아이콘, 선, 컴포넌트가 없는 면) | `fixed-deep`·`fixed-pale` 토큰 |
+| 컴포넌트 인스턴스가 들어 있는 영역 | 그 영역(고정된 면 자체)에 모드 지정. 브랜드도 같이 고정되니 지금 화면과 같은 브랜드의 모드를 고른다 |
+
+다크 모드의 `surface`·`stroke`·`inner` 는 맥락을 맞바꾸는 것에서 출발한다 — 다크 `default` 는 라이트 `inverse` 와, 다크 `inverse` 는 라이트 `default` 와 **같은 톤**이다. 단계 값은 조정할 수 있지만 톤이 갈라지면 안 된다. `fixed-*` 는 라이트 값에서 출발하고, 조정하더라도 톤(진함·연함)은 라이트와 같아야 한다.
 
 ### 색상 치트시트
 
-| 만들려는 것 | 토큰 그룹 |
+| 만들려는 것 | 토큰 |
 |---|---|
 | CTA/폼 제출 버튼 | `interactive/primary/*` |
 | 보조/테두리 버튼 | `interactive/secondary/*`, `interactive/outline/*` |
 | 배경 없는 텍스트 버튼 | `interactive/ghost/*` |
 | 삭제/위험 액션 | `interactive/*-destructive/*` |
-| 버튼 눌림 효과 | `interactive/state-overlay/{light|dark}/pressed` |
-| 모드에 따라 밝기가 바뀌는 배경 위 눌림 효과 | `interactive/state-overlay/brand/pressed` |
-| 보조 텍스트 | `{그룹}/inner/sub` |
-| 반투명 유리 배경/테두리 | `{그룹}/bg-ghost`, `{그룹}/border-ghost` |
-| 브랜드 톤 정적 표면 | `brand/*` |
-| 성공/실패/경고/안내 | `success|error|warning|info/*` |
-| 흰/검정 중립 UI | `white/*`, `black/*` |
-| 정적 컴포넌트의 색 | non-interactive 그룹 |
-| 상호작용 컴포넌트 안 그래픽 요소(knob 등) / 대비 부적절 | 그 레이어만 non-interactive 차용 |
+| 버튼 눌림 효과 | `state/pressed/{on-light|on-dark}` — 앱 기본 면이면 `on-light`, 반대 톤 면이면 `on-dark` |
+| 브랜드 대표색 면 위 눌림 효과 | `state/pressed/on-brand` |
+| 고정된 면(`fixed-*`) 위 눌림 효과 | `state/pressed/{on-fixed-dark|on-fixed-light}` — 아래 면의 실제 밝기로 |
+| 누를 수 있는 카드·리스트 행 (색 상태 없음) | `surface`·`stroke`·`inner`, 눌림은 `state/pressed/*` |
+| non-interactive 그릇 전체의 비활성 | 가장 바깥 레이어 opacity 에 `state/disabled/global` |
+| 상호작용 컴포넌트 안 보조 텍스트 | `interactive/{변이}/inner/subtle` |
+| 화면 배경, 시트·카드 | `surface/neutral/default/*` |
+| 명도가 반전된 면 | `surface/neutral/inverse/*` |
+| 브랜드·피드백 톤 정적 면 | `surface/{brand|success|error|warning|info}/{맥락}/*` |
+| 떠 있거나 덧칠하는 반투명 면 (스낵바, GNB, 다이얼로그, 구분 블록) | `surface/{그룹}/{맥락}/{high|higher|highest}` |
+| 모드와 무관하게 늘 진하거나 연한 면 | `surface/{그룹}/fixed-deep|fixed-pale/*` |
+| 테두리·구분선 | `stroke/{그룹}/{맥락}/*` |
+| 본문 텍스트 | `inner/neutral/{맥락}/{스케일}` — 실제 배경과의 대비로 |
+| 아이콘·그래픽 | `inner/{그룹}/{맥락}/{스케일}` |
+| 모드와 무관한 배경(사진·지도) 위 텍스트·아이콘 | `inner/{그룹}/fixed-deep|fixed-pale/*` |
+| 고정된 영역 안의 컴포넌트(버튼 등) | 그 영역에 모드 지정 |
+| 정적 컴포넌트의 색 | `surface`·`stroke`·`inner` |
+| 상호작용 컴포넌트 안 그래픽 요소(knob 등) / 대비 부적절 | 그 레이어만 `surface`·`stroke`·`inner` 차용 |
 | 색 배경 위 아이콘 "구멍" | `icon-frame`의 `negative` |
 
 ---
@@ -399,7 +486,7 @@ Text Style (레거시)  ← 디자이너가 실제로 레이어에 적용하는 
 
 ### letter-spacing도 빠짐없이 적용
 
-`letter-spacing`은 변수가 아니라 리터럴이고 지금은 전부 기본값(커스텀 자간 없음)이다. 그래도 **5개 속성(family/weight/size/line-height/letter-spacing) 전부를 빠짐없이 개별 적용**한다 — 나중에 자간이 추가될 수 있는데, 생략하면 그 변경을 놓친다.
+`letter-spacing`은 변수가 아니라 Text Style 안의 리터럴이다. 기본값(커스텀 자간 없음)이더라도 **5개 속성(family/weight/size/line-height/letter-spacing) 전부를 빠짐없이 개별 적용**한다 — 생략하면 자간이 지정된 스타일에서 그 값을 놓친다.
 
 ### 브랜드 × 언어 모드
 
@@ -419,7 +506,7 @@ Text Style (레거시)  ← 디자이너가 실제로 레이어에 적용하는 
 
 ## 9. 그림자·블러·리퀴드 글라스
 
-*(원문: `effect-token-rule.md`, `liquid-glass-rule.md`)*
+*(원문: `effect-token-rule.md`)*
 
 그림자·블러는 Figma Style이 아니라 **`effects` Variable 컬렉션**으로 관리된다.
 
@@ -427,25 +514,26 @@ Text Style (레거시)  ← 디자이너가 실제로 레이어에 적용하는 
 
 패턴: `shadow/{low|mid|high}/drop-shadow/{position-x|position-y|blur|spread|color}`. 강도가 높을수록 더 "떠 있는" 느낌(모달, 플로팅 버튼 등)에 쓴다. 5개 필드를 각각 개별 값으로 적용 — 나중에 하나만 바뀌어도 대응할 수 있게 분리 유지.
 
+`color` 필드는 **`color-semantic`의 `styles/shadow/*`를 참조**한다 (`color-token-rule.md` §2-1). primitive를 직접 참조하지 않는다 — `effects` 컬렉션엔 모드 축이 없어서 직접 걸면 다크모드에서 그림자 색이 안 바뀐다. 코드로 옮길 때 **모드 축이 다른 컬렉션으로 넘어가는 alias는 리터럴로 펼치지 말고 참조(`var()`)로 유지**한다. 다크모드 그림자는 색을 뒤집지 않고 **어두운 색 그대로 알파만 올린다** — 뒤집으면 글로우가 된다.
+
 ### 블러 — uniform vs progressive
 
 - **uniform**: 영역 전체에 똑같은 세기 (`background-blur/uniform/{강도}/blur`).
 - **progressive**: 시작(`start`)에서 끝(`end`)으로 점점 변하는 그라디언트 블러. 고정 헤더/바텀바 아래로 스크롤되며 서서히 흐려지는 효과 전용일 가능성이 높다. 단일 `blur()`로는 재현 안 됨 — 웹은 `mask-image` 그라디언트 조합, iOS/Android는 네이티브 variable blur API나 커스텀 쉐이더 필요.
 
-### 리퀴드 글라스 — 두 컬렉션을 헷갈리지 않는다
-
-| 컬렉션 | 다루는 것 |
-|---|---|
-| `effects/liquid-glass/*` | 유리 효과의 **시각적 정의** (light-angle, refraction, frost 등 7개 물리 속성) |
-| `liquid-glass` (최상위 별도 컬렉션) | 그 효과를 플랫폼별로 켤지 말지 결정하는 **지원 여부 스위치** (`supported`/`unsupported`) |
-
-두 컬렉션은 서로 참조하지 않는 완전히 별개 층이다.
+### 리퀴드 글라스 — 표준 CSS로 재현 불가
 
 `effects/liquid-glass/*`의 7개 속성(`light-angle`, `light-intensity`, `refraction`, `depth`, `dispersion`, `frost`, `splay`)은 **표준 CSS `backdrop-filter: blur()`로 재현 불가능**하다. Web은 SVG 필터/WebGL, iOS는 Metal 쉐이더(또는 iOS 26+ 네이티브 Liquid Glass API), Android는 `RenderEffect`/AGSL이 필요하다. 정확한 재현이 부담되면 `frost`만 blur로 근사하고 나머지는 디자인팀과 폴백 범위를 협의한다.
 
-`liquid-glass` 스위치 컬렉션은 컴포넌트의 `liquid-glass` 속성값에 참조로 바인딩된다. 사용자가 인스턴스마다 켜고 끄는 게 아니라, **화면/앱 루트에서 이 컬렉션의 모드를 지정하면 하위 컴포넌트가 일관되게 반응**한다 (코드에서는 `[data-liquid-glass="supported|unsupported"]` 서브트리 오버라이드).
+### 그라디언트 — 이것만 Variable이 아니라 색상 Style (원문: `effect-token-rule.md` §5)
 
-liquid-glass를 쓰는 컴포넌트를 새로 만들 땐 **`supported`/`unsupported` variant를 둘 다** 준비한다 — 하나만 만들면 안 된다.
+`gradient/{overlay|solid}-{up|down|left|right}` 색상 스타일. 그라디언트는 각도·스톱 위치를 포함한 페인트 전체라 변수 하나에 담을 수 없어서, 스타일로 두고 **스톱의 색만 변수를 참조**한다.
+
+- `overlay` = 반투명 → 투명(아래가 비쳐 보임), `solid` = 불투명 서피스 색 → 투명(아래를 완전히 덮다가 풀림). 방향은 **사라지는 쪽**이다 — `down` 은 위가 진하고 아래로 사라진다.
+- 용도: 스크롤 콘텐츠가 고정 헤더·바텀바 밑으로 들어갈 때 잘린 느낌 없이 서피스로 녹인다. `background-blur/progressive`와 같은 자리에 함께 쓰인다 — 그쪽은 흐림, 이쪽은 색.
+- 스톱 색은 `styles/gradient/{overlay|solid|transparent}`를 참조한다.
+- **투명 끝점을 아무 투명색으로 두지 않는다.** 알파가 0이어도 RGB는 보간에 영향을 준다 — 흰색에서 "투명한 검정"으로 가면 중간이 회색으로 탁해진다. 사라지는 쪽은 진한 쪽과 같은 색조의 투명값이어야 한다.
+- **이름에 명도(`light`/`dark`)를 넣지 않는다.** 모드에 따라 색이 바뀌는 하나의 세트다.
 
 ---
 
@@ -455,20 +543,28 @@ liquid-glass를 쓰는 컴포넌트를 새로 만들 땐 **`supported`/`unsuppor
 
 `language` 컬렉션은 엄밀히는 "디자인 토큰"이 아니라 i18n(국제화) 문자열 컬렉션이다. **텍스트 노드 / text prop에만** 적용한다 — 색상, 크기 등 다른 속성엔 못 쓴다.
 
-**토큰명 자체가 번역 키다.** 예: 토큰 `action/next` → korean 모드 값 "다음", english 모드 값 "Next". 텍스트 노드에 문자열을 하드코딩하지 않고 이 토큰을 참조로 바인딩하면, 모드(=언어)를 바꿀 때 표시 문자열이 자동으로 바뀐다 — 언어별 레이아웃(문자 길이 차이)을 Figma 안에서 바로 검토할 수 있다.
+**변수 하나 = 번역 항목 하나.** 변수 이름은 i18n 플러그인이 `{섹션 경로}/{레이어}/{6자 ID}` 로 붙인다 (예: `section-section-2/layer-frame-3/jpb5aj` → Korean "텍스트 노드", English "text node"). 이름을 직접 짓거나 바꾸지 않는다. 앞의 경로는 섹션을 정리하면 바뀔 수 있고, **끝의 6자 ID 는 바뀌지 않아 코드의 번역 키로 쓰인다.**
 
-**새 UI 문자열을 추가할 때:**
-1. `language` 컬렉션에 새 변수 생성 (예: `action/save-draft`)
-2. **각 언어 모드마다 값을 채운다** — 하나라도 비우면 그 언어에서 빈 문자열로 표시된다
-3. 그 문자열이 표시될 텍스트 노드에 토큰을 참조로 바인딩
+텍스트 노드에 문자열을 하드코딩하지 않고 이 변수를 참조로 바인딩하면, 모드(=언어)를 바꿀 때 표시 문자열이 자동으로 바뀐다 — 섹션이나 페이지 단위로 모드를 바꿔 언어별 레이아웃(문자 길이 차이)을 Figma 안에서 바로 검토할 수 있다.
+
+**새 UI 문자열을 추가할 때 — i18n 플러그인으로:**
+1. 텍스트 레이어 선택 → "토큰 생성하기"
+2. 기본 모드 값은 레이어 텍스트로 채워져 있다. **나머지 언어 모드에도 값을 채운다** — 비우면 `--`(미번역)로 남는다
+3. "생성 및 적용" → 변수 생성과 텍스트 노드 연결이 한 번에 된다
+
+변수 생성·연결은 플러그인으로 하거나 Claude 에게 맡긴다. Claude 는 `language-rule.md` §9 데이터 계약대로 플러그인과 같은 기록(key 레이어 등)을 남긴다. 이름 변경·삭제는 플러그인으로 한다. 이미 있는 변수의 **값**은 변수 패널이나 Claude 로 고쳐도 된다.
+
+**번역 테이블** — 화면 옆에 붙이는 `i18n-table` 은 원본과 같은 변수에 바인딩된 복사본이다. 하드코딩 검사(`/figma-audit`)에서 빠지고, 헤더 텍스트는 바인딩하지 않아도 된다.
 
 **앱 언어를 전환하는 로직을 만들 때는 `typeface-semantic`([§8](#8-텍스트-스타일-적용하기))과 항상 동시에 전환한다** — 문자열만 바뀌고 폰트가 안 바뀌면(또는 반대) 어긋난다.
 
-값은 CSS 변수로 방출하지 않는다 — 별도 i18n 파일(예: `tokens/i18n/{언어}.json`)로 추출해서 i18n 라이브러리로 소비한다.
+값은 CSS 변수로 방출하지 않는다 — 언어별 i18n 파일(키 = 6자 ID)로 추출해서 i18n 라이브러리로 소비한다. `--` 인 값은 누락으로 보고된다.
 
 ---
 
 ## 11. 자주 하는 실수 모음
+
+이 중 이름·섹션·3계층·변수 바인딩·하드코딩 텍스트에 관한 실수는 `/figma-audit` 이 노드 단위로 찾아준다. 색상 역할 선택이나 아이콘 스텝 매칭처럼 의도를 판단해야 하는 것은 사람이 확인한다.
 
 | 영역 | 실수 | 올바른 처리 |
 |---|---|---|
@@ -478,18 +574,19 @@ liquid-glass를 쓰는 컴포넌트를 새로 만들 땐 **`supported`/`unsuppor
 | 섹션 | 잘 안 보이는 컴포넌트 밑에 배경용 섹션을 깖 | 섹션 대신 배경 frame — 이름 없는 섹션은 sub-group 으로 읽힘 |
 | 섹션 | 공유하지 않는 템플릿·패턴을 한 sub-group 에 모음 / 빌딩블록 섹션에 컴포넌트 이름을 붙임 | sub-group 은 빌딩블록 공유 묶음, 빌딩블록 섹션 이름은 항상 `building-block` |
 | 재선언 | 재선언된 속성인데 중첩 스켈레톤 그룹을 직접 수정 | 항상 템플릿 자체(최상단) 값만 조작 ([§3](#3-스켈레톤-속성을-템플릿이-다시-써야-할-때)) |
-| 색상 | `bg`의 상태를 보고 `inner`도 같을 거라 가정 | 세 역할(bg/border/inner)을 독립적으로 판단 |
-| 색상 | non-interactive 그룹에서 `default` 이름을 찾음 | non-interactive의 기본값 이름은 `base` |
-| 색상 | `icon-frame`의 `negative`에 `inner/*`를 바인딩 | `negative`는 부모의 `bg/`를 따라감 |
+| 색상 | 면의 상태를 보고 글자도 같을 거라 가정 | 세 역할(surface/stroke/inner)을 독립적으로 판단 |
+| 색상 | `surface`·`stroke` 에서 `default` 를 스케일 이름으로 찾음 | `surface`·`stroke` 의 기본값 이름은 `base` (`default` 는 그룹 이름) |
+| 색상 | 면이 `brand` 라서 글자도 `brand` 로 맞춤 / 반투명 면 위 글자를 면 색만 보고 고름 | 글자는 뒤 배경까지 합성한 실제 배경과의 대비로, 모든 모드에서 |
+| 색상 | `icon-frame`의 `negative`에 `inner/*`를 바인딩 | `negative`는 부모의 `surface`를 따라감 |
 | 간격 | 숫자 스텝부터 고름 | `surface-margin`/`viewport-margin` 같은 의미 기반 토큰부터 확인 |
 | 아이콘 | SVG를 `icon-frame` 없이 직접 배치 | 모든 아이콘은 `icon-frame-*`를 통과 |
 | 아이콘 | `icon-frame` 모드가 텍스트 스텝과 다름 | 스텝 번호 일치 |
 | 텍스트 | 없는 굵기를 있다고 가정 (헤드라인에 medium 등) | 카테고리별 실제 지원 굵기부터 확인 |
 | 텍스트 | letter-spacing이 기본값이라 생략 | 5속성 전부 명시적으로 적용 |
 | 효과 | `backdrop-filter: blur()`만으로 리퀴드 글라스 재현 시도 | 7개 속성은 표준 CSS로 불가 — 플랫폼별 대안 필요 |
-| 효과 | liquid-glass 컴포넌트에 `unsupported` variant를 안 만듦 | 두 variant 모두 제공 |
-| 다국어 | 텍스트 노드에 문자열 하드코딩 | `language` 토큰을 참조로 바인딩 |
-| 다국어 | 새 언어 추가 시 일부 토큰에 값을 안 채움 | 모든 토큰 × 모든 언어 모드에 값 채우기 |
+| 다국어 | 텍스트 노드에 문자열 하드코딩 | i18n 플러그인 또는 Claude(`language-rule.md` §9)로 `language` 변수 생성·연결 |
+| 다국어 | 변수를 변수 패널에서 직접 만들거나 이름을 바꿈 | 생성·연결은 플러그인으로, 이름은 플러그인이 관리 |
+| 다국어 | 새 언어 추가 시 일부 변수에 값을 안 채움 (`--` 로 남김) | 모든 변수 × 모든 언어 모드에 값 채우기 |
 | 다국어 | language 모드만 바꾸고 typeface-semantic은 안 바꿈 | 두 컬렉션 동시 전환 |
 
 ---
@@ -503,12 +600,12 @@ liquid-glass를 쓰는 컴포넌트를 새로 만들 땐 **`supported`/`unsuppor
 | 1. 컴포넌트 만들기 | `docs/design-system-rule/component-structure-rule.md` |
 | 2. 이름 붙이기 | `docs/design-system-rule/component-structure-rule.md` §3, `docs/design-system-rule/design-to-dev-rule.md` §1~4 |
 | 3. 스켈레톤 속성 재선언 | `docs/design-system-rule/design-to-dev-rule.md` §5 |
-| 4. 섹션 정리하기 | `docs/design-system-rule/section-layout-rule.md` |
+| 4. 섹션 정리하기 | `docs/design-system-rule/section-layout-rule.md`, 주석 달기는 `docs/design-system-rule/annotation-rule.md` |
 | 5. 색상 | `docs/design-system-rule/color-token-rule.md` |
 | 6. 간격·radius·아이콘 크기 | `docs/design-system-rule/shape-token-rule.md` |
 | 7. 아이콘 배치 | `docs/design-system-rule/icon-frame-rule.md` |
 | 8. 텍스트 스타일 | `docs/design-system-rule/typography-token-rule.md`, `docs/design-system-rule/text-style-rule.md` |
-| 9. 그림자·블러·리퀴드 글라스 | `docs/design-system-rule/effect-token-rule.md`, `docs/design-system-rule/liquid-glass-rule.md` |
+| 9. 그림자·블러·리퀴드 글라스 | `docs/design-system-rule/effect-token-rule.md` |
 | 10. 다국어 문자열 | `docs/design-system-rule/language-rule.md` |
 
 값(토큰의 실제 hex/숫자)은 `tokens/design-tokens.json` 또는 Figma 변수 패널에서 조회한다 — 이 문서에도 룰북에도 없다.

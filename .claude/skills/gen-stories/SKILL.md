@@ -31,7 +31,9 @@ description: "컴포넌트 Props를 분석해서 Storybook CSF3 story를 자동 
 
 ## title 규칙
 
-- `src/components/{Name}/` → `Components/{Name}`
+- `src/components/{패밀리}/{Name}/` → `Components/{패밀리}/{Name}` (예: `Button/BtnPrimary` → `Components/Button/BtnPrimary`)
+- 패밀리 안에 묶음이 있으면 `Components/{패밀리}/{묶음}/{Name}` — 지금은 Icons 만 (`Icon Frame`·`Contained Icon`·`Icon Library`). 같은 패밀리의 기존 스토리 title 을 보고 맞춘다
+- 스켈레톤·내부 패턴(`_Skeleton*`·`_Pattern*`)은 meta 에 `tags: ['!dev', '!autodocs']` — 사이드바·문서에서 숨긴다
 
 ## 하지 말 것
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * verify-rulebook.mjs — 룰북 정합성 3중 검사
+ * verify-rulebook.mjs — 룰북 정합성 4중 검사
  *
  * ① 라우터 커버리지  — docs/README.md 가 모든 룰북을 언급하는가
  * ② §참조 무결성    — 룰북 간 §참조가 실제 §를 가리키는가
  * ③ 룰북-토큰 정합성 — 룰북이 언급한 토큰 경로가 design-tokens.json 에 있는가
+ * ④ 예시의 현재 연결 — 한 줄에 실제 컴포넌트 이름과 토큰 경로가 함께 있는가 (.claude/CLAUDE.md 「룰북 편집 프로토콜」)
  *
  * 정보성 검사. exit code 는 항상 0 (스크립트 자체 실패 시만 non-zero).
  */
@@ -210,11 +211,66 @@ if (!existsSync(TOKENS)) {
 }
 
 // ---------------------------------------------------------------------------
+// ④ 예시의 현재 연결
+// ---------------------------------------------------------------------------
+console.log('\n━━━ ④ 예시의 현재 연결 ━━━')
+
+if (!existsSync(TOKENS)) {
+  console.log('⚠️  tokens/design-tokens.json 이 없습니다. 부트스트랩 전이라 검사 생략.')
+} else {
+  // 토큰 경로 = 첫 세그먼트가 design-tokens.json 컬렉션의 최상위 그룹인 슬래시 경로 (`surface/neutral/default/*` 같은 와일드카드 포함)
+  const tokenRoots = new Set()
+  for (const [collectionName, node] of Object.entries(JSON.parse(readFileSync(TOKENS, 'utf8')))) {
+    if (collectionName.startsWith('$') || !node || typeof node !== 'object') continue
+    for (const k of Object.keys(node)) if (!k.startsWith('$')) tokenRoots.add(k)
+  }
+  const isTokenMention = (s) => s.includes('/') && tokenRoots.has(s.split('/')[0])
+
+  // 실제 컴포넌트 이름 = 패턴·빌딩블록 이름(`pattern-`, `.` 접두사) + 코드로 옮긴 템플릿 폴더 이름을 Figma 이름으로 되돌린 것
+  // (src/components/{패밀리}/{컴포넌트}/ — 패밀리 폴더는 컴포넌트가 아니므로 세지 않는다)
+  const COMPONENTS_DIR = join(ROOT, 'src/components')
+  const templateNames = new Set()
+  if (existsSync(COMPONENTS_DIR)) {
+    for (const family of readdirSync(COMPONENTS_DIR, { withFileTypes: true })) {
+      if (!family.isDirectory()) continue
+      for (const comp of readdirSync(join(COMPONENTS_DIR, family.name), { withFileTypes: true })) {
+        if (!comp.isDirectory() || !/^[A-Z]/.test(comp.name) || comp.name.startsWith('Pattern')) continue
+        templateNames.add(comp.name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase())
+      }
+    }
+  }
+  const isComponentName = (s) => s.includes('pattern-') || /^\.[a-z]/.test(s) || templateNames.has(s)
+
+  const pairs = []
+  for (const file of rulebookFiles) {
+    const lines = readFileSync(join(RULEBOOK_DIR, file), 'utf8').split('\n')
+    lines.forEach((line, i) => {
+      const ticks = [...line.matchAll(/`([^`]+)`/g)].map((m) => m[1])
+      const components = ticks.filter(isComponentName)
+      const paths = ticks.filter(isTokenMention)
+      if (components.length > 0 && paths.length > 0) pairs.push({ file, line: i + 1, components, paths })
+    })
+  }
+
+  if (pairs.length === 0) {
+    console.log('✅ 실제 컴포넌트 이름과 토큰 경로를 함께 적은 줄 없음.')
+  } else {
+    console.log(`⚠️  실제 컴포넌트 이름과 토큰 경로가 한 줄에 함께 있음 (${pairs.length}건):`)
+    console.log('   Figma 의 현재 연결을 받아 적은 예시라면 일반 명사로 쓰거나 토큰 경로를 뺀다.')
+    for (const p of pairs) {
+      console.log(`     ${p.file}:${p.line}`)
+      console.log(`        컴포넌트: ${p.components.join(', ')}  /  토큰: ${p.paths.join(', ')}`)
+    }
+    totalWarnings += pairs.length
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 요약
 // ---------------------------------------------------------------------------
 console.log('\n━━━ 요약 ━━━')
 if (totalWarnings === 0) {
-  console.log('✅ 세 검사 모두 통과.\n')
+  console.log('✅ 네 검사 모두 통과.\n')
 } else {
   console.log(`⚠️  경고 총 ${totalWarnings}건. 확인 필요.\n`)
 }
