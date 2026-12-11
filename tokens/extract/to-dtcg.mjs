@@ -70,7 +70,7 @@ function verify(collections) {
   if (problems.length) {
     console.error('\n❌ 룰북이 전제하는 이름 체계와 다릅니다. 추출을 중단합니다:\n')
     for (const p of problems) console.error(`   • ${p}`)
-    console.error('\n   임의로 매핑하지 말고 docs/TOKENS.md 의 "이름 체계가 다른 경우" 절차를 따르세요.\n')
+    console.error('\n   임의로 매핑하지 말고 docs/code-rule/TOKENS.md 의 "이름 체계가 다른 경우" 절차를 따르세요.\n')
     process.exit(1)
   }
   console.log('\n✅ 컬렉션 이름이 룰북 전제와 일치합니다.\n')
@@ -132,7 +132,7 @@ function main() {
   const listed = readRaw('collections.json')
   if (!listed) {
     console.error(`\n❌ ${join(RAW, 'collections.json')} 이 없습니다.`)
-    console.error('   figma-dump.js 의 step1 을 use_figma 로 실행해 저장하세요. 절차: docs/TOKENS.md\n')
+    console.error('   figma-dump.js 의 step1 을 use_figma 로 실행해 저장하세요. 절차: docs/code-rule/TOKENS.md\n')
     process.exit(1)
   }
 
@@ -188,7 +188,7 @@ function main() {
 
   const out = {
     $description:
-      '자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/TOKENS.md 절차를 따르세요.',
+      '자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/code-rule/TOKENS.md 절차를 따르세요.',
     $generatedAt: new Date().toISOString(),
   }
 

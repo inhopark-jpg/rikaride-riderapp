@@ -279,7 +279,7 @@ function emptyTheme(reason) {
     '/* 자동 생성 파일입니다. 직접 수정하지 마세요 — tokens/build-theme.mjs 가 덮어씁니다. */',
     `/* 생성 실패: ${reason} */`,
     '/* tokens/design-tokens.json 을 만든 뒤 `npm run tokens:build` 를 다시 실행하세요. */',
-    '/* 절차: docs/TOKENS.md */',
+    '/* 절차: docs/code-rule/TOKENS.md */',
     '',
     '@theme static {',
     '  /* 토큰이 아직 추출되지 않았습니다. */',
@@ -292,7 +292,7 @@ function main() {
   if (!existsSync(SRC)) {
     const reason = 'tokens/design-tokens.json 이 없습니다'
     console.warn(`\n⚠️  ${reason}.`)
-    console.warn('   빈 @theme 을 생성합니다. Figma 추출 절차는 docs/TOKENS.md 를 보세요.\n')
+    console.warn('   빈 @theme 을 생성합니다. Figma 추출 절차는 docs/code-rule/TOKENS.md 를 보세요.\n')
     mkdirSync(dirname(OUT), { recursive: true })
     writeFileSync(OUT, emptyTheme(reason))
     return
@@ -310,7 +310,7 @@ function main() {
   if (collections.length === 0) {
     const reason = 'design-tokens.json 에 컬렉션이 하나도 없습니다'
     console.warn(`\n⚠️  ${reason}.`)
-    console.warn('   빈 @theme 을 생성합니다. 절차는 docs/TOKENS.md 를 보세요.\n')
+    console.warn('   빈 @theme 을 생성합니다. 절차는 docs/code-rule/TOKENS.md 를 보세요.\n')
     mkdirSync(dirname(OUT), { recursive: true })
     writeFileSync(OUT, emptyTheme(reason))
     return

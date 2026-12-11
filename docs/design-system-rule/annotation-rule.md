@@ -1,6 +1,6 @@
 # 주석 규칙
 
-> **다루는 것** — Figma 캔버스에 다는 주석: variant 브래킷, 주소(`address-platter`·`.address-anchor`), 레이어 주석(annotation), 컴포넌트 주석(spec), 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석. 각각 무엇을 설명할 때 쓰고 어디에 두는지.
+> **다루는 것** — Figma 캔버스에 다는 주석과 컴포넌트 description: variant 브래킷, 주소(`address-platter`·`.address-anchor`), 레이어 주석(annotation), 컴포넌트 설명(description·spec), 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석. 각각 무엇을 설명할 때 쓰고 어디에 두는지.
 > **관련 룰북** — `section-layout-rule.md` (주석은 구조 판정에서 제외 §1, 섹션 배경·간격 §2), `component-structure-rule.md` (variant 속성과 타입 분화 §3)
 > **소비 제약** — 없음. 주석은 코드로 옮겨지지 않는다.
 
@@ -15,7 +15,7 @@
 1. variant 가 둘 이상인 컴포넌트 셋에 브래킷이 있는가 — 위(X축)와 왼쪽(Y축)에만 → §2
 2. 브래킷 라벨이 `{속성}:` 과 `{값}` 두 줄인가 → §2
 3. 섹션의 주제(컴포넌트·화면) 마다 `address-platter` 와 `.address-anchor` 가 있고, anchor 텍스트가 주제 이름과 같은가 → §3
-4. 설명이 대상에 맞는 도구로 달렸는가 — 레이어 하나는 annotation, 컴포넌트 전체는 spec, 예시·그림은 주석 섹션 → §1
+4. 설명이 대상에 맞는 도구로 달렸는가 — 레이어 하나는 annotation, 컴포넌트 전체는 description(사람이 캔버스에서 꼭 봐야 하면 spec·annotation), 예시·그림은 주석 섹션 → §1·§5
 5. 주석 섹션이 fill 없음 + dashed stroke 인가 → §6
 6. 다른 화면으로 이동하거나 화면 위에 요소가 뜨는 곳에 `navigation-indicator` 가 있고, 전환은 칩으로만 적었는가 → §7
 7. 커스텀 모션 annotation 에 `모션` 카테고리가 있고 양식(키프레임·바뀌는 것·토큰, 일부 variant 면 `적용:` 줄)을 따랐는가 → §8
@@ -29,7 +29,7 @@
 | variant 가 어느 속성 값인지 | `section-indicator` 브래킷 | 컴포넌트 셋의 위·왼쪽 (§2) |
 | 이 UI 가 무엇이고 이름이 무엇인지 | `address-platter` + `.address-anchor` | 가리키는 UI 근처, 같은 섹션 (§3) |
 | 컴포넌트 안 특정 레이어 | Figma annotation | 그 레이어 (§4) |
-| 컴포넌트 전체 (용도, 속성 사이 관계, 사용 규칙) | Figma spec | 주제 옆, 같은 섹션 (§5) |
+| 컴포넌트 전체 (용도, 속성 사이 관계, 사용 규칙) | 컴포넌트 description. 사람이 캔버스에서 꼭 봐야 하면 Figma spec 또는 annotation | description 은 컴포넌트에, spec 은 주제 옆 같은 섹션, annotation 은 그 레이어 (§4·§5) |
 | 적용 예시, 그림이 필요한 설명 | 주석 섹션 | 주제 옆, 같은 섹션 (§6) |
 | 어떤 조건·상호작용에서 어느 화면으로, 어떤 전환으로 가는지 | `navigation-indicator` | 출발 UI 옆, 같은 섹션 (§7) |
 | 직접 정의한 모션 (커스텀 모션) | Figma annotation + `모션` 카테고리 | 모션이 가장 잘 드러나는 곳 — 보통 도착 variant 의 브래킷 라벨 (§8) |
@@ -37,7 +37,7 @@
 - 모든 주석은 구조 판정에 쓰지 않는다 (`section-layout-rule.md` §1). 섹션의 주제 개수에 넣지 않고, 빌딩블록 배치 대상도 아니다.
 - `section-indicator`·`address-platter`·`navigation-indicator` 는 디자이너 주석용 컴포넌트다. 실제 UI 에 쓰지 않는다.
 - 설명을 text 노드로 캔버스에 직접 쓰지 않는다. 위 도구 중 하나를 쓴다.
-- 주석 글(annotation·spec·주석 컴포넌트의 텍스트)에는 Figma 밖의 자료 — 코드 파일·경로, 문서 파일, Storybook — 를 언급하지 않는다. Figma 만 보는 사람이 이해할 수 있게 규칙 자체를 적는다. Figma 안의 다른 위치(페이지·표·anchor)는 가리켜도 된다.
+- 주석 글(annotation·spec·description·주석 컴포넌트의 텍스트)에는 Figma 밖의 자료 — 코드 파일·경로, 문서 파일, Storybook — 를 언급하지 않는다. Figma 만 보는 사람이 이해할 수 있게 규칙 자체를 적는다. Figma 안의 다른 위치(페이지·표·anchor)는 가리켜도 된다.
 
 ---
 
@@ -120,16 +120,18 @@
 | `모션` | 커스텀 모션 (§8) |
 
 - 브래킷 라벨 레이어에 달아 특정 variant 값을 설명해도 된다 (예: `liquid-glass: false` → "false 일 때 …").
-- 컴포넌트 전체에 해당하는 내용은 annotation 이 아니라 spec 에 쓴다 (§5).
+- 컴포넌트 전체에 해당하는 내용은 §5 를 따른다.
 
 ---
 
-## 5. 컴포넌트 주석 — spec
+## 5. 컴포넌트 설명 — description · spec
 
-컴포넌트 **전체**에 대한 설명(용도, 속성 사이 관계, 사용 규칙)은 Figma spec 으로 쓴다.
+컴포넌트 **전체**에 대한 설명(용도, 속성 사이 관계, 사용 규칙)은 컴포넌트 description 에 쓴다. 다만 **사람이 캔버스에서 반드시 봐야 하는 것**은 description 대신 spec 또는 annotation 으로 쓴다 — description 은 컴포넌트를 선택해야 보이고, spec·annotation 은 캔버스에 보인다.
 
-- **주제 요소 옆, 같은 섹션 안**에 둔다.
-- 주석 섹션(§6) 안의 예시를 길게 설명할 때는 그 주석 섹션 안에 둔다.
+- description 에 있는 내용을 spec·annotation 에 다시 쓰지 않는다.
+- description 칸이 없는 대상(컴포넌트가 아닌 문서 페이지 등)도 spec 또는 annotation 으로 쓴다.
+- spec 과 annotation 중에는 상황에 맞게 고른다. 정해진 기준은 없다 — 예: 한 줄짜리나 특정 레이어에 대한 것은 annotation, 컴포넌트 전체에 대한 긴 설명은 spec.
+- spec 은 **주제 요소 옆, 같은 섹션 안**에 둔다. 주석 섹션(§6) 안의 예시를 길게 설명할 때는 그 주석 섹션 안에 둔다.
 
 ---
 
@@ -265,7 +267,9 @@ pressed → default (뗄 때)
 | platter 만 두고 anchor 를 빠뜨림 | 주소를 가질 UI 마다 platter + anchor |
 | 새 UI 에 다른 UI 의 anchor 인스턴스를 놓음 | 복제해서 새 메인 컴포넌트로. 인스턴스는 가리키는 곳에서만 |
 | anchor 텍스트를 UI 이름 변경 뒤 그대로 둠 | UI 이름과 글자 하나까지 같게 |
-| 컴포넌트 전체 설명을 annotation 으로 여러 레이어에 나눠 담 | spec 하나로 |
+| 컴포넌트 전체 설명을 annotation 으로 여러 레이어에 나눠 담 | description 하나로 (사람이 캔버스에서 꼭 봐야 하는 것만 spec·annotation, §5) |
+| description 에 있는 내용을 spec·annotation 에 다시 씀 | description 에만. spec·annotation 은 사람이 캔버스에서 꼭 봐야 하는 것만 |
+| description 이 없거나 꼭 봐야 한다고 모든 설명을 spec 으로 씀 | spec 과 annotation 중 상황에 맞게 (§5) |
 | 주석 섹션에 배경을 칠함 | fill 없음 + dashed stroke — 배경이 있으면 구조 섹션으로 오독된다 |
 | 모션 annotation 에 카테고리가 없음 → 개발자가 모션인 줄 모름 | `모션` 카테고리 |
 | 일부 variant 에만 적용되는 모션을 범위 없이 적음 | `적용:` 줄 |

@@ -5,6 +5,7 @@ import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { IconFrameBody } from './IconFrameBody'
 import type { IconFrameBodySize } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /** body Text Style 스텝 ↔ icon-frame 모드. 클래스는 Tailwind 가 찾을 수 있게 완성된 문자열로 둔다. */
 const STEPS: Array<{ size: IconFrameBodySize; label: string; textStyle: string }> = [
@@ -40,7 +41,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=150-855',
+      url: figmaNode('150-855'),
     },
   },
   decorators: [withIconPicker],

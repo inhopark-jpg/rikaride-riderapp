@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * verify-rulebook.mjs — 룰북 정합성 4중 검사
+ * verify-rulebook.mjs — 룰북 정합성 5중 검사
+ *
+ * 대상: docs/design-system-rule/ 의 *-rule.md 와 docs/code-rule/ 의 *.md (CHANGELOG 제외)
  *
  * ① 라우터 커버리지  — docs/README.md 가 모든 룰북을 언급하는가
  * ② §참조 무결성    — 룰북 간 §참조가 실제 §를 가리키는가
  * ③ 룰북-토큰 정합성 — 룰북이 언급한 토큰 경로가 design-tokens.json 에 있는가
  * ④ 예시의 현재 연결 — 한 줄에 실제 컴포넌트 이름과 토큰 경로가 함께 있는가 (.claude/CLAUDE.md 「룰북 편집 프로토콜」)
+ * ⑤ 코드 경로       — 룰북이 언급한 워크스페이스 경로(`src/…`, `tokens/…` 등)가 실제로 있는가
  *
  * 정보성 검사. exit code 는 항상 0 (스크립트 자체 실패 시만 non-zero).
  */
@@ -16,18 +19,39 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '..')
-const RULEBOOK_DIR = join(ROOT, 'docs/design-system-rule')
 const TOKENS = join(ROOT, 'tokens/design-tokens.json')
 const ROUTER = join(ROOT, 'docs/README.md')
 
-if (!existsSync(RULEBOOK_DIR)) {
-  console.error(`\n❌ 룰북 폴더가 없습니다: ${RULEBOOK_DIR}\n`)
-  process.exit(1)
+// 룰북 폴더 두 곳. design-system-rule 은 `*-rule.md` 만, code-rule 은 CHANGELOG 를 뺀 모든 .md (TOKENS.md 처럼 이름이 -rule 이 아닌 것도 있다)
+const RULEBOOK_DIRS = [
+  { dir: join(ROOT, 'docs/design-system-rule'), pick: (f) => f.endsWith('-rule.md') },
+  { dir: join(ROOT, 'docs/code-rule'), pick: (f) => f.endsWith('.md') && f !== 'CHANGELOG.md' },
+]
+
+// 파일 이름(§참조에 쓰는 이름) → 실제 경로
+const RULEBOOK_PATH = new Map()
+for (const { dir, pick } of RULEBOOK_DIRS) {
+  if (!existsSync(dir)) {
+    console.error(`\n❌ 룰북 폴더가 없습니다: ${dir}\n`)
+    process.exit(1)
+  }
+  for (const f of readdirSync(dir).filter(pick)) {
+    if (RULEBOOK_PATH.has(f)) {
+      console.error(`\n❌ 두 룰북 폴더에 같은 이름이 있습니다: ${f} — §참조가 어느 쪽인지 알 수 없습니다\n`)
+      process.exit(1)
+    }
+    RULEBOOK_PATH.set(f, join(dir, f))
+  }
 }
 
-const rulebookFiles = readdirSync(RULEBOOK_DIR)
-  .filter((f) => f.endsWith('-rule.md'))
-  .sort()
+const rulebookFiles = [...RULEBOOK_PATH.keys()].sort()
+
+// 워크스페이스 최상위 폴더 — `src/…` 처럼 이 이름으로 시작하는 경로는 토큰이 아니라 코드 경로다 (③ 에서 빼고 ⑤ 에서 검사)
+const TOP_DIRS = new Set(
+  readdirSync(ROOT, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name !== 'node_modules' && d.name !== '.git')
+    .map((d) => d.name),
+)
 
 let totalWarnings = 0
 
@@ -45,7 +69,7 @@ if (!existsSync(ROUTER)) {
     routerRulebookRefs.add(m[1])
   }
 
-  const missingFromRouter = rulebookFiles.filter((f) => !routerRulebookRefs.has(f))
+  const missingFromRouter = rulebookFiles.filter((f) => !routerContent.includes(f))
   const danglingInRouter = [...routerRulebookRefs].filter((f) => !rulebookFiles.includes(f))
 
   if (missingFromRouter.length === 0 && danglingInRouter.length === 0) {
@@ -72,7 +96,7 @@ console.log('\n━━━ ② §참조 무결성 ━━━')
 // 각 룰북에 존재하는 §번호 수집
 const sectionsByFile = new Map()
 for (const file of rulebookFiles) {
-  const content = readFileSync(join(RULEBOOK_DIR, file), 'utf8')
+  const content = readFileSync(RULEBOOK_PATH.get(file), 'utf8')
   const sections = new Set()
   for (const m of content.matchAll(/^##\s+(\d+(?:-\d+)?)\./gm)) {
     sections.add(m[1])
@@ -83,15 +107,17 @@ for (const file of rulebookFiles) {
 // 룰북 간 §참조 대조
 const brokenRefs = []
 for (const sourceFile of rulebookFiles) {
-  const content = readFileSync(join(RULEBOOK_DIR, sourceFile), 'utf8')
+  const content = readFileSync(RULEBOOK_PATH.get(sourceFile), 'utf8')
   const lines = content.split('\n')
 
   lines.forEach((line, i) => {
-    for (const m of line.matchAll(/`?([a-z][a-z-]*-rule\.md)`?\s*§(\d+(?:-\d+)?)/g)) {
+    for (const m of line.matchAll(/`?([A-Za-z][A-Za-z-]*\.md)`?\s*§(\d+(?:-\d+)?)/g)) {
       const targetFile = m[1]
       const section = m[2]
 
       if (targetFile === sourceFile) continue
+      // 룰북이 아닌 문서(README.md 등)의 §는 검사하지 않는다. `*-rule.md` 인데 없으면 깨진 참조다
+      if (!sectionsByFile.has(targetFile) && !targetFile.endsWith('-rule.md')) continue
 
       if (!sectionsByFile.has(targetFile)) {
         brokenRefs.push({
@@ -133,7 +159,7 @@ console.log('\n━━━ ③ 룰북-토큰 정합성 ━━━')
 
 if (!existsSync(TOKENS)) {
   console.log('⚠️  tokens/design-tokens.json 이 없습니다. 부트스트랩 전이라 검사 생략.')
-  console.log('   절차: docs/TOKENS.md')
+  console.log('   절차: docs/code-rule/TOKENS.md')
 } else {
   let tokens
   try {
@@ -171,11 +197,14 @@ if (!existsSync(TOKENS)) {
   // 룰북에서 slash 구분 경로 추출
   const PATH_RE = /`([a-z][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)+)`/g
   const isTokenPath = (path) =>
-    !path.startsWith('.skeleton/') && !path.startsWith('pattern-') && !path.includes('/pattern-')
+    !path.startsWith('.skeleton/') &&
+    !path.startsWith('pattern-') &&
+    !path.includes('/pattern-') &&
+    !TOP_DIRS.has(path.split('/')[0])
 
   const mentioned = new Map()
   for (const file of rulebookFiles) {
-    const content = readFileSync(join(RULEBOOK_DIR, file), 'utf8')
+    const content = readFileSync(RULEBOOK_PATH.get(file), 'utf8')
     const lines = content.split('\n')
     lines.forEach((line, i) => {
       for (const m of line.matchAll(PATH_RE)) {
@@ -243,7 +272,7 @@ if (!existsSync(TOKENS)) {
 
   const pairs = []
   for (const file of rulebookFiles) {
-    const lines = readFileSync(join(RULEBOOK_DIR, file), 'utf8').split('\n')
+    const lines = readFileSync(RULEBOOK_PATH.get(file), 'utf8').split('\n')
     lines.forEach((line, i) => {
       const ticks = [...line.matchAll(/`([^`]+)`/g)].map((m) => m[1])
       const components = ticks.filter(isComponentName)
@@ -266,11 +295,42 @@ if (!existsSync(TOKENS)) {
 }
 
 // ---------------------------------------------------------------------------
+// ⑤ 코드 경로
+// ---------------------------------------------------------------------------
+console.log('\n━━━ ⑤ 코드 경로 ━━━')
+
+{
+  // 백틱 안의 슬래시 경로 중 첫 세그먼트가 워크스페이스 최상위 폴더인 것. `{…}`·`*` 가 든 틀 경로는 세지 않는다
+  const CODE_PATH_RE = /`(\.?[A-Za-z0-9_-]+(?:\/[^`\s{}*<>]+)+)`/g
+  const missing = []
+  let count = 0
+  for (const file of rulebookFiles) {
+    const lines = readFileSync(RULEBOOK_PATH.get(file), 'utf8').split('\n')
+    lines.forEach((line, i) => {
+      for (const m of line.matchAll(CODE_PATH_RE)) {
+        const path = m[1].replace(/[#:].*$/, '').replace(/\/$/, '')
+        if (!TOP_DIRS.has(path.split('/')[0])) continue
+        count++
+        if (!existsSync(join(ROOT, path))) missing.push({ file, line: i + 1, path })
+      }
+    })
+  }
+
+  if (missing.length === 0) {
+    console.log(`✅ 룰북이 언급한 코드 경로 ${count}개가 모두 있음.`)
+  } else {
+    console.log(`⚠️  없는 코드 경로 (${missing.length}건 / 언급 ${count}개) — 파일이 옮겨졌거나 이름이 바뀌었을 수 있다:`)
+    for (const { file, line, path } of missing) console.log(`     ${file}:${line}  ${path}`)
+    totalWarnings += missing.length
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 요약
 // ---------------------------------------------------------------------------
 console.log('\n━━━ 요약 ━━━')
 if (totalWarnings === 0) {
-  console.log('✅ 네 검사 모두 통과.\n')
+  console.log('✅ 다섯 검사 모두 통과.\n')
 } else {
   console.log(`⚠️  경고 총 ${totalWarnings}건. 확인 필요.\n`)
 }

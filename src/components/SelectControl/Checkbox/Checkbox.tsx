@@ -54,7 +54,11 @@ const PRESSED_INK = {
 } as CSSProperties
 
 /**
- * `checkbox` — 여러 항목 중 0개 이상을 고르는 체크박스.
+ * - 여러 항목 중 0개 이상을 선택하는 체크박스
+ * - .skeleton/checkbox 를 감싸며 size·label 은 스켈레톤 속성을 노출해서 사용
+ * - 아이콘 + 우측 레이블 구조 (interactive/ghost 그룹)
+ * - selected=true 여도 색상은 변하지 않음 — 아이콘 형태로만 구분
+ * - indeterminate: 하위 항목이 일부만 선택된 상위 항목에 사용
  *
  * 선택돼도 색은 그대로이고 아이콘 모양(`checkbox` · `checkbox-checked` · `checkbox-indeterminate`)만 바뀐다.
  * 레이블을 눌러도 바뀐다. `name`·`value` 를 주면 폼 제출에 그대로 실린다.

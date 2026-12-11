@@ -83,7 +83,7 @@ Figma 구조 검사 (옵션 — 대상 페이지·섹션·노드 지정):
 grep -rnE '#[0-9a-fA-F]{3,8}\b|rgba?\(|oklch\(|hsla?\(' src --include='*.tsx' --include='*.ts'
 grep -rnE '\[[0-9.]+(px|rem|em)\]' src --include='*.tsx'
 ```
-`src/styles/theme.css` 는 제외 (생성물). `.stories.tsx` 는 일부 예외 허용 가능 — 룰북 기준.
+`src/styles/theme.css` 는 제외 (생성물). `.stories.tsx` 도 예외 없이 검사한다 (`docs/code-rule/storybook-rule.md` §4).
 
 #### 5. 존재하지 않는 참조
 ```bash

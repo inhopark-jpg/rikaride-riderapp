@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { DocPage, withStoryNote } from '../DocPage'
+import { DocPage } from '../DocPage'
 import { CAPTION, CAPTION_SUB, CELL, HEAD, LABEL, SUB, TABLE } from '../docTable'
-import { FIGMA, TOKENS, leaves, modeAttr, modesOf, node, utilityStyle, valueIn } from '../docTokens'
+import { TOKENS, leaves, modeAttr, modesOf, node, utilityStyle, valueIn } from '../docTokens'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /*
  * Figma `Typography` 페이지의 문서 — spec 「타이포그래피」와 같은 문장, 카테고리·굵기별 텍스트 스타일 표.
@@ -106,9 +107,8 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { page: DocPage, description: { component: GUIDE } },
-    design: { type: 'figma', url: FIGMA + '3558-50371' },
+    design: { type: 'figma', url: figmaNode('3558-50371') },
   },
-  decorators: [withStoryNote],
 } satisfies Meta
 
 export default meta

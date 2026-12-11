@@ -5,6 +5,7 @@ import { BtnOutline } from '@/components/Button/BtnOutline'
 import { Glyph } from '@/components/Icons/Glyph'
 import { PatternBadgeNotificationCounter } from './PatternBadgeNotificationCounter'
 import type { PatternBadgeNotificationCounterPosition } from './types'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 const POSITIONS: PatternBadgeNotificationCounterPosition[] = ['top', 'bottom']
 
@@ -18,7 +19,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=289-1969',
+      url: figmaNode('289-1969'),
     },
   },
   args: {

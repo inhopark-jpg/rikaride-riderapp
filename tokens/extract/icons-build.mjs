@@ -36,7 +36,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const RAW = join(ROOT, 'tokens/extract/raw/icons')
 const OUT = join(ROOT, 'src/assets/icons')
 const CHECK = process.argv.includes('--check')
-const FIGMA_FILE = 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App'
 
 const SECTIONS = {
   system: '107:269',
@@ -310,7 +309,7 @@ const j = (v) => JSON.stringify(v)
 const lines = (arr, indent = '  ') => arr.map((v) => `${indent}${j(v)},`).join('\n')
 const manifest = `/*
  * 자동 생성물 — tokens/extract/icons-build.mjs 가 만든다. 직접 고치지 말고 \`npm run icons:build\` 를 다시 실행한다.
- * 원본: Figma ${FIGMA_FILE} Icons 페이지 (섹션 id 는 아래 ICON_SECTIONS).
+ * 원본: Figma Rider-App 파일(주소는 루트 CLAUDE.md 「Figma 파일」) Icons 페이지 (섹션 id 는 아래 ICON_SECTIONS).
  * 색 값은 넣지 않는다 — 색은 SVG/PNG 파일 안(여러 색) 또는 컴포넌트의 토큰(한 색)에만 있다.
  */
 

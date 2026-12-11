@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { _GradientLayer } from './_GradientLayer'
 import type { GradientLayerDirection, GradientLayerType } from './types'
 
@@ -78,7 +78,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=311-3315',
+      url: figmaNode('311-3315'),
     },
   },
   args: { type: 'overlay', direction: 'down', backgroundBlur: false },

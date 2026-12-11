@@ -4,6 +4,17 @@
 
 **여기에는 `@` 임포트를 쓰지 않는다.** 전부 로드되면 분기표의 의미가 없어지고 매 세션 컨텍스트를 낭비한다. 경로만 적고, 필요한 것만 Read 한다.
 
+## 폴더 기준
+
+| 폴더 | 담는 것 | 독자 |
+|---|---|---|
+| `design-system-rule/` | Figma 파일과 그 안의 디자인 시스템을 읽고, 만들고, 고칠 때 필요한 이해 — Figma 를 어떻게 읽는가 | AI 에이전트 |
+| `code-rule/` | 코드(Storybook 포함)를 읽고, 만들고, 고칠 때 필요한 이해 — 읽은 것을 코드에서 어떻게 다루는가 | AI 에이전트 |
+| `human-guide/` | 사람이 이 워크스페이스에서 작업할 때 보는 안내·요약. 기준 문서가 아니다 — 룰북과 어긋나면 룰북이 맞다 | 사람 |
+
+- `design-system-rule/`·`code-rule/` 은 룰북이다. 수정하려면 승인이 필요하고, 폴더마다 `CHANGELOG.md` 에 기록한다.
+- 어느 폴더에도 속하지 않는 것(이 라우터, 제품 방향 `DESIGN.md`)은 `docs/` 바로 아래 둔다.
+
 ## 분기표
 
 | 작업 | 읽을 문서 (순서대로) |
@@ -11,7 +22,7 @@
 | Figma → 코드 (화면/컴포넌트 구현) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → 해당 토큰 룰 (주석을 읽어야 하면 `design-system-rule/annotation-rule.md`) |
 | 코드 → Figma (컴포넌트를 Figma에 만들 때) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → `design-system-rule/annotation-rule.md` |
 | Figma 섹션 정리·읽기 (Organize Sections 플러그인 작업 포함) | `design-system-rule/section-layout-rule.md` → `design-system-rule/component-structure-rule.md` → `design-system-rule/annotation-rule.md` |
-| Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, spec, 주석 섹션, `navigation-indicator`, 모션 주석) | `design-system-rule/annotation-rule.md` → `design-system-rule/section-layout-rule.md` |
+| Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, description·spec, 주석 섹션, `navigation-indicator`, 모션 주석) | `design-system-rule/annotation-rule.md` → `design-system-rule/section-layout-rule.md` |
 | 컴포넌트/파일 이름 짓기 | `design-system-rule/design-to-dev-rule.md` |
 | 색을 고를 때 / 색이 맞는지 검증할 때 | `design-system-rule/color-token-rule.md` |
 | 간격·radius | `design-system-rule/shape-token-rule.md` |
@@ -19,7 +30,8 @@
 | 폰트 크기/굵기/행간 | `design-system-rule/typography-token-rule.md` + `design-system-rule/text-style-rule.md` |
 | 그림자·블러·그라디언트 | `design-system-rule/effect-token-rule.md` |
 | 다국어 문자열 (`language` 컬렉션) | `design-system-rule/language-rule.md` |
-| 토큰 값 업데이트 / Figma 재추출 | `docs/TOKENS.md` |
+| 스토리 만들기·고치기 / Storybook Foundations 문서 | `code-rule/storybook-rule.md` (빌딩블록·이름 판별이 필요하면 `design-system-rule/component-structure-rule.md`·`design-system-rule/design-to-dev-rule.md`) |
+| 토큰 값 업데이트 / Figma 재추출 | `code-rule/TOKENS.md` |
 | 제품 성격, 디자인 원칙 | `docs/DESIGN.md` |
 
 ## 각 문서가 다루는 것
@@ -40,13 +52,30 @@
 | `component-structure-rule.md` | 스켈레톤/템플릿/패턴 3계층 판별 2단계 테스트, 중첩 규칙, 빌딩블록·스코프 플래그, 네이밍 스키마, 페이지 배치 규칙 |
 | `section-layout-rule.md` | Figma 페이지 안의 섹션 구성. 컴포넌트 레이아웃(패밀리 → sub-group → template/pattern/building-block)과 페이지 레이아웃(흐름 → sub-group → page/sub page). **위치가 곧 사용 관계** — 빌딩블록은 쓰는 쪽을 모두 포함하는 가장 안쪽 섹션 아래. 기존 섹션을 읽어 레이어·공유 범위를 판별하는 절차 |
 | `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 기계적 변환 알고리즘(`.` → `_`, `pattern-` 을 앞으로) + 스켈레톤/템플릿 속성 재선언 처리 |
-| `annotation-rule.md` | Figma 캔버스 주석. variant 브래킷은 셋의 **위(X축)·왼쪽(Y축)에만**, 라벨은 `{속성}:` 줄바꿈 `{값}`. `address-platter` + `.address-anchor`(UI 이름과 같은 텍스트, 다른 곳에서 인스턴스로 가리킴). 레이어 하나는 annotation(카테고리는 커스텀 모션만 `모션`), 컴포넌트 전체는 spec, 예시·그림은 주석 섹션(fill 없음 + dashed stroke). 화면 이동은 `navigation-indicator`(전환은 네이티브 칩), 커스텀 모션은 키프레임·바뀌는 것·토큰 양식 |
+| `annotation-rule.md` | Figma 캔버스 주석. variant 브래킷은 셋의 **위(X축)·왼쪽(Y축)에만**, 라벨은 `{속성}:` 줄바꿈 `{값}`. `address-platter` + `.address-anchor`(UI 이름과 같은 텍스트, 다른 곳에서 인스턴스로 가리킴). 레이어 하나는 annotation(카테고리는 커스텀 모션만 `모션`), 컴포넌트 전체는 description(사람이 캔버스에서 꼭 봐야 하면 spec·annotation), 예시·그림은 주석 섹션(fill 없음 + dashed stroke). 화면 이동은 `navigation-indicator`(전환은 네이티브 칩), 커스텀 모션은 키프레임·바뀌는 것·토큰 양식 |
 
-### 프로젝트 문서 (`docs/`)
+### 코드 룰북 (`docs/code-rule/`)
+
+기준 문서다. 수정하려면 승인이 필요하다.
 
 | 파일 | 한 줄 설명 |
 |---|---|
+| `storybook-rule.md` | Storybook 은 웹 참고 구현이고 정본은 Figma, 둘이 어긋나지 않게 하는 흐름(먼저 바꿀 쪽은 사용자가 정함). 사이드바 title·순서, Foundations 문서(값은 토큰 파일에서 읽고 설명만 Figma 와 맞춤), 컴포넌트 설명은 JSDoc 첫 문단 = Figma description, 스토리는 Figma variant 만, play 는 상호작용 있을 때, `_` 컴포넌트 숨김, 모드 래퍼, 네이티브 쪽이 읽는다는 전제(토큰 경로·prop 이름·웹 전용 표시) |
 | `TOKENS.md` | 토큰 최초 추출(부트스트랩)과 이후 업데이트 절차, 불일치를 발견했을 때 멈추는 기준과 보고 형식 |
+
+### 사람용 안내 (`docs/human-guide/`)
+
+Claude 는 작업 기준으로 읽지 않는다. 룰북 원문을 읽는다.
+
+| 파일 | 한 줄 설명 |
+|---|---|
+| `GUIDEBOOK.md` | 이 워크스페이스에서 Claude Code 로 작업하는 법 — 상황별 요청 예시, 폴더 구조 |
+| `FIGMA-GUIDEBOOK.md` | 사람이 Figma 에서 직접 작업할 때 필요한 룰북 내용의 요약 |
+
+### `docs/` 바로 아래
+
+| 파일 | 한 줄 설명 |
+|---|---|
 | `DESIGN.md` | 룰북이 다루지 않는 "왜" — 미션·서비스·사용자·브랜드 성격·디자인 철학. 규칙은 여기 없다 |
 
 ## 규칙이 아니라 값이 필요할 때
@@ -57,4 +86,4 @@
 
 ## 코드 규칙은 어디에
 
-프레임워크·스타일링·파일 구조·빌드 명령어는 루트 `CLAUDE.md`, 작업 프로세스와 금지사항은 `.claude/CLAUDE.md` 에 있다. 둘 다 항상 로드되므로 여기 중복해 적지 않는다.
+코드 쪽 상세 규칙은 `code-rule/` 에 있다. 프레임워크·스타일링·파일 구조·빌드 명령어의 요약은 루트 `CLAUDE.md`, 작업 프로세스와 금지사항은 `.claude/CLAUDE.md` 에 있다. 둘 다 항상 로드되므로 여기 중복해 적지 않는다.

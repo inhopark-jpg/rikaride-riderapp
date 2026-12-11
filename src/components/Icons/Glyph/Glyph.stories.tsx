@@ -6,11 +6,9 @@ import { ContainedIcon } from '@/components/Icons/ContainedIcon'
 import { ContainedIconOverlayDark } from '@/components/Icons/ContainedIconOverlayDark'
 import { ContainedIconOverlayLight } from '@/components/Icons/ContainedIconOverlayLight'
 import { IconFrameStandalone } from '@/components/Icons/IconFrameStandalone'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { Glyph } from './Glyph'
 
-const FIGMA = 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id='
-const node = (id: string) => FIGMA + id.replace(':', '-')
 const ALL = [...GLYPHS.system, ...GLYPHS.travel] as GlyphName[]
 const TYPES = ['brand', 'info', 'success', 'warning', 'error'] as const
 
@@ -47,7 +45,7 @@ const meta = {
   component: Glyph,
   parameters: {
     layout: 'padded',
-    design: { type: 'figma', url: node(ICON_SECTIONS.system) },
+    design: { type: 'figma', url: figmaNode(ICON_SECTIONS.system) },
   },
   args: { name: 'sprout' },
   argTypes: {
@@ -60,7 +58,7 @@ type Story = StoryObj<typeof meta>
 
 /** 파일 그대로의 크기(16)로 그린다. positive 는 부모 글자색(currentColor)을 따른다. */
 export const Default: Story = {
-  parameters: { design: { type: 'figma', url: node(GLYPH_NODES.sprout) } },
+  parameters: { design: { type: 'figma', url: figmaNode(GLYPH_NODES.sprout) } },
   play: async ({ canvasElement }) => {
     const svg = canvasElement.querySelector<SVGSVGElement>('svg[data-glyph="sprout"]')!
     await expect(svg).toHaveAttribute('aria-hidden', 'true')
@@ -99,14 +97,14 @@ const expectCatalog = (category: GlyphCategory) => async ({ canvasElement }: { c
 
 /** `system (source: IBM)` 섹션 141개 — Figma 순서, `icon-frame-standalone`(size-3) 안. */
 export const System: Story = {
-  parameters: { design: { type: 'figma', url: node(ICON_SECTIONS.system) } },
+  parameters: { design: { type: 'figma', url: figmaNode(ICON_SECTIONS.system) } },
   render: () => <Catalog category="system" />,
   play: expectCatalog('system'),
 }
 
 /** `travel (source: IBM)` 섹션 55개. */
 export const Travel: Story = {
-  parameters: { design: { type: 'figma', url: node(ICON_SECTIONS.travel) } },
+  parameters: { design: { type: 'figma', url: figmaNode(ICON_SECTIONS.travel) } },
   render: () => <Catalog category="travel" />,
   play: expectCatalog('travel'),
 }

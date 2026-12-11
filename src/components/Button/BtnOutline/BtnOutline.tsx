@@ -58,7 +58,11 @@ const INNER: Record<BtnOutlineContent, { main: string; sub: string; disabled: st
 const PRESSED = 'transition-pressed pressed-scale enabled:active:bg-state-pressed-on-light data-[state=pressed]:bg-state-pressed-on-light'
 
 /**
- * `btn-outline` — 테두리만 있는 아웃라인 버튼. Primary·Secondary 보다 강조가 낮은 액션에 쓴다.
+ * - 테두리(외곽선)만 있는 아웃라인 스타일의 버튼 컴포넌트
+ * - Primary, Secondary 버튼보다 시각적 강조가 낮은 액션에 사용
+ * - Destructive / Non-destructive 두 가지 용도 지원
+ * - 아이콘, 메인 텍스트, 서브 텍스트 포함 형태 및 더보기(말줄임) 형태 지원
+ * - Floating 상태 미지원
  *
  * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
  * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).

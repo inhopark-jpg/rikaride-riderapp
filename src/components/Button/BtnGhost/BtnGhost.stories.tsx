@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within } from '@storybook/test'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { glyphArgType } from '../../../../.storybook/icon-picker'
 import { PRESS_SCALE } from '@/lib/motion'
 import { BtnGhost } from './BtnGhost'
@@ -32,7 +32,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=259-9016',
+      url: figmaNode('259-9016'),
     },
   },
   args: {
@@ -171,7 +171,7 @@ export const Loading: Story = {
   },
 }
 
-/** 지도·사진 위에 떠 있는 반투명 버튼. 면은 항상 `light` 이고 배경 블러와 그림자가 붙는다. 웹은 liquid-glass 없이 배경 블러로 근사한다(`liquid-glass=false` variant). */
+/** 지도·사진 위에 떠 있는 반투명 버튼. 면은 항상 `light` 이고 배경 블러와 그림자가 붙는다. (`liquid-glass=false`) */
 export const Floating: Story = {
   args: { floating: true },
   decorators: [Backdrop],

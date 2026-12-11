@@ -4,6 +4,7 @@ import { expect } from '@storybook/test'
 import { iconPickerArgTypes, iconPickerArgs, withIconPicker } from '../../../../.storybook/icon-picker'
 import type { IconPickerArgs } from '../../../../.storybook/icon-picker'
 import { _SkeletonContainedIcon } from './_SkeletonContainedIcon'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /**
  * Figma 스켈레톤이 형태가 보이도록 칠해 둔 자리표시 색(`surface/neutral/default/base` · `inner/neutral/default/base`)을
@@ -20,7 +21,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=2574-128',
+      url: figmaNode('2574-128'),
     },
   },
   args: {

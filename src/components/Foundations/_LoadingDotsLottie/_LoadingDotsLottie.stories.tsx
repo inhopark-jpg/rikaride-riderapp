@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, waitFor } from '@storybook/test'
 import { _LoadingDotsLottie } from './_LoadingDotsLottie'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 const meta = {
   title: 'Components/Foundations/_LoadingDotsLottie',
@@ -13,7 +14,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=169-3275',
+      url: figmaNode('169-3275'),
     },
   },
   // 크기는 쓰는 쪽이 정한다 — 스토리는 버튼 안과 같은 높이 `size-16` 으로 보여준다

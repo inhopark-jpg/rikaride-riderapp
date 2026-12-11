@@ -4,6 +4,7 @@ import type { Preview } from '@storybook/react'
 import { motionCssVariables } from '../src/lib/motion'
 import '../src/index.css'
 import { THEMES } from './story-helpers'
+import { withStoryNote } from './story-note'
 
 const preview: Preview = {
   // Every story gets a generated docs page.
@@ -45,7 +46,10 @@ const preview: Preview = {
   initialGlobals: {
     theme: 'light-rikaride',
   },
+  // 배열 뒤쪽이 바깥을 감싼다 — 설명은 모드 래퍼 안에 들어가야 모드 색을 따른다.
   decorators: [
+    // 스토리 단독 화면에 설명을 띄운다 (storybook-rule.md §4).
+    withStoryNote,
     // 모드는 html/body 가 아니라 스토리를 감싼 래퍼 div 에만 건다 (color-token-rule.md §10 — 서브트리 지역 오버라이드).
     // 래퍼 배경·글자색은 토큰 var() 라서 다크 모드에서도 스토리가 보인다.
     (Story, context) =>

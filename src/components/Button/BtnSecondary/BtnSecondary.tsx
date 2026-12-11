@@ -65,7 +65,13 @@ const PRESSED =
   'data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
 /**
- * `btn-secondary` — 주요 액션을 보완하는 보조 버튼. Primary 버튼과 함께 쓴다.
+ * - 주요 액션을 보완하는 보조 버튼 컴포넌트
+ * - Primary 버튼과 함께 사용하며 상대적으로 중요도가 낮은 액션에 사용. Primary 없이 Secondary 단독으로 사용 금지
+ * - 중립적인 색상 사용
+ * - Destructive / Non-destructive 두 가지 용도 지원
+ * - 아이콘, 메인 텍스트, 서브 텍스트 포함 형태 및 더보기(말줄임) 형태 지원
+ *
+ * `liquid-glass=true` 는 웹에서 만들지 않는다 — iOS 는 Liquid Glass 를 쓴다.
  *
  * 아이콘 자리에는 `icon-frame-body` 가 들어 있어서, 버튼 `size` 에 맞춰 아이콘 크기가 정해진다.
  * `leadingIcon`·`trailingIcon` 에는 아이콘만 넘긴다 (`IconFrameBody` 로 감싸지 않는다).

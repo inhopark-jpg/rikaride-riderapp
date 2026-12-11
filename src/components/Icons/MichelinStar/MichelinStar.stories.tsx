@@ -3,6 +3,7 @@ import { expect, waitFor } from '@storybook/test'
 import { MICHELIN } from '@/assets/icons/manifest'
 import { IconFrameStandalone } from '@/components/Icons/IconFrameStandalone'
 import { MichelinStar } from './MichelinStar'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 const meta = {
   title: 'Components/Icons/Icon Library/MichelinStar',
@@ -11,7 +12,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: `https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=${MICHELIN['michelin-star'].node.replace(':', '-')}`,
+      url: figmaNode(MICHELIN['michelin-star'].node),
     },
   },
 } satisfies Meta<typeof MichelinStar>

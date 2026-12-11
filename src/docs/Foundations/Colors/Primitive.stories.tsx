@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { DocPage, withStoryNote } from '../DocPage'
+import { DocPage } from '../DocPage'
 import { CAPTION, CELL, LABEL, SUB, TABLE } from '../docTable'
-import { FIGMA, TOKENS, leaves, node } from '../docTokens'
+import { TOKENS, leaves, node } from '../docTokens'
 import { Swatch } from './Swatch'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /*
  * Figma `Colors` 페이지의 원색 표 — 패밀리(neutral·govt-navy …)마다 스토리 하나.
@@ -56,9 +57,8 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { page: DocPage, description: { component: PRIMITIVE_GUIDE } },
-    design: { type: 'figma', url: FIGMA + '3558-50376' },
+    design: { type: 'figma', url: figmaNode('3558-50376') },
   },
-  decorators: [withStoryNote],
   // 스토리 이름이 곧 패밀리 이름이다 (사이드바에 Figma 이름 그대로 보이도록 스토리마다 `name` 을 적는다)
   render: (_, { name }) => <FamilyTable family={name} />,
 } satisfies Meta

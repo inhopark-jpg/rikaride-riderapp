@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect } from '@storybook/test'
-import { DocPage, withStoryNote } from '../DocPage'
+import { DocPage } from '../DocPage'
 import { CAPTION, CAPTION_SUB, CELL, HEAD, LABEL, SUB, TABLE } from '../docTable'
-import { FIGMA, attrMode, hasVar, leaves, node, valueIn } from '../docTokens'
+import { attrMode, hasVar, leaves, node, valueIn } from '../docTokens'
 import { Swatch } from './Swatch'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /*
  * Figma `Colors` 페이지의 문서 중 semantic 토큰 — spec 「색상」과 같은 문장, 최상위(surface·stroke·inner …)마다 표 하나.
@@ -123,9 +124,8 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { page: DocPage, description: { component: COLOR_GUIDE } },
-    design: { type: 'figma', url: FIGMA + '3558-50376' },
+    design: { type: 'figma', url: figmaNode('3558-50376') },
   },
-  decorators: [withStoryNote],
 } satisfies Meta
 
 export default meta

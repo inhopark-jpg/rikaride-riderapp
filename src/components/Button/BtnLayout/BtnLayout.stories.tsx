@@ -4,6 +4,7 @@ import { Glyph } from '@/components/Icons/Glyph'
 import { BtnPrimary } from '../BtnPrimary'
 import { BtnSecondary } from '../BtnSecondary'
 import { BtnLayout } from './BtnLayout'
+import { figmaNode } from '../../../../.storybook/story-helpers'
 
 /** 보여 주기용 버튼 내용. 컴포넌트 안에는 기본 버튼이 없다. */
 const content = {
@@ -26,7 +27,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=554-4235',
+      url: figmaNode('554-4235'),
     },
   },
   args: {

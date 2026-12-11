@@ -18,7 +18,10 @@ const SIZE: Record<SkeletonCheckboxSize, { text: string; iconScale: 'size-2' | '
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
 /**
- * `.skeleton/checkbox` — [아이콘] [레이블] 을 가운데 정렬로 나란히 놓는다.
+ * - checkbox 의 형태(크기·간격·아이콘 프레임·텍스트 스타일) 정의
+ * - size: lg(body b2, icon size-2) / md(body b3, icon size-3) / sm(body b4, icon size-4)
+ *
+ * [아이콘] [레이블] 을 가운데 정렬로 나란히 놓는다.
  * 아이콘 프레임은 size 를 주지 않아 루트의 `data-icon-scale`(레이블 텍스트 스텝과 같은 모드)을 물려받는다.
  * 실제 `<input type="checkbox">` 는 시각적으로만 숨긴다 — 폼 제출·키보드·보조기기는 브라우저 기본 동작을 쓴다.
  */

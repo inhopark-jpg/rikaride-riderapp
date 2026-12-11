@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { THEMES } from '../../../../.storybook/story-helpers'
+import { THEMES, figmaNode } from '../../../../.storybook/story-helpers'
 import { glyphArgType } from '../../../../.storybook/icon-picker'
 import type { SkeletonBadgePillSize } from '../_SkeletonBadgePill'
 import { BadgePill } from './BadgePill'
@@ -16,7 +16,7 @@ const meta = {
     layout: 'padded',
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/1ga1MZBmvVR9fybjbr1W0a/Rider-App?node-id=530-3104',
+      url: figmaNode('530-3104'),
     },
   },
   args: {
@@ -51,7 +51,7 @@ export const Variants: Story = {
 }
 
 /** color-semantic 모드마다 같은 셋을 보여 준다. */
-export const AllThemes: Story = {
+export const AllModes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-global-spacing-16">
       {THEMES.map((theme) => (

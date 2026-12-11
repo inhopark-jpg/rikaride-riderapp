@@ -79,7 +79,7 @@ function main() {
   if (themeVars === null || themeVars.size === 0) {
     console.log(
       '⚠️  토큰이 아직 추출되지 않았습니다 (src/styles/theme.css 가 비어 있음) — 하드코딩 검사를 건너뜁니다.\n' +
-        '   절차: docs/TOKENS.md',
+        '   절차: docs/code-rule/TOKENS.md',
     )
     return
   }

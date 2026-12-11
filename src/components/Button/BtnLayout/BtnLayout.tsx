@@ -11,6 +11,12 @@ const DIRECTION: Record<BtnLayoutStackingDirection, string> = {
   horizontal: 'flex-row items-center *:min-w-0 *:flex-1',
 }
 
+/**
+ * 버튼 레이아웃을 정의하는 컴포넌트입니다. 주요 버튼(Primary Button)의 위치, 버튼 간 간격, 정렬 방식 등 버튼 그룹의 배치 규칙을 설정합니다.
+ * - 주요 버튼 위치: 상단 또는 우측 상단에 배치
+ * - 버튼 간 간격: 고정 (spacing/global/spacing-10), 조정 불가
+ * - 버튼 정렬: 수직(세로) 또는 수평(가로) 정렬 지원
+ */
 export function BtnLayout({ stackingDirection = 'vertical', className, children, ...rest }: BtnLayoutProps) {
   return (
     <div
