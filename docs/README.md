@@ -19,7 +19,8 @@
 
 | 작업 | 읽을 문서 (순서대로) |
 |---|---|
-| Figma → 코드 (화면/컴포넌트 구현) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → 해당 토큰 룰 (주석을 읽어야 하면 `design-system-rule/annotation-rule.md`) |
+| Figma → 코드 (화면/컴포넌트 구현) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → 해당 토큰 룰 (화면이면 `design-system-rule/page-flow-rule.md`, 주석을 읽어야 하면 `design-system-rule/annotation-rule.md`) |
+| 화면·흐름 (흐름 페이지에 화면 배치, 화면 이름, sub-flow·branch·화면 variant, 사양을 적을 곳, 화면 이동 주석) | `design-system-rule/page-flow-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/annotation-rule.md` |
 | 코드 → Figma (컴포넌트를 Figma에 만들 때) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → `design-system-rule/annotation-rule.md` |
 | Figma 섹션 정리·읽기 (Organize Sections 플러그인 작업 포함) | `design-system-rule/section-layout-rule.md` → `design-system-rule/component-structure-rule.md` → `design-system-rule/annotation-rule.md` |
 | Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, description·spec, 주석 섹션, `navigation-indicator`, 모션 주석) | `design-system-rule/annotation-rule.md` → `design-system-rule/section-layout-rule.md` |
@@ -50,9 +51,10 @@
 | `effect-token-rule.md` | shadow(5필드 분리) / background-blur(uniform vs progressive) / `effects/liquid-glass/*` (유리 효과 시각적 정의) / `gradient/*` 색상 스타일(유일하게 Variable 이 아님). 그림자·그라디언트 색이 `color-semantic` 의 `styles` 그룹을 거쳐야 모드가 따라온다는 점, **liquid-glass는 표준 CSS로 재현 불가**라는 경고와 플랫폼별 대안 |
 | `language-rule.md` | `language` 컬렉션(다국어 i18n 문자열, 디자인 토큰 아님). 텍스트 노드/text prop 에만 적용. 변수 하나 = 번역 항목 하나, 코드 키는 변수명 끝 6자 ID. 변수 생성·연결·번역 테이블은 i18n 플러그인이나 §9 데이터 계약대로(Claude 도 가능), 이름 변경·삭제는 플러그인으로. 번역 테이블은 검사 제외, `--` = 미번역. `design-tokens.json` 이 아닌 별도 i18n 파일로 추출. typeface-semantic 모드와 동기 전환 |
 | `component-structure-rule.md` | 스켈레톤/템플릿/패턴 3계층 판별 2단계 테스트, 중첩 규칙, 빌딩블록·스코프 플래그, 네이밍 스키마, 페이지 배치 규칙 |
-| `section-layout-rule.md` | Figma 페이지 안의 섹션 구성. 컴포넌트 레이아웃(패밀리 → sub-group → template/pattern/building-block)과 페이지 레이아웃(흐름 → sub-group → page/sub page). **위치가 곧 사용 관계** — 빌딩블록은 쓰는 쪽을 모두 포함하는 가장 안쪽 섹션 아래. 기존 섹션을 읽어 레이어·공유 범위를 판별하는 절차 |
-| `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 기계적 변환 알고리즘(`.` → `_`, `pattern-` 을 앞으로) + 스켈레톤/템플릿 속성 재선언 처리 |
-| `annotation-rule.md` | Figma 캔버스 주석. variant 브래킷은 셋의 **위(X축)·왼쪽(Y축)에만**, 라벨은 `{속성}:` 줄바꿈 `{값}`. `address-platter` + `.address-anchor`(UI 이름과 같은 텍스트, 다른 곳에서 인스턴스로 가리킴). 레이어 하나는 annotation(카테고리는 커스텀 모션만 `모션`), 컴포넌트 전체는 description(사람이 캔버스에서 꼭 봐야 하면 spec·annotation), 예시·그림은 주석 섹션(fill 없음 + dashed stroke). 화면 이동은 `navigation-indicator`(전환은 네이티브 칩), 커스텀 모션은 키프레임·바뀌는 것·토큰 양식 |
+| `page-flow-rule.md` | 화면·흐름이 무엇이고 어디 속하는지. 흐름 = Figma 페이지 하나, **위치는 소속만 뜻하고 진입 경로는 indicator 로**. 화면도 컴포넌트지만 라이브러리가 아님(레이어 판별 밖, 인스턴스는 주석 섹션에만). 흐름 안은 sub-flow(구간·목표, 곁가지 포함)와 branch(같은 목표의 다른 길)로 나눈다 — 새 화면의 자리를 정하는 질문. 세 질문 — 무엇으로 만드나(컴포넌트 variant / 화면 variant / 새 화면), 어떤 indicator 인가, 마름모를 쓰나. 이름 `{sub-flow}-{숫자}{branch}`(주된 길 `a`), branch 안 `-3b-1`. 사양은 정의는 spec, 화면별 차이는 인스턴스 annotation |
+| `section-layout-rule.md` | Figma 페이지 안의 섹션 구성. 컴포넌트 레이아웃(패밀리 → sub-group → template/pattern/building-block)과 페이지 레이아웃(흐름 → sub-group → sub-flow 섹션(가로) → 화면, branch 는 섹션 없이 줄로, 곁가지는 오른쪽). **위치가 곧 사용·소속 관계** — 빌딩블록은 쓰는 쪽을 모두 포함하는 가장 안쪽 섹션 아래. 기존 섹션을 읽어 레이어·공유 범위를 판별하는 절차 |
+| `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 기계적 변환 알고리즘(`.` → `_`, `pattern-` 을 앞으로) + 스켈레톤/템플릿 속성 재선언 처리 + 화면 컴포넌트는 코드에서 화면 |
+| `annotation-rule.md` | Figma 캔버스 주석. variant 브래킷은 셋의 **위(X축)·왼쪽(Y축)에만**, 라벨은 `{속성}:` 줄바꿈 `{값}`. `address-platter` + `.address-anchor`(UI 이름과 같은 텍스트, 다른 곳에서 인스턴스로 가리킴). 레이어 하나는 annotation(카테고리는 커스텀 모션만 `모션`), 컴포넌트 전체는 description(사람이 캔버스에서 꼭 봐야 하면 spec·annotation), 예시·그림은 주석 섹션(fill 없음 + dashed stroke). 화면 이동은 `navigation-indicator` — 출발 쪽에 항상, 출발지가 여럿이거나 없으면 도착 쪽 `*-from` 목록, 갈래는 `condition-indicator`(마름모)·사건은 `if:`(전환은 네이티브 칩). 라이브러리 컴포넌트와 화면 컴포넌트에 쓰는 도구 표. 커스텀 모션은 키프레임·바뀌는 것·토큰 양식 |
 
 ### 코드 룰북 (`docs/code-rule/`)
 

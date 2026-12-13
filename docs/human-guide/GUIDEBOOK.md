@@ -753,7 +753,8 @@ docs/
 | `icon-frame-rule.md` | `icon-frame-*` 컴포넌트와 `icon-frame` 컬렉션 — 텍스트 카테고리·스텝 매칭 규칙 |
 | `language-rule.md` | `language` 컬렉션. 다국어 i18n 문자열(디자인 토큰 아님), 텍스트 노드/text prop 에만 적용, 코드 키는 변수명 끝 6자 ID |
 | `component-structure-rule.md` | 스켈레톤/템플릿/패턴 3계층 판별 규칙 |
-| `section-layout-rule.md` | Figma 페이지 안의 섹션 구성(컴포넌트 레이아웃 / 페이지 레이아웃)과 기존 섹션을 읽는 법 |
+| `page-flow-rule.md` | 화면·흐름 — 새 화면을 어디 두는지(sub-flow·branch), 화면 이름, 화면 variant, 사양을 적을 곳 |
+| `section-layout-rule.md` | Figma 페이지 안의 섹션 구성(컴포넌트 레이아웃 / 흐름 페이지 레이아웃)과 기존 섹션을 읽는 법 |
 | `design-to-dev-rule.md` | Figma↔코드 변환 규칙 — 이름 변환 알고리즘 + 스켈레톤/템플릿 속성 재선언 처리 |
 | `annotation-rule.md` | Figma 캔버스 주석 — variant 브래킷, 주소(platter·anchor), annotation, description·spec, 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석 |
 
