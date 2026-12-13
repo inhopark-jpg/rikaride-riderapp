@@ -1,7 +1,7 @@
 # 주석 규칙
 
 > **다루는 것** — Figma 캔버스에 다는 주석과 컴포넌트 description: variant 브래킷, 주소(`address-platter`·`.address-anchor`), 레이어 주석(annotation), 컴포넌트 설명(description·spec), 주석 섹션, 화면 이동(`navigation-indicator`), 모션 주석. 각각 무엇을 설명할 때 쓰고 어디에 두는지.
-> **관련 룰북** — `section-layout-rule.md` (주석은 구조 판정에서 제외 §1, 섹션 배경·간격 §2), `component-structure-rule.md` (variant 속성과 타입 분화 §3)
+> **관련 룰북** — `section-layout-rule.md` (주석은 구조 판정에서 제외 §1, 섹션 배경·간격 §2), `component-structure-rule.md` (variant 속성과 타입 분화 §3), `page-flow-rule.md` (화면·흐름 — 무엇을 어디에 적는지 §7, indicator 를 고르는 세 질문 §3)
 > **소비 제약** — 없음. 주석은 코드로 옮겨지지 않는다.
 
 > 이 문서는 컴포넌트·화면을 사람이 읽기 쉽게 문서화하는 방법을 정한다. 섹션을 어떻게 짤지는 `section-layout-rule.md` 가 정하고, 이 문서는 그 섹션 안에 붙는 설명을 다룬다.
@@ -15,9 +15,9 @@
 1. variant 가 둘 이상인 컴포넌트 셋에 브래킷이 있는가 — 위(X축)와 왼쪽(Y축)에만 → §2
 2. 브래킷 라벨이 `{속성}:` 과 `{값}` 두 줄인가 → §2
 3. 섹션의 주제(컴포넌트·화면) 마다 `address-platter` 와 `.address-anchor` 가 있고, anchor 텍스트가 주제 이름과 같은가 → §3
-4. 설명이 대상에 맞는 도구로 달렸는가 — 레이어 하나는 annotation, 컴포넌트 전체는 description(사람이 캔버스에서 꼭 봐야 하면 spec·annotation), 예시·그림은 주석 섹션 → §1·§5
+4. 설명이 대상에 맞는 도구로 달렸는가 — 레이어 하나는 annotation, 컴포넌트·화면 전체는 description(사람이 캔버스에서 꼭 봐야 하면 spec·annotation), 화면별 차이는 그 화면 안 인스턴스의 annotation, 예시·그림은 주석 섹션 → §1·§4·§5
 5. 주석 섹션이 fill 없음 + dashed stroke 인가 → §6
-6. 다른 화면으로 이동하거나 화면 위에 요소가 뜨는 곳에 `navigation-indicator` 가 있고, 전환은 칩으로만 적었는가 → §7
+6. 다른 화면으로 이동하거나 화면 위에 요소가 뜨는 곳의 출발 쪽에 `navigation-indicator` 가 있고, 출발지가 여럿이거나 특정할 수 없으면 도착 쪽 목록이 있는가. 전환은 칩으로만 적었는가 → §7
 7. 커스텀 모션 annotation 에 `모션` 카테고리가 있고 양식(키프레임·바뀌는 것·토큰, 일부 variant 면 `적용:` 줄)을 따랐는가 → §8
 
 ---
@@ -29,13 +29,28 @@
 | variant 가 어느 속성 값인지 | `section-indicator` 브래킷 | 컴포넌트 셋의 위·왼쪽 (§2) |
 | 이 UI 가 무엇이고 이름이 무엇인지 | `address-platter` + `.address-anchor` | 가리키는 UI 근처, 같은 섹션 (§3) |
 | 컴포넌트 안 특정 레이어 | Figma annotation | 그 레이어 (§4) |
-| 컴포넌트 전체 (용도, 속성 사이 관계, 사용 규칙) | 컴포넌트 description. 사람이 캔버스에서 꼭 봐야 하면 Figma spec 또는 annotation | description 은 컴포넌트에, spec 은 주제 옆 같은 섹션, annotation 은 그 레이어 (§4·§5) |
+| 컴포넌트·화면 전체 (용도, 속성 사이 관계, 사용 규칙) | 컴포넌트 description. 사람이 캔버스에서 꼭 봐야 하면 Figma spec 또는 annotation | description 은 컴포넌트에, spec 은 주제 옆 같은 섹션, annotation 은 그 레이어 (§4·§5) |
+| 이 화면에서만 다른 점 (조건·데이터 등) | Figma annotation | 그 화면 안의 인스턴스 (§4, `page-flow-rule.md` §7) |
 | 적용 예시, 그림이 필요한 설명 | 주석 섹션 | 주제 옆, 같은 섹션 (§6) |
-| 어떤 조건·상호작용에서 어느 화면으로, 어떤 전환으로 가는지 | `navigation-indicator` | 출발 UI 옆, 같은 섹션 (§7) |
+| 어떤 조건·상호작용에서 어느 화면으로, 어떤 전환으로 가는지 | `navigation-indicator` (+ `navigation-indicator-group`·`condition-indicator`·`point-indicator`) | 출발 UI 옆. 출발지가 여럿이거나 특정할 수 없으면 도착지 옆 목록도 (§7) |
 | 직접 정의한 모션 (커스텀 모션) | Figma annotation + `모션` 카테고리 | 모션이 가장 잘 드러나는 곳 — 보통 도착 variant 의 브래킷 라벨 (§8) |
 
 - 모든 주석은 구조 판정에 쓰지 않는다 (`section-layout-rule.md` §1). 섹션의 주제 개수에 넣지 않고, 빌딩블록 배치 대상도 아니다.
-- `section-indicator`·`address-platter`·`navigation-indicator` 는 디자이너 주석용 컴포넌트다. 실제 UI 에 쓰지 않는다.
+- `section-indicator`·`address-platter`·`navigation-indicator`·`navigation-indicator-group`·`condition-indicator`·`point-indicator` 는 디자이너 주석용 컴포넌트다. 실제 UI 에 쓰지 않는다.
+
+### 대상별 도구
+
+주석을 달 대상이 컴포넌트 라이브러리의 컴포넌트인지, 화면 컴포넌트(`page-flow-rule.md` §4)인지에 따라 쓰는 도구가 다르다.
+
+| 도구 | 라이브러리 컴포넌트 | 화면 컴포넌트 |
+|---|---|---|
+| 브래킷 §2 | variant 셋 | 화면 variant 셋 (`state`) |
+| 주소판 §3 | `component=true`. 오버레이 패턴은 `page=true, overlay=true` | `page=true` |
+| annotation §4 | 컴포넌트 안 레이어 | 화면 안 인스턴스의 화면별 차이 |
+| description·spec §5 | 컴포넌트 정의 | 화면 정의 |
+| 주석 섹션 §6 | 적용 예시 | 흐름도 — 화면 인스턴스는 주석 섹션에만 |
+| `navigation-indicator` §7 | 오버레이 패턴의 도착 쪽 목록, 오버레이 패턴 안 버튼이 다른 화면으로 보내는 길 | 출발 쪽과 도착 쪽 모두 |
+| 모션 §8 | 컴포넌트 자체 모션 | 화면 전환은 §7 칩. 화면 안 요소의 등장은 §8 「위치」 |
 - 설명을 text 노드로 캔버스에 직접 쓰지 않는다. 위 도구 중 하나를 쓴다.
 - 주석 글(annotation·spec·description·주석 컴포넌트의 텍스트)에는 Figma 밖의 자료 — 코드 파일·경로, 문서 파일, Storybook — 를 언급하지 않는다. Figma 만 보는 사람이 이해할 수 있게 규칙 자체를 적는다. Figma 안의 다른 위치(페이지·표·anchor)는 가리켜도 된다.
 
@@ -43,7 +58,7 @@
 
 ## 2. variant 브래킷
 
-컴포넌트 셋의 variant 를 행·열 grid 로 놓고, 각 속성 값이 어느 행·열인지 `section-indicator` 브래킷으로 표시한다.
+컴포넌트 셋의 variant 를 행·열 grid 로 놓고, 각 속성 값이 어느 행·열인지 `section-indicator` 브래킷으로 표시한다. 라이브러리 컴포넌트의 variant 셋과 화면 variant 셋(`page-flow-rule.md` §4) 모두에 적용한다.
 
 ### 축
 
@@ -87,13 +102,14 @@
 
 | variant | 가리키는 것 |
 |---|---|
-| `component=true` | 컴포넌트 |
-| `page=true` | 화면 페이지 |
-| `page=true, overlay=true` | bottom sheet·dialog 처럼 화면 위에 뜨는 요소 |
+| `component=true` | 컴포넌트 (오버레이 패턴 제외) |
+| `page=true` | 화면 컴포넌트 (`page-flow-rule.md` §4) |
+| `page=true, overlay=true` | 오버레이 패턴 — bottom sheet·dialog 처럼 화면 위에 뜨는 패턴. 패밀리 페이지에 있든 흐름 페이지에 있든 같다 |
 | `section=true` | 섹션 자체 (패밀리·흐름 같은 묶음) |
 
 - 가리키는 UI 근처, 같은 섹션 안에 둔다.
 - 보통 섹션 하나에 하나지만, 한 섹션에 주소를 가질 UI 가 여럿이면 여럿 둔다.
+- 화면 variant 셋은 셋 전체에 주소 하나를 둔다. variant 마다 따로 두지 않는다.
 
 ### `.address-anchor`
 
@@ -120,11 +136,12 @@
 | `모션` | 커스텀 모션 (§8) |
 
 - 브래킷 라벨 레이어에 달아 특정 variant 값을 설명해도 된다 (예: `liquid-glass: false` → "false 일 때 …").
+- 화면 안의 인스턴스에 달아 **그 화면에서만** 다른 점(조건·데이터 등)을 적는다. 쓰이는 모든 곳에서 같은 내용은 그 컴포넌트의 description·spec 에 적는다 (`page-flow-rule.md` §7).
 - 컴포넌트 전체에 해당하는 내용은 §5 를 따른다.
 
 ---
 
-## 5. 컴포넌트 설명 — description · spec
+## 5. 컴포넌트·화면 설명 — description · spec
 
 컴포넌트 **전체**에 대한 설명(용도, 속성 사이 관계, 사용 규칙)은 컴포넌트 description 에 쓴다. 다만 **사람이 캔버스에서 반드시 봐야 하는 것**은 description 대신 spec 또는 annotation 으로 쓴다 — description 은 컴포넌트를 선택해야 보이고, spec·annotation 은 캔버스에 보인다.
 
@@ -132,6 +149,7 @@
 - description 칸이 없는 대상(컴포넌트가 아닌 문서 페이지 등)도 spec 또는 annotation 으로 쓴다.
 - spec 과 annotation 중에는 상황에 맞게 고른다. 정해진 기준은 없다 — 예: 한 줄짜리나 특정 레이어에 대한 것은 annotation, 컴포넌트 전체에 대한 긴 설명은 spec.
 - spec 은 **주제 요소 옆, 같은 섹션 안**에 둔다. 주석 섹션(§6) 안의 예시를 길게 설명할 때는 그 주석 섹션 안에 둔다.
+- 화면 컴포넌트도 같은 규칙을 따른다. 무엇을 spec(정의)에 적고 무엇을 쓰이는 곳의 인스턴스(맥락)에 적을지는 `page-flow-rule.md` §7 을 따른다.
 
 ---
 
@@ -148,6 +166,7 @@
 | stroke | `#000000`, 두께 2, dash 8 / gap 8, OUTSIDE |
 
 - 섹션 배경 번갈이와 간격, 안의 인스턴스를 "쓴다"로 치지 않는 것은 `section-layout-rule.md` §2 를 따른다.
+- 화면 컴포넌트의 인스턴스(흐름도 등)는 주석 섹션 안에만 둔다 (`page-flow-rule.md` §4).
 
 ---
 
@@ -155,22 +174,60 @@
 
 어떤 조건이나 상호작용(버튼 탭 등)에서 **어느 화면으로 가고, 어떤 전환 모션이 적용되는지**를 정하는 주석 컴포넌트다. 모션만 적는 도구가 아니다.
 
-- 출발 UI(누르는 요소 등) 옆, 같은 섹션에 두고 출발 UI 를 선으로 가리킨다.
-- 도착지는 그 화면·요소의 `.address-anchor` 인스턴스를 슬롯에 넣는다 (§3).
+### 어디에 두나
+
+| 길의 모양 | 출발 쪽 | 도착 쪽 |
+|---|---|---|
+| 출발지 하나 → 도착지 | `*-to` indicator — 모든 줄을 적는다 | 두지 않는다. 다른 길 때문에 도착 쪽 목록이 있으면 이 길도 적는다 |
+| 출발지 여럿 → 도착지 | 각 출발지에 `*-to` indicator — 모든 줄을 적는다 | `*-from` indicator 목록 — 들어오는 길마다 하나, 출발지 anchor 와 `if:` 만 |
+| 출발지를 특정할 수 없음 (앱 실행, 푸시, 딥링크, 어느 화면에서나 생기는 네트워크 오류 같은 전역 조건) | 두지 않는다 | `*-from` indicator — 출발지 칸을 비우고 `if:`·`animation:`·`비고:` 를 모두 적는다. 특정 화면 위에만 뜨는 오버레이면 `비고:` 에 그 화면의 anchor 를 넣는다 |
+
+- 출발 쪽 indicator 는 출발 UI(누르는 요소 등) 옆, 같은 섹션에 두고 출발 UI 를 선(`point-indicator`)으로 가리킨다.
+- 누르는 것 없이 사건으로 넘어가는 길(차량 도착 → 탑승 중 등)은 출발 화면 옆에 두고 선이 **출발 화면 자체**를 가리킨다. `if:` 에 그 사건을 적는다(`if: 차량 도착`).
+- 오버레이 패턴(dialog·bottom sheet) 안의 버튼이 다른 화면으로 보내면, 그 indicator 는 **패턴 원본 옆**(패밀리 페이지든 흐름 페이지든 원본이 있는 곳)에 출발 쪽으로 두고 선이 그 버튼을 가리킨다. 닫히고 원래 화면으로 돌아가는 것은 그리지 않는다.
+- 도착 쪽 indicator 는 도착지 옆, 같은 섹션에 둔다. 둘 이상이면 `navigation-indicator-group` 으로 묶고 선 하나로 도착지를 가리킨다.
+- 도착 쪽 목록에는 `animation:`·`비고:` 를 적지 않는다. 전환 정보는 출발 쪽 한 곳에만 둬서 바꿀 때 한 곳만 고치게 한다.
+- 출발지가 하나였다가 늘어나면 출발 쪽은 그대로 두고 도착 쪽 목록만 추가한다.
+- 도착 쪽 목록을 하나라도 두면 **들어오는 길을 모두** 적는다. 길이 섞여 있으면(특정할 수 있는 출발지와 전역 조건) 길마다 하나씩 두고 `navigation-indicator-group` 하나로 묶는다. 출발지를 특정할 수 없는 길의 indicator 만 모든 줄을 적고, 나머지는 출발지 anchor 와 `if:` 만 적는다.
+- 도착지와 출발지는 그 화면·요소의 `.address-anchor` 인스턴스를 슬롯에 넣는다 (§3).
+- 곁가지 sub-flow(`page-flow-rule.md` §2)에서 연 화면으로 그대로 돌아가는 길은 뒤로 가기로 보고 그리지 않는다. 여는 곳이 여럿이어도 각자 연 곳으로 돌아가면 그리지 않는다.
+- 그리는 것은 **연 화면이 아닌 곳으로 가는 길**과, **출발 화면 없이 열렸을 때(앱 실행·푸시·딥링크) 닫거나 끝나면 가는 길**이다. 곁가지 마지막 화면(뒤로 가기면 첫 화면)의 출발 쪽에 indicator 를 두고 `if:` 에 어떻게 열렸을 때인지 적는다 — 그 밖의 경우는 연 화면으로 돌아가므로 마름모가 아니라 `if:` 다 (아래 「조건」). 예: 튜토리얼 마지막 화면에 `navigate-to` 홈, `if: 앱 실행으로 열었을 때` (설정에서 열었을 때 설정으로 돌아가는 길은 그리지 않는다). 푸시로 연 이용 상세에 `navigate-to` 이용 내역 목록, `if: 푸시로 열었을 때`.
+
+### 줄
 
 | 줄 | 내용 |
 |---|---|
-| 첫 줄 (`navigate to:`·`overlay:`·`change to:`) | type 에 따라 도착지 anchor |
+| 첫 줄 (`navigate to:`·`overlay to:`·`change to:` / `navigate from:`·`overlay from:`·`change from:`) | type 에 따라 도착지 또는 출발지 anchor |
 | `if:` | 상호작용 말고 따로 조건이 있을 때만 켠다 |
 | `animation:` | 전환 칩 — 화면 이동은 `.transition-navigate`, 화면 위에 뜨는 요소는 `.transition-overlay` |
 | `비고:` | 네이티브 전환의 설정값(아래 「전환 칩」), 그 밖의 설명 |
 
-| type | 쓰는 경우 |
+### type
+
+움직임으로 고른다 (`page-flow-rule.md` §3 질문 2). 무엇을 만들지(화면·variant)와는 별개다.
+
+| type | 움직임 |
 |---|---|
-| `navigate-to` | 다른 화면으로 이동 |
-| `overlay` | dialog·bottom sheet 처럼 화면 위에 뜸 |
-| `change-to` | 같은 자리에서 내용만 바뀜 |
-| `from` | 이 화면에 어디서 들어오는지 |
+| `navigate-to` / `navigate-from` | 다른 화면으로 넘어감 |
+| `change-to` / `change-from` | 같은 자리에서 바뀜 |
+| `overlay-to` / `overlay-from` | dialog·bottom sheet 처럼 화면 위에 뜸 |
+
+`-to` 는 출발 쪽, `-from` 은 도착 쪽 목록에 쓴다.
+
+### 조건 — `condition-indicator`(마름모)와 `if:`
+
+판별 질문: **"조건이 아니면 다른 곳으로 가나?"**
+
+- 간다 → **마름모**. 조건마다 도착지가 있는 갈래다(Yes → A, No → B). 출발 쪽에만 쓴다. 겹친 조건은 마름모를 이어 붙인다.
+- 안 간다 → indicator 의 **`if:`**. 그 일이 생길 때만 생기는 길이다(예: `if: 네트워크 오류`). 생기지 않으면 원래 흐름대로 간다.
+- 도착 쪽 목록은 길 하나에 조건 하나다. 겹친 조건은 한 문장으로 적는다.
+
+마름모 갈래의 끝은 두 모양이다 (`page-flow-rule.md` §3 질문 3). type(`change-to` 등)과 전환 칩은 indicator 가 가진다. 한 마름모의 끝이 섞여 있으면(어떤 끝은 같은 화면의 variant, 어떤 끝은 다른 화면) 끝마다 indicator 를 둔다 — 다른 화면인 끝은 아래 표 둘째 줄대로, 같은 화면 variant 인 끝은 `change-to` indicator(도착지 = 그 화면의 anchor, `if:` 끔)를 두고 그 선이 variant 의 브래킷을 가리킨다.
+
+| 갈래 끝 | 그리는 법 |
+|---|---|
+| 같은 화면의 다른 variant — 그 화면이 어느 상태로 보일지 선택 | indicator 하나(도착지 = 그 화면의 anchor, type·전환 칩도 여기) → 마름모 → 선이 각 variant 의 브래킷을 가리킨다. 도착지가 하나이므로 indicator 도 하나다 |
+| 서로 다른 화면 — branch 또는 다른 sub-flow 로 감 | 마름모 → 갈래마다 indicator(각 도착지 anchor). 조건은 마름모가 담으므로 그 indicator 들의 `if:` 줄은 끈다 |
 
 ### 전환 칩
 
@@ -207,6 +264,7 @@
 | variant 값 사이의 전환 (누름·켜짐 등) | 도착 variant 값의 브래킷 라벨 — 누름 모션이면 `state` 의 `pressed` 라벨 |
 | 특정 레이어의 움직임 | 그 레이어 |
 | 컴포넌트 전체가 나타나고 사라짐 (스낵바·툴팁 등) | 그 컴포넌트 세트 |
+| 화면 안 요소가 나타나고 사라짐 | 쓰이는 모든 곳에서 같으면 그 컴포넌트, 그 화면에서만이면 그 화면 안의 인스턴스 (`page-flow-rule.md` §7) |
 | 예시·그림이 필요한 모션 | 주석 섹션(§6) 안의 해당 레이어 |
 
 - 표에 없는 경우에도 같은 기준으로 고른다. 어디에 달든 `모션` 카테고리와 양식은 같다.
@@ -281,3 +339,10 @@ pressed → default (뗄 때)
 | 뒤로 가기·닫힘 전환을 칩으로 따로 적음 | 들어가거나 뜰 때의 칩 하나 — 반대 방향은 플랫폼이 재생 |
 | 화면 안 요소가 서서히 나타나는 데 칩을 씀 | 커스텀 모션 (§8) |
 | 정의된 카테고리에 해당하지 않는 annotation 에 카테고리를 붙임 | 카테고리 없음 |
+| 출발지가 여럿인데 도착 쪽 목록이 없음 | 도착지 옆에 `*-from` 목록 (§7) |
+| 도착 쪽 목록에 `animation:`·`비고:` 를 다시 적음 | 출발 쪽에만. 도착 쪽은 출발지 anchor 와 `if:` 만 (출발지를 특정할 수 없는 길은 예외) |
+| 어느 화면에서나 생기는 조건(네트워크 오류 등)을 모든 출발 화면에 적음 | 도착 쪽에만, 출발지 칸을 비우고 (§7) |
+| 조건마다 도착지가 다른 갈래를 `if:` 여러 개로 나열함 | 마름모 (§7) |
+| 곁가지에서 연 화면으로 돌아가는 길을 그림 | 그리지 않는다. 연 화면이 아닌 곳으로 가거나 출발 화면 없이 열렸을 때만 `if:` indicator (§7) |
+| 오버레이를 닫고 원래 화면으로 돌아가는 것을 그림 | 그리지 않는다. 다른 화면으로 보내는 버튼만 패턴 원본 옆에 (§7) |
+| 그 일이 생길 때만 생기는 길(사건·예외)을 마름모로 그림 | `if:` (§7) |
