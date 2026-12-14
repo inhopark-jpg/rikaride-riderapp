@@ -21,7 +21,7 @@
 | 찾는 것 | 있는 곳 |
 |---|---|
 | 토큰 사용 규칙, 1 컴포넌트 = 4 파일 | 루트 `CLAUDE.md` |
-| Figma 를 읽는 법 — 레이어 판별, 이름, 설명이 적히는 자리 | `design-system-rule/` (어느 파일인지는 `docs/README.md` 분기표) |
+| Figma 를 읽는 법 — 레이어 판별, 이름, 설명이 적히는 자리 | `design-rule/` (어느 파일인지는 `docs/README.md` 분기표) |
 | 토큰 값을 Figma 에서 가져오는 절차 | `code-rule/TOKENS.md` |
 
 ---

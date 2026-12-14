@@ -1,8 +1,8 @@
 # Figma 작업 가이드 (FG)
 
-이 문서는 **사람이 Figma에서 직접 작업할 때** 보는 문서다. Claude는 이 문서를 읽지 않는다 — Claude는 `docs/design-system-rule/` 아래 룰북 원문과 `docs/README.md` 라우팅표를 본다.
+이 문서는 **사람이 Figma에서 직접 작업할 때** 보는 문서다. Claude는 이 문서를 읽지 않는다 — Claude는 `docs/design-rule/` 아래 룰북 원문과 `docs/README.md` 라우팅표를 본다.
 
-**이 문서는 요약본이다.** 진짜 기준은 항상 `docs/design-system-rule/*.md` 원문이고, 여기 내용과 원문이 어긋나면 **원문이 맞다**. 원문이 바뀌면 이 문서도 같이 갱신해야 한다 — 각 섹션 제목 옆에 원문 경로를 적어뒀으니, 뭔가 이상하면 그 파일을 먼저 확인한다.
+**이 문서는 요약본이다.** 진짜 기준은 항상 `docs/design-rule/*.md` 원문이고, 여기 내용과 원문이 어긋나면 **원문이 맞다**. 원문이 바뀌면 이 문서도 같이 갱신해야 한다 — 각 섹션 제목 옆에 원문 경로를 적어뒀으니, 뭔가 이상하면 그 파일을 먼저 확인한다.
 
 **Figma 편집을 Claude 에게 맡길 수도 있다** — 컴포넌트 생성, 화면 조립, 하드코딩 텍스트 찾기와 번역 제안 등. 방법은 [GUIDEBOOK §2-F](GUIDEBOOK.md#f-figma-직접-편집-claude-에게-맡기기). 직접 작업한 뒤 이 문서의 규칙을 지켰는지는 `/figma-audit` 으로 검사할 수 있다 ([GUIDEBOOK §2-D-3](GUIDEBOOK.md#d-3-figma-구조-검사)).
 
@@ -618,15 +618,15 @@ Text Style (레거시)  ← 디자이너가 실제로 레이어에 적용하는 
 
 | 이 문서 섹션 | 룰북 원문 |
 |---|---|
-| 1. 컴포넌트 만들기 | `docs/design-system-rule/component-structure-rule.md` |
-| 2. 이름 붙이기 | `docs/design-system-rule/component-structure-rule.md` §3, `docs/design-system-rule/design-to-dev-rule.md` §1~4 |
-| 3. 스켈레톤 속성 재선언 | `docs/design-system-rule/design-to-dev-rule.md` §5 |
-| 4. 섹션 정리하기 | `docs/design-system-rule/section-layout-rule.md`, 화면과 흐름은 `docs/design-system-rule/page-flow-rule.md`, 주석 달기는 `docs/design-system-rule/annotation-rule.md` |
-| 5. 색상 | `docs/design-system-rule/color-token-rule.md` |
-| 6. 간격·radius·아이콘 크기 | `docs/design-system-rule/shape-token-rule.md` |
-| 7. 아이콘 배치 | `docs/design-system-rule/icon-frame-rule.md` |
-| 8. 텍스트 스타일 | `docs/design-system-rule/typography-token-rule.md`, `docs/design-system-rule/text-style-rule.md` |
-| 9. 그림자·블러·리퀴드 글라스 | `docs/design-system-rule/effect-token-rule.md` |
-| 10. 다국어 문자열 | `docs/design-system-rule/language-rule.md` |
+| 1. 컴포넌트 만들기 | `docs/design-rule/component-structure-rule.md` |
+| 2. 이름 붙이기 | `docs/design-rule/component-structure-rule.md` §3, `docs/design-rule/design-to-dev-rule.md` §1~4 |
+| 3. 스켈레톤 속성 재선언 | `docs/design-rule/design-to-dev-rule.md` §5 |
+| 4. 섹션 정리하기 | `docs/design-rule/section-layout-rule.md`, 화면과 흐름은 `docs/design-rule/page-flow-rule.md`, 주석 달기는 `docs/design-rule/annotation-rule.md` |
+| 5. 색상 | `docs/design-rule/color-token-rule.md` |
+| 6. 간격·radius·아이콘 크기 | `docs/design-rule/shape-token-rule.md` |
+| 7. 아이콘 배치 | `docs/design-rule/icon-frame-rule.md` |
+| 8. 텍스트 스타일 | `docs/design-rule/typography-token-rule.md`, `docs/design-rule/text-style-rule.md` |
+| 9. 그림자·블러·리퀴드 글라스 | `docs/design-rule/effect-token-rule.md` |
+| 10. 다국어 문자열 | `docs/design-rule/language-rule.md` |
 
 값(토큰의 실제 hex/숫자)은 `tokens/design-tokens.json` 또는 Figma 변수 패널에서 조회한다 — 이 문서에도 룰북에도 없다.

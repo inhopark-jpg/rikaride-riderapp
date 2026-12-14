@@ -8,36 +8,36 @@
 
 | 폴더 | 담는 것 | 독자 |
 |---|---|---|
-| `design-system-rule/` | Figma 파일과 그 안의 디자인 시스템을 읽고, 만들고, 고칠 때 필요한 이해 — Figma 를 어떻게 읽는가 | AI 에이전트 |
+| `design-rule/` | Figma 파일과 그 안의 디자인 시스템을 읽고, 만들고, 고칠 때 필요한 이해 — Figma 를 어떻게 읽는가 | AI 에이전트 |
 | `code-rule/` | 코드(Storybook 포함)를 읽고, 만들고, 고칠 때 필요한 이해 — 읽은 것을 코드에서 어떻게 다루는가 | AI 에이전트 |
 | `human-guide/` | 사람이 이 워크스페이스에서 작업할 때 보는 안내·요약. 기준 문서가 아니다 — 룰북과 어긋나면 룰북이 맞다 | 사람 |
 
-- `design-system-rule/`·`code-rule/` 은 룰북이다. 수정하려면 승인이 필요하고, 폴더마다 `CHANGELOG.md` 에 기록한다.
+- `design-rule/`·`code-rule/` 은 룰북이다. 수정하려면 승인이 필요하고, 폴더마다 `CHANGELOG.md` 에 기록한다.
 - 어느 폴더에도 속하지 않는 것(이 라우터, 제품 방향 `DESIGN.md`)은 `docs/` 바로 아래 둔다.
 
 ## 분기표
 
 | 작업 | 읽을 문서 (순서대로) |
 |---|---|
-| Figma → 코드 (화면/컴포넌트 구현) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → 해당 토큰 룰 (화면이면 `design-system-rule/page-flow-rule.md`, 주석을 읽어야 하면 `design-system-rule/annotation-rule.md`) |
-| 화면·흐름 (흐름 페이지에 화면 배치, 화면 이름, sub-flow·branch·화면 variant, 사양을 적을 곳, 화면 이동 주석) | `design-system-rule/page-flow-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/annotation-rule.md` |
-| 코드 → Figma (컴포넌트를 Figma에 만들 때) | `design-system-rule/component-structure-rule.md` → `design-system-rule/section-layout-rule.md` → `design-system-rule/design-to-dev-rule.md` → `design-system-rule/annotation-rule.md` |
-| Figma 섹션 정리·읽기 (Organize Sections 플러그인 작업 포함) | `design-system-rule/section-layout-rule.md` → `design-system-rule/component-structure-rule.md` → `design-system-rule/annotation-rule.md` |
-| Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, description·spec, 주석 섹션, `navigation-indicator`, 모션 주석) | `design-system-rule/annotation-rule.md` → `design-system-rule/section-layout-rule.md` |
-| 컴포넌트/파일 이름 짓기 | `design-system-rule/design-to-dev-rule.md` |
-| 색을 고를 때 / 색이 맞는지 검증할 때 | `design-system-rule/color-token-rule.md` |
-| 간격·radius | `design-system-rule/shape-token-rule.md` |
-| 아이콘 배치 / 아이콘 프레임 컴포넌트(`icon-frame-*`) 다룰 때 | `design-system-rule/icon-frame-rule.md` |
-| 폰트 크기/굵기/행간 | `design-system-rule/typography-token-rule.md` + `design-system-rule/text-style-rule.md` |
-| 그림자·블러·그라디언트 | `design-system-rule/effect-token-rule.md` |
-| 다국어 문자열 (`language` 컬렉션) | `design-system-rule/language-rule.md` |
-| 스토리 만들기·고치기 / Storybook Foundations 문서 | `code-rule/storybook-rule.md` (빌딩블록·이름 판별이 필요하면 `design-system-rule/component-structure-rule.md`·`design-system-rule/design-to-dev-rule.md`) |
+| Figma → 코드 (화면/컴포넌트 구현) | `design-rule/component-structure-rule.md` → `design-rule/section-layout-rule.md` → `design-rule/design-to-dev-rule.md` → 해당 토큰 룰 (화면이면 `design-rule/page-flow-rule.md`, 주석을 읽어야 하면 `design-rule/annotation-rule.md`) |
+| 화면·흐름 (흐름 페이지에 화면 배치, 화면 이름, sub-flow·branch·화면 variant, 사양을 적을 곳, 화면 이동 주석) | `design-rule/page-flow-rule.md` → `design-rule/section-layout-rule.md` → `design-rule/annotation-rule.md` |
+| 코드 → Figma (컴포넌트를 Figma에 만들 때) | `design-rule/component-structure-rule.md` → `design-rule/section-layout-rule.md` → `design-rule/design-to-dev-rule.md` → `design-rule/annotation-rule.md` |
+| Figma 섹션 정리·읽기 (Organize Sections 플러그인 작업 포함) | `design-rule/section-layout-rule.md` → `design-rule/component-structure-rule.md` → `design-rule/annotation-rule.md` |
+| Figma 주석 달기·읽기 (variant 브래킷, `address-platter`·`.address-anchor`, annotation, description·spec, 주석 섹션, `navigation-indicator`, 모션 주석) | `design-rule/annotation-rule.md` → `design-rule/section-layout-rule.md` |
+| 컴포넌트/파일 이름 짓기 | `design-rule/design-to-dev-rule.md` |
+| 색을 고를 때 / 색이 맞는지 검증할 때 | `design-rule/color-token-rule.md` |
+| 간격·radius | `design-rule/shape-token-rule.md` |
+| 아이콘 배치 / 아이콘 프레임 컴포넌트(`icon-frame-*`) 다룰 때 | `design-rule/icon-frame-rule.md` |
+| 폰트 크기/굵기/행간 | `design-rule/typography-token-rule.md` + `design-rule/text-style-rule.md` |
+| 그림자·블러·그라디언트 | `design-rule/effect-token-rule.md` |
+| 다국어 문자열 (`language` 컬렉션) | `design-rule/language-rule.md` |
+| 스토리 만들기·고치기 / Storybook Foundations 문서 | `code-rule/storybook-rule.md` (빌딩블록·이름 판별이 필요하면 `design-rule/component-structure-rule.md`·`design-rule/design-to-dev-rule.md`) |
 | 토큰 값 업데이트 / Figma 재추출 | `code-rule/TOKENS.md` |
 | 제품 성격, 디자인 원칙 | `docs/DESIGN.md` |
 
 ## 각 문서가 다루는 것
 
-### 룰북 (`docs/design-system-rule/`)
+### 룰북 (`docs/design-rule/`)
 
 기준 문서다. 수정하려면 승인이 필요하다.
 

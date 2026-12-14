@@ -3,7 +3,7 @@
  *
  * 이 파일은 node 로 직접 실행하지 않습니다. 이 파일 전체를 `use_figma` 스크립트 앞에
  * 붙여 넣고, 그 뒤에 토큰·번역 테이블을 만드는 코드를 씁니다.
- * 절차와 저장 형식은 docs/design-system-rule/language-rule.md §9 를 보세요.
+ * 절차와 저장 형식은 docs/design-rule/language-rule.md §9 를 보세요.
  *
  * ⚠️ 이 함수들은 i18n 플러그인의 이름 규칙과 글자 하나까지 같아야 합니다.
  *   플러그인 규칙이 바뀌면 플러그인이 Figma 파일의 contractVersion 을 올리고,
