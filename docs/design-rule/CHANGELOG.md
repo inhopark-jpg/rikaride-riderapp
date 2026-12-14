@@ -1,6 +1,6 @@
 # 룰북 변경 로그
 
-`docs/design-system-rule/` 아래 룰북을 수정할 때마다 여기에 한 줄 이상 기록한다.
+`docs/design-rule/` 아래 룰북을 수정할 때마다 여기에 한 줄 이상 기록한다.
 사용자가 직접 편집한 경우든 Claude 에게 위임한 경우든 모두 남긴다.
 
 형식:
@@ -13,6 +13,10 @@
 같은 날 여러 편집이 있으면 한 날짜 아래 여러 줄로.
 
 ---
+
+## 2026-12-14
+- page-flow-rule.md#2 + annotation-rule.md#7 — 4차 블라인드 검증 반영: 오버레이 안 버튼이 보내는 화면은 오버레이를 연 화면을 출발로 보고 자리를 정함(근거 없던 공백). 도착 쪽 목록 규칙에 출발지 불특정 예외를 189행에도 명시(183·191행과 어긋난 표현).
+- design-system-rule/ → design-rule/ (폴더 이름 변경) — 룰북 본문은 그대로 두고 경로 참조만 고침: 루트 `CLAUDE.md`, `.claude/CLAUDE.md`, `docs/README.md`, `code-rule/storybook-rule.md`, `human-guide/` 두 문서(GUIDEBOOK 의 폴더 설명 문구도 "디자인 시스템 룰북" → "디자인 룰북" 으로 맞춤), `tokens/verify-rulebook.mjs`, `tokens/extract/language-naming.js`. 이전 기록에 적힌 `design-system-rule/` 은 당시 이름 그대로 둠 — `code-rule/` 과 짝을 이루는 이름으로 맞추려고 (사용자 결정)
 
 ## 2026-12-13
 - page-flow-rule.md — 신설. 흐름(= Figma 페이지 하나)·소속 판별·화면 컴포넌트(라이브러리 밖, 인스턴스는 주석 섹션에만)·세 질문(무엇으로 / 어떤 indicator / 마름모)·흐름 안의 sub-flow(구간·목표, 곁가지)·branch(같은 목표의 다른 길)와 새 화면의 자리, 곁가지는 계획된 진입처를 담는 가장 안쪽에 두고 바깥으로만 옮김, 화면 이름(`{sub-flow}-{숫자}{branch}`, 주된 길 `a`)·흐름 Figma 페이지에 두는 컴포넌트·사양을 적을 곳(정의 spec / 맥락 인스턴스 annotation) — 섹션 위치가 소속·사용·진입·사양 위치를 한꺼번에 뜻해서 여러 곳에서 들어오는 화면·반복되는 UI 의 자리가 하나로 정해지지 않았음. 위치는 소속만, 관계는 참조로 (사용자 결정)

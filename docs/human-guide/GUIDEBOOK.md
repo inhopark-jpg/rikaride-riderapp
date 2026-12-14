@@ -54,7 +54,7 @@ Section 2 를 이해하기 위한 최소 용어. 상세는 Section 3 참고.
 | 용어 | 뜻 |
 |---|---|
 | **디자인 토큰** | "primary 배경색", "surface margin" 같이 이름 붙은 디자인 값. Figma 변수 = 코드의 토큰 |
-| **룰북** | `docs/design-system-rule/` 아래 11개 마크다운 파일. 토큰 이름·컴포넌트 구조·명명 규칙의 기준 문서 |
+| **룰북** | `docs/design-rule/` 아래 11개 마크다운 파일. 토큰 이름·컴포넌트 구조·명명 규칙의 기준 문서 |
 | **슬래시 명령** | Claude 채팅창에 `/build-tokens` 처럼 `/` 로 시작하는 짧은 명령 |
 | **에이전트** | 특정 작업 전문 AI 서브프로세스. 예: 코드 리뷰만 하는 프로세스, QA 만 하는 프로세스 |
 | **스킬** | 반복되는 작업 절차를 묶어둔 재사용 지침 파일 |
@@ -101,8 +101,8 @@ Figma 에서 색상 몇 개 값이 바뀌었어. 반영해줘.
 **두 가지 순서 중 선택:**
 
 **순서 A (룰북 먼저 — 권장)**
-1. `docs/design-system-rule/color-token-rule.md` 를 직접 열어서 관련 문구 수정
-2. `docs/design-system-rule/CHANGELOG.md` 에 한 줄 기록
+1. `docs/design-rule/color-token-rule.md` 를 직접 열어서 관련 문구 수정
+2. `docs/design-rule/CHANGELOG.md` 에 한 줄 기록
 3. Figma 에서 이름 변경
 4. 프롬프트:
 ```
@@ -258,7 +258,7 @@ Figma 에서 language 변수 몇 개 값이 바뀌었어. 반영해줘.
 
 #### B-1. 사용자가 직접 편집
 
-**언제**: `docs/design-system-rule/*.md`·`docs/code-rule/*.md` 를 에디터로 직접 여는 경우.
+**언제**: `docs/design-rule/*.md`·`docs/code-rule/*.md` 를 에디터로 직접 여는 경우.
 
 **절차:**
 1. 룰북 편집
@@ -718,7 +718,7 @@ docs/
 │   ├── storybook-rule.md   ← 스토리를 만들고 고치는 규칙
 │   ├── TOKENS.md           ← 토큰 부트스트랩·업데이트 절차
 │   └── CHANGELOG.md
-└── design-system-rule/     ← 디자인 시스템 룰북 — Figma 를 읽는 법 + 변경 로그
+└── design-rule/            ← 디자인 룰북 — Figma 를 읽는 법 + 변경 로그
     ├── color-token-rule.md
     ├── shape-token-rule.md
     ├── typography-token-rule.md
@@ -733,15 +733,15 @@ docs/
     └── CHANGELOG.md
 ```
 
-**README.md** 는 "이럴 때 이 문서를 읽어라" 는 분기표를 담은 라우터다. Claude 가 작업 전 이 파일을 먼저 읽고, 표에서 해당 행을 찾아 지정된 룰북을 읽는다. 어떤 문서가 어느 폴더에 들어가는지의 기준(「폴더 기준」)도 여기 있다 — Figma 를 다루는 법은 `design-system-rule/`, 코드를 다루는 법은 `code-rule/`, 사람용 안내는 `human-guide/`.
+**README.md** 는 "이럴 때 이 문서를 읽어라" 는 분기표를 담은 라우터다. Claude 가 작업 전 이 파일을 먼저 읽고, 표에서 해당 행을 찾아 지정된 룰북을 읽는다. 어떤 문서가 어느 폴더에 들어가는지의 기준(「폴더 기준」)도 여기 있다 — Figma 를 다루는 법은 `design-rule/`, 코드를 다루는 법은 `code-rule/`, 사람용 안내는 `human-guide/`.
 
 **TOKENS.md** 는 Figma 에서 토큰을 처음 뽑는 부트스트랩 절차와, 이후 값·이름·모드가 바뀌었을 때 대응 절차를 담는다. **주 대상은 Claude** — 사용자가 이 문서의 명령을 직접 실행할 필요는 없다. [2-E-1](#e-1-토큰-부트스트랩) 의 프롬프트만 치면 Claude 가 이 절차대로 진행한다.
 
 **DESIGN.md** 는 "왜 이 프로젝트가 이런 결정을 했는가" 같은 배경 설명. 규칙이 아니라 맥락.
 
-**FIGMA-GUIDEBOOK.md** 는 아래 디자인 시스템 룰북 중 사람이 Figma에서 직접 컴포넌트를 만들거나 토큰·스타일을 적용할 때 필요한 부분만 사람이 읽기 쉽게 정리한 요약본이다. Claude는 이 문서를 읽지 않고 룰북 원문을 직접 읽는다 — 이 문서와 룰북 원문이 어긋나면 원문이 맞다.
+**FIGMA-GUIDEBOOK.md** 는 아래 디자인 룰북 중 사람이 Figma에서 직접 컴포넌트를 만들거나 토큰·스타일을 적용할 때 필요한 부분만 사람이 읽기 쉽게 정리한 요약본이다. Claude는 이 문서를 읽지 않고 룰북 원문을 직접 읽는다 — 이 문서와 룰북 원문이 어긋나면 원문이 맞다.
 
-**`design-system-rule/`** 의 룰북은 `code-rule/` 과 함께 이 프로젝트의 **기준 문서** 다. Claude 가 컴포넌트를 만들거나 토큰을 다룰 때 반드시 참조한다.
+**`design-rule/`** 의 룰북은 `code-rule/` 과 함께 이 프로젝트의 **기준 문서** 다. Claude 가 컴포넌트를 만들거나 토큰을 다룰 때 반드시 참조한다.
 
 | 룰북 | 다루는 것 |
 |---|---|
@@ -781,7 +781,7 @@ tokens/
 
 **build-theme.mjs** 는 위 JSON 을 읽어 `src/styles/theme.css` 를 만든다. `npm run tokens:build` 가 이걸 실행한다.
 
-**verify-rulebook.mjs** 는 두 룰북 폴더(`design-system-rule/`·`code-rule/`)를 검사한다 — 라우터가 모든 룰북을 가리키는지, §참조가 맞는지, 언급한 토큰 경로가 `design-tokens.json` 에 있는지, 예시에 실제 연결을 적지 않았는지, 언급한 코드 경로가 실제로 있는지. 룰북과 현실의 어긋남을 조기에 잡기 위한 정보성 검사. `npm run rulebook:verify` 가 실행한다.
+**verify-rulebook.mjs** 는 두 룰북 폴더(`design-rule/`·`code-rule/`)를 검사한다 — 라우터가 모든 룰북을 가리키는지, §참조가 맞는지, 언급한 토큰 경로가 `design-tokens.json` 에 있는지, 예시에 실제 연결을 적지 않았는지, 언급한 코드 경로가 실제로 있는지. 룰북과 현실의 어긋남을 조기에 잡기 위한 정보성 검사. `npm run rulebook:verify` 가 실행한다.
 
 **extract/figma-dump.js** 는 Figma Plugin API 를 부르는 JavaScript. `use_figma` MCP 를 통해 실행되어 Figma 변수를 컬렉션 단위로 덤프한다.
 
@@ -820,7 +820,7 @@ src/
 - `types.ts` — props 타입 정의
 - `index.ts` — 폴더 밖으로 노출할 것들 export
 
-파일 이름은 컴포넌트 이름과 동일한 PascalCase. Figma 이름에서 코드 이름으로의 변환 규칙은 `docs/design-system-rule/design-to-dev-rule.md` 에 있다.
+파일 이름은 컴포넌트 이름과 동일한 PascalCase. Figma 이름에서 코드 이름으로의 변환 규칙은 `docs/design-rule/design-to-dev-rule.md` 에 있다.
 
 ---
 
@@ -915,5 +915,5 @@ src/
 - `docs/human-guide/FIGMA-GUIDEBOOK.md` — 사람이 Figma에서 직접 작업할 때 보는 가이드 (컴포넌트 구조·토큰·스타일 적용법)
 - `docs/code-rule/TOKENS.md` — 토큰 부트스트랩과 업데이트 절차
 - `docs/DESIGN.md` — 제품 성격과 디자인 원칙
-- `docs/design-system-rule/CHANGELOG.md`, `docs/code-rule/CHANGELOG.md` — 룰북 변경 이력
+- `docs/design-rule/CHANGELOG.md`, `docs/code-rule/CHANGELOG.md` — 룰북 변경 이력
 - `CLAUDE.md`, `.claude/CLAUDE.md` — Claude 가 따르는 규칙

@@ -2,7 +2,7 @@
 /**
  * verify-rulebook.mjs — 룰북 정합성 5중 검사
  *
- * 대상: docs/design-system-rule/ 의 *-rule.md 와 docs/code-rule/ 의 *.md (CHANGELOG 제외)
+ * 대상: docs/design-rule/ 의 *-rule.md 와 docs/code-rule/ 의 *.md (CHANGELOG 제외)
  *
  * ① 라우터 커버리지  — docs/README.md 가 모든 룰북을 언급하는가
  * ② §참조 무결성    — 룰북 간 §참조가 실제 §를 가리키는가
@@ -22,9 +22,9 @@ const ROOT = resolve(HERE, '..')
 const TOKENS = join(ROOT, 'tokens/design-tokens.json')
 const ROUTER = join(ROOT, 'docs/README.md')
 
-// 룰북 폴더 두 곳. design-system-rule 은 `*-rule.md` 만, code-rule 은 CHANGELOG 를 뺀 모든 .md (TOKENS.md 처럼 이름이 -rule 이 아닌 것도 있다)
+// 룰북 폴더 두 곳. design-rule 은 `*-rule.md` 만, code-rule 은 CHANGELOG 를 뺀 모든 .md (TOKENS.md 처럼 이름이 -rule 이 아닌 것도 있다)
 const RULEBOOK_DIRS = [
-  { dir: join(ROOT, 'docs/design-system-rule'), pick: (f) => f.endsWith('-rule.md') },
+  { dir: join(ROOT, 'docs/design-rule'), pick: (f) => f.endsWith('-rule.md') },
   { dir: join(ROOT, 'docs/code-rule'), pick: (f) => f.endsWith('.md') && f !== 'CHANGELOG.md' },
 ]
 
