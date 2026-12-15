@@ -36,7 +36,9 @@ const TEXT_GROUP: Record<SkeletonBtnElementLayout, Record<SkeletonBtnSize, strin
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
 /**
- * 모든 버튼의 베이스가 되는 컴포넌트이며 버튼의 사이즈, 레이아웃, 그리고 표시 가능한 내부 요소들을 정의합니다. 해당 컴포넌트의 색상을 변경하여 Primary, Secondary, Outlined 등 다양한 버튼 스타일을 만들 수 있습니다.
+ * 모든 버튼의 베이스가 되는 스켈레톤이며, 버튼의 크기·레이아웃과 표시할 수 있는 내부 요소를 정의합니다.
+ * - 이 컴포넌트의 색을 바꿔 btn-primary·btn-secondary·btn-outline·btn-ghost 같은 버튼 스타일을 만듭니다.
+ * - loading=true: 버튼을 누른 뒤 지연이 있으면 버튼에 로딩 애니메이션을 표시합니다. 이때 화면 전체 로딩(scrim 의 loading=true)을 겹쳐 표시하지 않습니다.
  */
 export function _SkeletonBtn({
   size = 'lg',

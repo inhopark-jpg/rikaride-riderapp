@@ -56,6 +56,10 @@ function load(name: GlyphName) {
   return value
 }
 
+/**
+ * UI 에 직접 적용할 수 없는 아이콘 글리프입니다.
+ * - 디자인에 아이콘을 넣을 때는 반드시 아이콘 크기가 정의된 icon-frame 컴포넌트를 사용합니다.
+ */
 export function Glyph({ name, ...rest }: GlyphProps) {
   const scope = useSvgScope()
   const { attrs, inner } = load(name)

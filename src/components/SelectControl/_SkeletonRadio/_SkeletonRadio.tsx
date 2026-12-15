@@ -18,7 +18,7 @@ const SIZE: Record<SkeletonRadioSize, { text: string; iconScale: 'size-2' | 'siz
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
 /**
- * - radio 의 형태(크기·간격·아이콘 프레임·텍스트 스타일) 정의
+ * radio 의 형태(크기·간격·아이콘 프레임·텍스트 스타일)를 정의하는 스켈레톤입니다.
  * - size: lg(body b2, icon size-2) / md(body b3, icon size-3) / sm(body b4, icon size-4)
  *
  * [아이콘] [레이블] 을 가운데 정렬로 나란히 놓는다.

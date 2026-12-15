@@ -30,7 +30,10 @@ const WRAP: Record<PatternBadgeNotificationCounterPosition, { dot: string; count
 }
 
 /**
- * 알림의 유무 또는 그 개수를 인지시켜주기 위해 아이콘 위에 표시되는 그래픽 요소입니다. 예를 들어 알림이 있을 때는 종 모양 아이콘 위에 해당 컴포넌트가 표시됩니다.
+ * 알림·메시지가 있는지, 또는 몇 개인지를 알리기 위해 아이콘 위에 표시하는 그래픽 요소입니다.
+ * - 예: 알림이 있으면 종 모양 아이콘 위에 표시합니다.
+ * - show-counter=false: 숫자 없이 유무만 표시합니다. 배지는 position=top 이면 상단 중앙, bottom 이면 하단 중앙에 놓입니다.
+ * - show-counter=true: 유무와 함께 개수를 표시합니다. 배지는 position=top 이면 상단 우측, bottom 이면 하단 우측에 놓입니다.
  *
  * 아이콘 버튼과 같은 자리에 겹쳐 놓는다. 아래 버튼의 클릭을 가리지 않도록 포인터 이벤트를 받지 않는다.
  * 루트는 위치를 갖지 않으므로 쓰는 쪽이 `absolute inset-0` 를 붙여 버튼 위에 얹는다.

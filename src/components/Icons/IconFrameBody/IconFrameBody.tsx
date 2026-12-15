@@ -3,13 +3,11 @@ import type { IconFrameBodyProps } from './types'
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')
 
 /**
- * 텍스트와 함께 사용하는 아이콘 프레임. Body 텍스트 스타일과 인라인으로 배치할 때 사용하며, 높이가 Body의 line-height에 맞춰져 있다.
- * 배리언트
- * - icon: 인스턴스 스왑 — 내부 아이콘 교체
- * 사용 가이드라인
- * - Body 텍스트 옆에 아이콘을 배치할 때 사용
- * - icon-frame 변수 모드(size-1~size-6)로 프레임 높이와 icon-wrap 크기가 정해짐. 모드는 짝지어진 텍스트의 스텝 번호와 같게 지정 (예: b3 → size-3)
- * - 다른 텍스트 스타일과 함께 쓸 경우, 해당 스타일 전용 icon-frame 사용 권장
+ * Body 텍스트 옆에 인라인으로 놓는 아이콘 프레임입니다.
+ * - 높이가 Body 의 line-height 에 맞춰져 있습니다.
+ * - icon: 인스턴스 스왑으로 안쪽 아이콘을 바꿉니다.
+ * - icon-frame 변수 모드(size-1~size-6)로 프레임 높이와 icon-wrap 크기가 정해집니다. 모드는 짝지어진 텍스트의 스텝 번호와 같게 지정합니다 (예: b3 → size-3).
+ * - 다른 텍스트 스타일과 함께 쓸 때는 그 스타일 전용 icon-frame 을 권장합니다.
  *
  * 2층 구조 (icon-frame-rule.md §3).
  * - 바깥 프레임: 높이 `icon-line-height/body`(= 짝 body 텍스트의 line-height), 가로 HUG, 가운데 정렬

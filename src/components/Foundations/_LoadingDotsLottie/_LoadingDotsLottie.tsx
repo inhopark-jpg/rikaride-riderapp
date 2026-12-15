@@ -10,8 +10,11 @@ const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(
 const ASPECT_RATIO = `${loadingDots.w} / ${loadingDots.h}`
 
 /**
- * 앱 내에서 사용되는 기본 로딩 애니메이션입니다.
- * 애니메이션 lottie 파일 원본은 다음 폴더에서 받을 수 있습니다: 구글 드라이브
+ * 앱에서 사용하는 기본 로딩 애니메이션입니다.
+ * - lottie 원본 파일은 [구글 드라이브](https://drive.google.com/drive/folders/1TwsIvEJuHrSaHhrVw2vr-SPJk6XQLF49?usp=drive_link) 폴더에서 받을 수 있습니다. 색별 파일(loading-dots-grey.json·loading-dots-black.json·loading-dots-white.json)이 모두 이 폴더에 있습니다.
+ * - color=gray: 밝은 배경 위에서 로딩 그래픽의 시각적 위계를 낮출 때 사용합니다.
+ * - color=black: 밝은 배경 위에 놓습니다.
+ * - color=white: scrim 같은 어두운 배경 위에 놓습니다.
  */
 export function _LoadingDotsLottie({ className, style, ...rest }: LoadingDotsLottieProps) {
   const containerRef = useRef<HTMLSpanElement>(null)

@@ -47,7 +47,8 @@ const SIZE: Record<
 const TEXT_FEATURES: CSSProperties = { fontFeatureSettings: '"case" 1, "lnum" 1, "tnum" 1' }
 
 /**
- * 모든 배지의 베이스가 되는 컴포넌트이며 배지의 사이즈, 레이아웃, 그리고 표시 가능한 내부 요수들을 정의합니다. 해당 컴포넌트의 색상을 변경하여 다양한 형태의 배지를 만들 수 있습니다.
+ * badge-ghost 의 베이스가 되는 스켈레톤이며, 배지의 크기·레이아웃과 표시할 수 있는 내부 요소를 정의합니다.
+ * - 이 컴포넌트의 색을 바꿔 badge-ghost 의 여러 색 형태를 만듭니다.
  *
  * [앞 아이콘] [텍스트] 를 가운데 정렬. 아이콘 프레임은 루트의 `data-icon-scale` 을 물려받는다.
  */
