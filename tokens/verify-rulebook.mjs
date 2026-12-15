@@ -6,7 +6,7 @@
  *
  * ① 라우터 커버리지  — docs/README.md 가 모든 룰북을 언급하는가
  * ② §참조 무결성    — 룰북 간 §참조가 실제 §를 가리키는가
- * ③ 룰북-토큰 정합성 — 룰북이 언급한 토큰 경로가 design-tokens.json 에 있는가
+ * ③ 룰북-토큰 정합성 — 룰북이 언급한 경로가 design-tokens.json 에 있는가 (말단 토큰·그룹·Text/Paint Style·모드 이름)
  * ④ 예시의 현재 연결 — 한 줄에 실제 컴포넌트 이름과 토큰 경로가 함께 있는가 (.claude/CLAUDE.md 「룰북 편집 프로토콜」)
  * ⑤ 코드 경로       — 룰북이 언급한 워크스페이스 경로(`src/…`, `tokens/…` 등)가 실제로 있는가
  *
@@ -169,9 +169,15 @@ if (!existsSync(TOKENS)) {
     process.exit(1)
   }
 
-  // 실제 존재하는 leaf 토큰 경로 수집 (컬렉션 접두사 있음/없음 둘 다)
+  // 실제 존재하는 경로 수집 (컬렉션 접두사 있음/없음 둘 다).
+  // 말단 토큰뿐 아니라 룰북이 언급할 수 있는 다른 이름도 "있음"으로 센다:
+  //   - 그룹 경로 (`effects/liquid-glass/mid` 처럼 하위 토큰을 가진 중간 경로)
+  //   - Text Style · Paint Style 이름 (`$textStyles`·`$paintStyles` 의 키)
+  //   - 모드 이름 (컬렉션 `$extensions['com.figma.modes']`)
   const actualRelative = new Set()
   const actualAbsolute = new Set()
+  const styleNames = new Set()
+  const modeNames = new Set()
 
   function collectPaths(node, absPath, relPath) {
     for (const [k, v] of Object.entries(node)) {
@@ -179,18 +185,21 @@ if (!existsSync(TOKENS)) {
       if (!v || typeof v !== 'object') continue
       const absNext = absPath ? `${absPath}/${k}` : k
       const relNext = relPath ? `${relPath}/${k}` : k
-      if ('$value' in v) {
-        actualRelative.add(relNext)
-        actualAbsolute.add(absNext)
-      } else {
-        collectPaths(v, absNext, relNext)
-      }
+      // 말단이든 그룹이든 이 경로 자체는 실제로 있는 이름이다
+      actualRelative.add(relNext)
+      actualAbsolute.add(absNext)
+      if (!('$value' in v)) collectPaths(v, absNext, relNext)
     }
   }
 
   for (const [collectionName, node] of Object.entries(tokens)) {
+    if (collectionName === '$textStyles' || collectionName === '$paintStyles') {
+      for (const styleName of Object.keys(node ?? {})) styleNames.add(styleName)
+      continue
+    }
     if (collectionName.startsWith('$')) continue
     if (!node || typeof node !== 'object') continue
+    for (const mode of node.$extensions?.['com.figma.modes'] ?? []) modeNames.add(mode)
     collectPaths(node, collectionName, '')
   }
 
@@ -218,7 +227,12 @@ if (!existsSync(TOKENS)) {
 
   const missing = []
   for (const [path, locations] of mentioned) {
-    if (!actualRelative.has(path) && !actualAbsolute.has(path)) {
+    if (
+      !actualRelative.has(path) &&
+      !actualAbsolute.has(path) &&
+      !styleNames.has(path) &&
+      !modeNames.has(path)
+    ) {
       missing.push({ path, locations })
     }
   }
