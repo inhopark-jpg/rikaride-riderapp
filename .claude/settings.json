@@ -6,8 +6,7 @@
       "Read(./.env.*)",
       "Read(./**/.env)",
       "Read(./**/.env.*)",
-      "Edit(./src/styles/theme.css)",
-      "Write(./src/styles/theme.css)"
+      "Edit(./src/styles/theme.css)"
     ]
   },
   "hooks": {
