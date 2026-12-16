@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 수정하지 마세요 — tokens/build-theme.mjs 가 덮어씁니다. */
 /* 값을 바꾸려면 tokens/design-tokens.json 을 고치고 `npm run tokens:build` 를 실행하세요. */
-/* 생성: 2026-12-15T06:10:09.034Z */
+/* 생성: 2026-12-15T08:00:20.093Z */
 
 @theme static {
   /* blur */
@@ -180,8 +180,8 @@
   --color-interactive-secondary-stroke-default: #090b0d;
   --color-interactive-secondary-stroke-disabled: #c1c7cd;
   --color-interactive-secondary-stroke-selected: #1a8fcf;
-  --color-interactive-secondary-surface-default: rgb(255 255 255 / 0);
-  --color-interactive-secondary-surface-disabled: rgb(255 255 255 / 0);
+  --color-interactive-secondary-surface-default: #ffffff;
+  --color-interactive-secondary-surface-disabled: #ffffff;
   --color-interactive-secondary-surface-overlay-light: rgb(255 255 255 / 0.6);
   --color-state-pressed-on-brand: rgb(255 255 255 / 0.2);
   --color-state-pressed-on-dark: rgb(255 255 255 / 0.2);
@@ -1246,8 +1246,8 @@
   --color-interactive-secondary-stroke-default: #090b0d;
   --color-interactive-secondary-stroke-disabled: #c1c7cd;
   --color-interactive-secondary-stroke-selected: #1a8fcf;
-  --color-interactive-secondary-surface-default: rgb(255 255 255 / 0);
-  --color-interactive-secondary-surface-disabled: rgb(255 255 255 / 0);
+  --color-interactive-secondary-surface-default: #ffffff;
+  --color-interactive-secondary-surface-disabled: #ffffff;
   --color-interactive-secondary-surface-overlay-light: rgb(255 255 255 / 0.6);
   --color-state-pressed-on-brand: rgb(255 255 255 / 0.2);
   --color-state-pressed-on-dark: rgb(255 255 255 / 0.2);
@@ -1692,8 +1692,8 @@
   --color-interactive-secondary-stroke-default: #f2f4f8;
   --color-interactive-secondary-stroke-disabled: #343a3f;
   --color-interactive-secondary-stroke-selected: #56b0e1;
-  --color-interactive-secondary-surface-default: rgb(255 255 255 / 0);
-  --color-interactive-secondary-surface-disabled: rgb(255 255 255 / 0);
+  --color-interactive-secondary-surface-default: #21292a;
+  --color-interactive-secondary-surface-disabled: #21292a;
   --color-interactive-secondary-surface-overlay-light: rgb(255 255 255 / 0.05);
   --color-state-pressed-on-brand: rgb(33 41 42 / 0.1);
   --color-state-pressed-on-dark: rgb(33 41 42 / 0.1);
