@@ -26,6 +26,7 @@
 
 - **흐름** = 사용자가 하나의 영역이나 목표 묶음으로 인식하는 화면 묶음이다. 예: 홈, 설정, 로그인·회원가입, 차량 이용, 튜토리얼.
 - **Figma 페이지 1개 = 흐름 1개.** 흐름 이름은 그 Figma 페이지의 이름이자 그 안 최상위 섹션의 이름이다. 형식은 자유다.
+- 흐름 Figma 페이지는 Figma 페이지 목록의 첫 divider 앞에 둔다 (`component-structure-rule.md` §4 「Figma 페이지 묶음」).
 - 서로 무관한 화면 묶음이 둘이면 흐름도 둘이다. 그래서 흐름 Figma 페이지의 sub-group 은 하나다 (`section-layout-rule.md` §4).
 - **sub-flow** = 흐름 안의 한 구간 또는 한 목표다. 예: 차량 이용 흐름의 "승차 전" / "승차 후~하차 전"(긴 여정을 나눈 구간, §2), 로그인·회원가입 흐름의 "시작 화면" / "로그인" / "회원가입". 흐름에 sub-flow 가 하나뿐이면 흐름과 sub-flow 가 같다.
 - **branch** = 한 sub-flow 안에서 **같은 목표**를 이루는 서로 다른 길이다. 조건이나 사용자 선택에 따라 그중 하나를 지나간다. 예: 회원가입의 이메일 가입 / 소셜 가입, 가입 성공 / 실패 뒤의 화면들.
@@ -175,7 +176,7 @@
 
 - 오버레이 패턴을 "쓴다" = 그 흐름의 화면에서 열린다 (indicator 의 도착지다). 출발 화면이 없는 오버레이(앱 실행 시 공지 등)는 도착 쪽 indicator 의 `비고:` 에 적은 뜨는 화면으로 판단한다 (`annotation-rule.md` §7). 한 흐름의 화면에서만 열리면 흐름 전용이다 (`component-structure-rule.md` §4 규칙 2).
 - 오버레이 패턴의 이름은 `component-structure-rule.md` §3 을 따른다 (예: `dialog-general/pattern-sign-up-cancel`). 주소판은 놓인 곳과 상관없이 `page=true, overlay=true` 다 (`annotation-rule.md` §3).
-- 여러 흐름이 쓰게 되면 흐름 Figma 페이지를 떠나 `component-structure-rule.md` §4 의 자리(패밀리 Figma 페이지 또는 Foundations)로 옮긴다. 옮기는 절차는 같은 문서 §5 「로컬 컴포넌트가 두 번째 흐름에서도 필요해짐」을 따른다.
+- 여러 흐름이 쓰게 되면 흐름 Figma 페이지를 떠나 `component-structure-rule.md` §4 의 자리(패밀리 Figma 페이지 또는 Foundation)로 옮긴다. 옮기는 절차는 같은 문서 §5 「로컬 컴포넌트가 두 번째 흐름에서도 필요해짐」을 따른다.
 
 ---
 

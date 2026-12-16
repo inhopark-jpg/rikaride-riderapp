@@ -44,7 +44,7 @@
   - `src/docs/Foundations/{페이지}/` → `Foundations/{페이지}`
 - `{패밀리}` 는 컴포넌트가 사는 Figma 페이지, `{Name}` 은 컴포넌트 이름 그대로다 (`design-to-dev-rule.md` §2). 숨기는 스토리(§5)도 같다.
 - 패밀리 안의 묶음은 지금 있는 것만 쓴다. 같은 패밀리의 기존 title 을 보고 맞추고, 새 묶음이 필요하면 보고한다.
-- 맨 위 `Foundations` 와 `Components/Foundations` 는 다르다. 앞은 Figma 의 같은 이름 페이지를 옮긴 토큰 문서이고, 뒤는 여러 패밀리가 함께 쓰는 컴포넌트다 (`component-structure-rule.md` §4).
+- 맨 위 `Foundations` 와 `Components/Foundation` 은 다르다. 앞은 Figma 의 Design System Foundations 묶음에 있는 토큰 문서 페이지를 옮긴 것이고, 뒤는 Foundation Figma 페이지의 컴포넌트 — 여러 패밀리가 함께 쓰는 컴포넌트다 (`component-structure-rule.md` §4).
 - **순서는 `.storybook/preview.ts` 의 `storySort` 한 곳이 정한다.** 이 문서에 목록을 옮겨 적지 않는다. 새 Foundations 문서나 묶음을 만들면 `storySort` 에 넣는다.
 
 ---

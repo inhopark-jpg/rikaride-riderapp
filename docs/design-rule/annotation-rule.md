@@ -36,7 +36,7 @@
 | 직접 정의한 모션 (커스텀 모션) | Figma annotation + `모션` 카테고리 | 모션이 가장 잘 드러나는 곳 — 보통 도착 variant 의 브래킷 라벨 (§8) |
 
 - 모든 주석은 구조 판정에 쓰지 않는다 (`section-layout-rule.md` §1). 섹션의 주제 개수에 넣지 않고, 빌딩블록 배치 대상도 아니다.
-- `section-indicator`·`address-platter`·`navigation-indicator`·`navigation-indicator-group`·`condition-indicator`·`point-indicator` 는 디자이너 주석용 컴포넌트다. 실제 UI 에 쓰지 않는다.
+- `section-indicator`·`address-platter`·`navigation-indicator`·`navigation-indicator-group`·`condition-indicator`·`point-indicator` 는 디자이너 주석용 컴포넌트다. 실제 UI 에 쓰지 않는다. 원본은 `Utility` Figma 페이지에 있고, 주석 도구 컴포넌트를 새로 만들 때도 거기 둔다 (`component-structure-rule.md` §4 「Figma 페이지 묶음」).
 
 ### 대상별 도구
 

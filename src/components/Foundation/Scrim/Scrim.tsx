@@ -1,4 +1,4 @@
-import { _LoadingDotsLottie } from '@/components/Foundations/_LoadingDotsLottie'
+import { _LoadingDotsLottie } from '@/components/Foundation/_LoadingDotsLottie'
 import type { ScrimProps } from './types'
 
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ')

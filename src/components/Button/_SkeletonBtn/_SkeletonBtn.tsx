@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react'
-import { _LoadingDotsLottie } from '@/components/Foundations/_LoadingDotsLottie'
+import { _LoadingDotsLottie } from '@/components/Foundation/_LoadingDotsLottie'
 import { IconFrameBody } from '@/components/Icons/IconFrameBody'
 import type { SkeletonBtnElementLayout, SkeletonBtnProps, SkeletonBtnSize } from './types'
 

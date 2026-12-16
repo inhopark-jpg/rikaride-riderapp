@@ -44,7 +44,7 @@ async function expectScrim(scope: HTMLElement) {
 }
 
 const meta = {
-  title: 'Components/Foundations/Scrim',
+  title: 'Components/Foundation/Scrim',
   component: Scrim,
   parameters: {
     layout: 'padded',

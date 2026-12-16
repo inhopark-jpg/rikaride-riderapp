@@ -14,7 +14,7 @@
 
 섹션을 만들거나 고치기 전:
 
-1. 이 Figma 페이지가 **컴포넌트 레이아웃**(패밀리 페이지, Foundations)인가 **페이지 레이아웃**(흐름 페이지)인가? → §3 / §4
+1. 이 Figma 페이지가 **컴포넌트 레이아웃**(패밀리 페이지, Foundation)인가 **페이지 레이아웃**(흐름 페이지)인가? → §3 / §4 — 첫 divider 앞이면 흐름 페이지, 둘째 divider 뒤면 컴포넌트 페이지다 (`component-structure-rule.md` §4 「Figma 페이지 묶음」)
 2. 섹션 하나에 **주제 컴포넌트(또는 화면) 하나**만 들어가는가? → §2
 3. 섹션 이름이 규칙대로인가 — template·pattern 섹션은 컴포넌트 이름과 **완전히 같게**, 빌딩블록 섹션은 `building-block`, sub-group 은 이름 없음 → §2
 4. 각 빌딩블록이 "누가 쓰는가"에 맞는 위치에 있는가? → §2 「빌딩블록 배치」
@@ -103,7 +103,7 @@ building-block 섹션이 아닌 섹션(sub-group·template·pattern·sub-flow)�
 
 ## 3. 컴포넌트 레이아웃
 
-패밀리 Figma 페이지와 Foundations Figma 페이지(`component-structure-rule.md` §4)에 적용한다.
+패밀리 Figma 페이지와 Foundation Figma 페이지(`component-structure-rule.md` §4)에 적용한다.
 
 ```
 ┌ {패밀리명} (투명) ─────────────────────────────────────────────┐
@@ -128,7 +128,7 @@ building-block 섹션이 아닌 섹션(sub-group·template·pattern·sub-flow)�
   - 예: `.skeleton/btn` 을 함께 쓰는 `btn-primary`·`btn-secondary`·`btn-ghost` → 한 sub-group
   - 공유하는 빌딩블록이 없는 템플릿, 복합 템플릿, 템플릿 없이 만든 독립 패턴 → 각자 자기 sub-group
   - 복합 템플릿이 다른 sub-group 의 **템플릿**(퍼블리시되는 컴포넌트)을 쓰는 것은 공유로 치지 않는다. 공유는 빌딩블록(`.` 접두사)에만 해당한다.
-- Foundations 처럼 패밀리가 없는 Figma 페이지에도 같은 규칙을 적용한다.
+- Foundation 처럼 패밀리가 없는 Figma 페이지에도 같은 규칙을 적용한다.
 
 ### template 섹션 — 3개 띠 (위 → 아래, 띠 사이 200)
 
@@ -263,7 +263,7 @@ pattern 섹션도 같은 구조다 — 본문(패턴 컴포넌트) 아래에 그
 
 ## 6. 다른 룰북과의 관계
 
-- **`component-structure-rule.md` §4** 가 컴포넌트를 어느 **Figma 페이지**에 둘지 정하고, 이 문서가 그 Figma 페이지 안의 **섹션 구성**을 정한다. 패밀리·Foundations Figma 페이지는 §3, 흐름 Figma 페이지는 §4 를 따른다.
+- **`component-structure-rule.md` §4** 가 컴포넌트를 어느 **Figma 페이지**에 둘지 정하고, 이 문서가 그 Figma 페이지 안의 **섹션 구성**을 정한다. 패밀리·Foundation Figma 페이지는 §3, 흐름 Figma 페이지는 §4 를 따른다.
 - **`page-flow-rule.md`** 가 화면·흐름이 무엇이고 어디 속하는지, 이름을 정하고, 이 문서 §4 가 그것을 섹션으로 그린다.
 - 흐름 Figma 페이지의 로컬 부품은 따로 모아두는 섹션 없이 §4 의 building-block 줄에 사용 범위대로 둔다.
 - 섹션 이름과 컴포넌트 이름이 같아야 하므로, 컴포넌트 이름 규칙(`component-structure-rule.md` §3)을 지키면 섹션 이름도 정해진다.
