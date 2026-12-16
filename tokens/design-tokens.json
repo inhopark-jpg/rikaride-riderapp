@@ -1,6 +1,6 @@
 {
   "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/code-rule/TOKENS.md 절차를 따르세요.",
-  "$generatedAt": "2026-12-01T02:40:31.260Z",
+  "$generatedAt": "2026-12-15T08:00:19.860Z",
   "color-primitive": {
     "$extensions": {
       "com.figma.modes": [
@@ -6290,13 +6290,13 @@
         "surface": {
           "default": {
             "$type": "color",
-            "$value": "{color-primitive.neutral.light-alpha.0}",
+            "$value": "{color-primitive.neutral.default.0}",
             "$description": "default 상태의 상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)의 배경 색상에 적용됩니다.",
             "$extensions": {
               "com.figma.variableId": "VariableID:3287:125",
               "com.figma.modeValues": {
-                "light/rikaride": "{color-primitive.neutral.light-alpha.0}",
-                "dark/rikaride": "{color-primitive.neutral.light-alpha.0}",
+                "light/rikaride": "{color-primitive.neutral.default.0}",
+                "dark/rikaride": "{color-primitive.neutral.default.800}",
                 "light/govt-navy": "{color-primitive.neutral.default.50}",
                 "light/sky-blue": "{color-primitive.neutral.default.0}",
                 "light/coral-orange": "{color-primitive.neutral.default.0}",
@@ -6308,13 +6308,13 @@
           },
           "disabled": {
             "$type": "color",
-            "$value": "{color-primitive.neutral.light-alpha.0}",
+            "$value": "{color-primitive.neutral.default.0}",
             "$description": "disabled 상태의 상호작용 가능한 컴포넌트 (버튼, 입력 필드 등)의 배경 색상에 적용됩니다.",
             "$extensions": {
               "com.figma.variableId": "VariableID:3287:126",
               "com.figma.modeValues": {
-                "light/rikaride": "{color-primitive.neutral.light-alpha.0}",
-                "dark/rikaride": "{color-primitive.neutral.light-alpha.0}",
+                "light/rikaride": "{color-primitive.neutral.default.0}",
+                "dark/rikaride": "{color-primitive.neutral.default.800}",
                 "light/govt-navy": "{color-primitive.neutral.default.50}",
                 "light/sky-blue": "{color-primitive.neutral.default.0}",
                 "light/coral-orange": "{color-primitive.neutral.default.0}",

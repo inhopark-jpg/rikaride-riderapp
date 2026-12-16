@@ -65,11 +65,12 @@ const PRESSED =
   'data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
 /**
- * - 주요 액션을 보완하는 보조 버튼 컴포넌트
- * - Primary 버튼과 함께 사용하며 상대적으로 중요도가 낮은 액션에 사용. Primary 없이 Secondary 단독으로 사용 금지
- * - 중립적인 색상 사용
- * - Destructive / Non-destructive 두 가지 용도 지원
- * - 아이콘, 메인 텍스트, 서브 텍스트 포함 형태 및 더보기(말줄임) 형태 지원
+ * 주요 액션을 보완하는 보조 버튼입니다.
+ * - Primary 버튼과 함께, 상대적으로 중요도가 낮은 액션에 사용합니다. Primary 없이 Secondary 만 단독으로 사용하지 않습니다.
+ * - 중립적인 색상을 사용합니다.
+ * - content=destructive: 로그아웃, 회원 탈퇴, 예약 취소처럼 되돌릴 수 없는 파괴적인 액션에 사용합니다.
+ * - 아이콘, 메인 텍스트, 서브 텍스트를 넣은 형태와 더보기(말줄임) 형태를 지원합니다.
+ * - floating=true 이면 기본으로 liquid-glass UI 를 적용합니다. liquid-glass UI 를 지원하지 않는 환경에서는 liquid-glass=false 를 대체로 씁니다.
  *
  * `liquid-glass=true` 는 웹에서 만들지 않는다 — iOS 는 Liquid Glass 를 쓴다.
  *

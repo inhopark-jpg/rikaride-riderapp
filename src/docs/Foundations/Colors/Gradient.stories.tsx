@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { _GradientLayer } from '@/components/Foundations/_GradientLayer'
-import type { GradientLayerDirection, GradientLayerType } from '@/components/Foundations/_GradientLayer/types'
+import { _GradientLayer } from '@/components/Foundation/_GradientLayer'
+import type { GradientLayerDirection, GradientLayerType } from '@/components/Foundation/_GradientLayer/types'
 import { Backdrop } from '../Backdrop'
 import { DocPage } from '../DocPage'
 import { TOKENS } from '../docTokens'

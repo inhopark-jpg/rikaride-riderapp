@@ -14,6 +14,9 @@
 
 ---
 
+## 2026-12-15
+- storybook-rule.md#2 — `Components/Foundations` → `Components/Foundation`, 맨 위 `Foundations` 는 Design System Foundations 묶음의 토큰 문서라고 설명을 고침 — Foundation Figma 페이지 이름(단수)에 맞춤 (사용자 결정). 코드도 함께: `src/components/Foundations/` → `src/components/Foundation/`, 스토리 title·import, 루트 `CLAUDE.md`, `.claude/hooks/check-story-exists.mjs` 주석
+
 ## 2026-12-14
 - storybook-rule.md — 「Figma 를 읽는 법」 행의 폴더 경로를 `design-rule/` 로 고침 — 디자인 룰북 폴더 이름이 `design-system-rule/` → `design-rule/` 로 바뀜 (경로만 바뀌고 내용 변경 없음)
 

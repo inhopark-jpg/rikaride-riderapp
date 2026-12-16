@@ -50,7 +50,7 @@ Figma 디자인 시스템을 코드로 옮기는 프로젝트다. **상세 규�
 
 ## 컴포넌트 구조
 
-**1 컴포넌트 = 4 파일.** `src/components/{패밀리}/{ComponentName}/` 아래. 패밀리 폴더는 컴포넌트가 사는 Figma 페이지를 따른다 (`component-structure-rule.md` §4) — `Button/`, 여러 패밀리가 쓰는 것은 `Foundations/`:
+**1 컴포넌트 = 4 파일.** `src/components/{패밀리}/{ComponentName}/` 아래. 패밀리 폴더는 컴포넌트가 사는 Figma 페이지를 따른다 (`component-structure-rule.md` §4) — `Button/`, 여러 패밀리가 쓰는 것은 `Foundation/`:
 
 ```
 src/components/Button/BtnPrimary/

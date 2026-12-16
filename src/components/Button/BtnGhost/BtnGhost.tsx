@@ -84,11 +84,11 @@ const PRESSED_ON_SURFACE =
   'data-[state=pressed]:from-state-pressed-on-light data-[state=pressed]:to-state-pressed-on-light'
 
 /**
- * - 버튼 위계에서 가장 낮은 순위의 버튼 컴포넌트
- * - 기본적으로 배경 색상 없음
- * - overlay 속성으로 연한 배경 선택 가능 (none / default / light / brand)
- * - Destructive / Non-destructive 두 가지 용도 지원
- * - 아이콘, 메인 텍스트, 서브 텍스트 포함 형태 및 더보기(말줄임) 형태 지원
+ * 버튼 위계에서 가장 낮은 순위의 버튼입니다.
+ * - 기본적으로 배경 색상이 없습니다. overlay 속성으로 연한 배경을 고를 수 있습니다 (none / default / light / brand).
+ * - content=destructive: 로그아웃, 회원 탈퇴, 예약 취소처럼 되돌릴 수 없는 파괴적인 액션에 사용합니다.
+ * - 아이콘, 메인 텍스트, 서브 텍스트를 넣은 형태와 더보기(말줄임) 형태를 지원합니다.
+ * - floating=true 이면 기본으로 liquid-glass UI 를 적용합니다. liquid-glass UI 를 지원하지 않는 환경에서는 liquid-glass=false 를 대체로 씁니다.
  *
  * `liquid-glass=true` 는 웹에서 만들지 않는다 — iOS 는 Liquid Glass 를 쓴다.
  *

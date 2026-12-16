@@ -70,7 +70,7 @@ async function expectLayers(scope: HTMLElement) {
 }
 
 const meta = {
-  title: 'Components/Foundations/_GradientLayer',
+  title: 'Components/Foundation/_GradientLayer',
   // 빌딩블록 — 앱 개발자가 직접 쓰지 않으므로 사이드바·문서에서 뺀다. 스토리와 play 검사는 그대로 남는다 (태그를 지우면 다시 보인다)
   tags: ['!dev', '!autodocs'],
   component: _GradientLayer,

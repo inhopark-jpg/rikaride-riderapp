@@ -14,6 +14,13 @@
 
 ---
 
+## 2026-12-15
+- component-structure-rule.md#4 — 「페이지 번호 체계」(00/01/02~49/50~89/90)와 예시 패밀리 목록을 지우고 「Figma 페이지 묶음 — divider 로 나눈다」로 대체: 첫 divider 앞 = 흐름, 첫째~둘째 = Design System Foundations(토큰 문서·설정·Utility 주석 도구·Resources 로고·이미지), 둘째 뒤 = 컴포넌트(Foundation + 패밀리), 셋째 이후 divider 는 묶음을 바꾸지 않음, `isPageDivider` 로 판별 — 실제 파일은 번호 없이 divider 로 묶여 있어 규칙과 어긋났음 (사용자 결정)
+- component-structure-rule.md#4·#5·#7, section-layout-rule.md#0·#3·#6, page-flow-rule.md#6 — Foundation Figma 페이지 표기를 `Foundations` → `Foundation`(단수, 실제 페이지 이름)으로 통일. 복수 `Foundations` 는 가운데 묶음(Design System Foundations)만 가리킴 (사용자 결정)
+- section-layout-rule.md#0 — 체크리스트 1번에 divider 로 흐름/컴포넌트 페이지를 가리는 단서 추가. page-flow-rule.md#1 — 흐름 Figma 페이지는 첫 divider 앞에 둔다는 줄 추가
+- annotation-rule.md#1 — 주석 도구 컴포넌트의 원본이 `Utility` Figma 페이지에 있고 새로 만들 때도 거기 둔다는 문장 추가 — 주석 도구를 만드는 쪽이 이 문서만 읽어도 자리를 알도록 (사용자 결정)
+- 함께 고친 곳: `docs/README.md` component-structure 설명, `human-guide/FIGMA-GUIDEBOOK.md` 「Figma 페이지 묶음」 요약 추가 + Foundation 표기
+
 ## 2026-12-14
 - page-flow-rule.md#2 + annotation-rule.md#7 — 4차 블라인드 검증 반영: 오버레이 안 버튼이 보내는 화면은 오버레이를 연 화면을 출발로 보고 자리를 정함(근거 없던 공백). 도착 쪽 목록 규칙에 출발지 불특정 예외를 189행에도 명시(183·191행과 어긋난 표현).
 - design-system-rule/ → design-rule/ (폴더 이름 변경) — 룰북 본문은 그대로 두고 경로 참조만 고침: 루트 `CLAUDE.md`, `.claude/CLAUDE.md`, `docs/README.md`, `code-rule/storybook-rule.md`, `human-guide/` 두 문서(GUIDEBOOK 의 폴더 설명 문구도 "디자인 시스템 룰북" → "디자인 룰북" 으로 맞춤), `tokens/verify-rulebook.mjs`, `tokens/extract/language-naming.js`. 이전 기록에 적힌 `design-system-rule/` 은 당시 이름 그대로 둠 — `code-rule/` 과 짝을 이루는 이름으로 맞추려고 (사용자 결정)
