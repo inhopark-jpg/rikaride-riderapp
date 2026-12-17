@@ -1,6 +1,6 @@
 /* 자동 생성 파일입니다. 직접 수정하지 마세요 — tokens/build-theme.mjs 가 덮어씁니다. */
 /* 값을 바꾸려면 tokens/design-tokens.json 을 고치고 `npm run tokens:build` 를 실행하세요. */
-/* 생성: 2026-12-15T08:00:20.093Z */
+/* 생성: 2026-12-17T03:00:47.052Z */
 
 @theme static {
   /* blur */
@@ -554,6 +554,27 @@
   --shadow-mid-spread: 0px;
 
   /* spacing */
+  --spacing-global-size-12: 12px;
+  --spacing-global-size-14: 14px;
+  --spacing-global-size-16: 16px;
+  --spacing-global-size-2: 2px;
+  --spacing-global-size-20: 20px;
+  --spacing-global-size-24: 24px;
+  --spacing-global-size-240: 240px;
+  --spacing-global-size-28: 28px;
+  --spacing-global-size-32: 32px;
+  --spacing-global-size-36: 36px;
+  --spacing-global-size-4: 4px;
+  --spacing-global-size-40: 40px;
+  --spacing-global-size-44: 44px;
+  --spacing-global-size-48: 48px;
+  --spacing-global-size-56: 56px;
+  --spacing-global-size-6: 6px;
+  --spacing-global-size-64: 64px;
+  --spacing-global-size-72: 72px;
+  --spacing-global-size-8: 8px;
+  --spacing-global-size-80: 80px;
+  --spacing-global-size-84: 84px;
   --spacing-global-spacing-1: 1px;
   --spacing-global-spacing-10: 10px;
   --spacing-global-spacing-12: 12px;
@@ -579,6 +600,7 @@
   --spacing-global-spacing-72: 72px;
   --spacing-global-spacing-8: 8px;
   --spacing-global-spacing-80: 80px;
+  --spacing-global-spacing-84: 84px;
   --spacing-icon-body: 28px;
   --spacing-icon-display: 40px;
   --spacing-icon-headline: 40px;
@@ -589,30 +611,13 @@
   --spacing-icon-lh-standalone: 48px;
   --spacing-icon-magazine: 28px;
   --spacing-icon-standalone: 48px;
-  --spacing-size-12: 12px;
-  --spacing-size-14: 14px;
-  --spacing-size-16: 16px;
-  --spacing-size-2: 2px;
-  --spacing-size-20: 20px;
-  --spacing-size-24: 24px;
-  --spacing-size-240: 240px;
-  --spacing-size-28: 28px;
-  --spacing-size-32: 32px;
-  --spacing-size-36: 36px;
-  --spacing-size-4: 4px;
-  --spacing-size-40: 40px;
-  --spacing-size-44: 44px;
-  --spacing-size-48: 48px;
-  --spacing-size-56: 56px;
-  --spacing-size-6: 6px;
-  --spacing-size-64: 64px;
-  --spacing-size-72: 72px;
-  --spacing-size-8: 8px;
-  --spacing-size-80: 80px;
-  --spacing-surface-margin-base: 10px;
+  --spacing-surface-margin-base: 20px;
+  --spacing-surface-margin-high: 10px;
   --spacing-viewport-margin-bottom-base: 40px;
-  --spacing-viewport-margin-side-base: 20px;
+  --spacing-viewport-margin-left-base: 0px;
+  --spacing-viewport-margin-right-base: 0px;
   --spacing-viewport-margin-top-base: 56px;
+  --spacing-viewport-side-rail-base: 0px;
 
   /* text */
   --text-body-b1: 20px;
@@ -1075,7 +1080,7 @@
   --spacing-icon-lh-display: var(--leading-display-d9);
   --spacing-icon-lh-headline: var(--leading-headline-h9);
   --spacing-icon-lh-magazine: 0px;
-  --spacing-icon-lh-standalone: var(--spacing-size-12);
+  --spacing-icon-lh-standalone: var(--spacing-global-size-12);
   --spacing-icon-magazine: 0px;
   --spacing-icon-standalone: 12px;
 }

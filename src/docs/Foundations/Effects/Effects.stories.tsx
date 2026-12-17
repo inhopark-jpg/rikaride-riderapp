@@ -68,7 +68,7 @@ function Shadows({ mode }: { mode: string }) {
         <div key={level} className="flex flex-col gap-global-spacing-24">
           <div
             data-shadow={level}
-            className={`size-size-80 rounded-global-radius-16 bg-surface-neutral-default-base ${utility}`}
+            className={`size-global-size-80 rounded-global-radius-16 bg-surface-neutral-default-base ${utility}`}
           />
           <ValueTable path={['shadow', level]} mode={mode} />
         </div>
@@ -79,10 +79,10 @@ function Shadows({ mode }: { mode: string }) {
 
 /** progressive 예시가 놓이는 가장자리 — 흐림이 가장 센 쪽이 그 가장자리이고, 이름의 방향으로 사라진다. */
 const EDGE: Record<GradientLayerDirection, string> = {
-  down: 'absolute inset-x-0 top-0 h-size-80',
-  up: 'absolute inset-x-0 bottom-0 h-size-80',
-  left: 'absolute inset-y-0 right-0 w-size-80',
-  right: 'absolute inset-y-0 left-0 w-size-80',
+  down: 'absolute inset-x-0 top-0 h-global-size-80',
+  up: 'absolute inset-x-0 bottom-0 h-global-size-80',
+  left: 'absolute inset-y-0 right-0 w-global-size-80',
+  right: 'absolute inset-y-0 left-0 w-global-size-80',
 }
 
 function Blurs({ mode }: { mode: string }) {
@@ -92,7 +92,7 @@ function Blurs({ mode }: { mode: string }) {
       <div className="flex flex-wrap items-start gap-global-spacing-24">
         <figure className="flex flex-col gap-global-spacing-8">
           <Backdrop>
-            <div data-blur="uniform" className="absolute inset-y-0 right-0 w-size-80 backdrop-blur-uniform-mid" />
+            <div data-blur="uniform" className="absolute inset-y-0 right-0 w-global-size-80 backdrop-blur-uniform-mid" />
           </Backdrop>
           <figcaption className="text-style-body-medium-b6">uniform/mid</figcaption>
         </figure>

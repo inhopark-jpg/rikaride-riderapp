@@ -18,7 +18,7 @@ const content = {
  * Figma 기본 폭 500 에 해당하는 토큰이 없어서 토큰 두 개로 합성한다(240 × 2 + 20).
  * 폭은 컴포넌트가 정하지 않는다 — 쓰는 쪽이 정한다.
  */
-const STORY_WIDTH = { width: 'calc(var(--spacing-size-240) * 2 + var(--spacing-global-spacing-20))' }
+const STORY_WIDTH = { width: 'calc(var(--spacing-global-size-240) * 2 + var(--spacing-global-spacing-20))' }
 
 const meta = {
   title: 'Components/Button/BtnLayout',

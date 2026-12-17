@@ -1,6 +1,6 @@
 {
   "$description": "자동 생성. tokens/extract/to-dtcg.mjs 가 Figma 덤프에서 만듭니다. 직접 편집은 docs/code-rule/TOKENS.md 절차를 따르세요.",
-  "$generatedAt": "2026-12-15T08:00:19.860Z",
+  "$generatedAt": "2026-12-17T03:00:43.358Z",
   "color-primitive": {
     "$extensions": {
       "com.figma.modes": [
@@ -3649,6 +3649,13 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:27:337"
         }
+      },
+      "spacing-84": {
+        "$type": "dimension",
+        "$value": 84,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:4211:17103"
+        }
       }
     },
     "radius": {
@@ -3934,6 +3941,13 @@
           "com.figma.variableId": "VariableID:117:14"
         }
       },
+      "size-84": {
+        "$type": "dimension",
+        "$value": 84,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:4211:17102"
+        }
+      },
       "size-240": {
         "$type": "dimension",
         "$value": 240,
@@ -3946,9 +3960,12 @@
   "shape-semantic": {
     "$extensions": {
       "com.figma.modes": [
-        "iPhone 14"
+        "camera-top",
+        "camera-right",
+        "camera-left",
+        "camera-none"
       ],
-      "com.figma.defaultMode": "iPhone 14"
+      "com.figma.defaultMode": "camera-top"
     },
     "spacing": {
       "global": {
@@ -3956,196 +3973,401 @@
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-1}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:293:3055"
+            "com.figma.variableId": "VariableID:293:3055",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-1}",
+              "camera-right": "{shape-primitive.spacing.spacing-1}",
+              "camera-left": "{shape-primitive.spacing.spacing-1}",
+              "camera-none": "{shape-primitive.spacing.spacing-1}"
+            }
           }
         },
         "spacing-2": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-2}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:446"
+            "com.figma.variableId": "VariableID:27:446",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-2}",
+              "camera-right": "{shape-primitive.spacing.spacing-2}",
+              "camera-left": "{shape-primitive.spacing.spacing-2}",
+              "camera-none": "{shape-primitive.spacing.spacing-2}"
+            }
           }
         },
         "spacing-3": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-3}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:2853:20747"
+            "com.figma.variableId": "VariableID:2853:20747",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-3}",
+              "camera-right": "{shape-primitive.spacing.spacing-3}",
+              "camera-left": "{shape-primitive.spacing.spacing-3}",
+              "camera-none": "{shape-primitive.spacing.spacing-3}"
+            }
           }
         },
         "spacing-4": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-4}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:461"
+            "com.figma.variableId": "VariableID:27:461",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-4}",
+              "camera-right": "{shape-primitive.spacing.spacing-4}",
+              "camera-left": "{shape-primitive.spacing.spacing-4}",
+              "camera-none": "{shape-primitive.spacing.spacing-4}"
+            }
           }
         },
         "spacing-6": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-6}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:469"
+            "com.figma.variableId": "VariableID:27:469",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-6}",
+              "camera-right": "{shape-primitive.spacing.spacing-6}",
+              "camera-left": "{shape-primitive.spacing.spacing-6}",
+              "camera-none": "{shape-primitive.spacing.spacing-6}"
+            }
           }
         },
         "spacing-8": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-8}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:465"
+            "com.figma.variableId": "VariableID:27:465",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-8}",
+              "camera-right": "{shape-primitive.spacing.spacing-8}",
+              "camera-left": "{shape-primitive.spacing.spacing-8}",
+              "camera-none": "{shape-primitive.spacing.spacing-8}"
+            }
           }
         },
         "spacing-10": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-10}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:472"
+            "com.figma.variableId": "VariableID:27:472",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-10}",
+              "camera-right": "{shape-primitive.spacing.spacing-10}",
+              "camera-left": "{shape-primitive.spacing.spacing-10}",
+              "camera-none": "{shape-primitive.spacing.spacing-10}"
+            }
           }
         },
         "spacing-12": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-12}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:470"
+            "com.figma.variableId": "VariableID:27:470",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-12}",
+              "camera-right": "{shape-primitive.spacing.spacing-12}",
+              "camera-left": "{shape-primitive.spacing.spacing-12}",
+              "camera-none": "{shape-primitive.spacing.spacing-12}"
+            }
           }
         },
         "spacing-14": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-14}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:259:564"
+            "com.figma.variableId": "VariableID:259:564",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-14}",
+              "camera-right": "{shape-primitive.spacing.spacing-14}",
+              "camera-left": "{shape-primitive.spacing.spacing-14}",
+              "camera-none": "{shape-primitive.spacing.spacing-14}"
+            }
           }
         },
         "spacing-16": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-16}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:468"
+            "com.figma.variableId": "VariableID:27:468",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-16}",
+              "camera-right": "{shape-primitive.spacing.spacing-16}",
+              "camera-left": "{shape-primitive.spacing.spacing-16}",
+              "camera-none": "{shape-primitive.spacing.spacing-16}"
+            }
           }
         },
         "spacing-18": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-18}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:462"
+            "com.figma.variableId": "VariableID:27:462",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-18}",
+              "camera-right": "{shape-primitive.spacing.spacing-18}",
+              "camera-left": "{shape-primitive.spacing.spacing-18}",
+              "camera-none": "{shape-primitive.spacing.spacing-18}"
+            }
           }
         },
         "spacing-20": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-20}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:464"
+            "com.figma.variableId": "VariableID:27:464",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-20}",
+              "camera-right": "{shape-primitive.spacing.spacing-20}",
+              "camera-left": "{shape-primitive.spacing.spacing-20}",
+              "camera-none": "{shape-primitive.spacing.spacing-20}"
+            }
           }
         },
         "spacing-24": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-24}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:460"
+            "com.figma.variableId": "VariableID:27:460",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-24}",
+              "camera-right": "{shape-primitive.spacing.spacing-24}",
+              "camera-left": "{shape-primitive.spacing.spacing-24}",
+              "camera-none": "{shape-primitive.spacing.spacing-24}"
+            }
           }
         },
         "spacing-26": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-26}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:459"
+            "com.figma.variableId": "VariableID:27:459",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-26}",
+              "camera-right": "{shape-primitive.spacing.spacing-26}",
+              "camera-left": "{shape-primitive.spacing.spacing-26}",
+              "camera-none": "{shape-primitive.spacing.spacing-26}"
+            }
           }
         },
         "spacing-28": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-28}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:455"
+            "com.figma.variableId": "VariableID:27:455",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-28}",
+              "camera-right": "{shape-primitive.spacing.spacing-28}",
+              "camera-left": "{shape-primitive.spacing.spacing-28}",
+              "camera-none": "{shape-primitive.spacing.spacing-28}"
+            }
           }
         },
         "spacing-30": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-30}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:447"
+            "com.figma.variableId": "VariableID:27:447",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-30}",
+              "camera-right": "{shape-primitive.spacing.spacing-30}",
+              "camera-left": "{shape-primitive.spacing.spacing-30}",
+              "camera-none": "{shape-primitive.spacing.spacing-30}"
+            }
           }
         },
         "spacing-32": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-32}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:454"
+            "com.figma.variableId": "VariableID:27:454",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-32}",
+              "camera-right": "{shape-primitive.spacing.spacing-32}",
+              "camera-left": "{shape-primitive.spacing.spacing-32}",
+              "camera-none": "{shape-primitive.spacing.spacing-32}"
+            }
           }
         },
         "spacing-36": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-36}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:471"
+            "com.figma.variableId": "VariableID:27:471",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-36}",
+              "camera-right": "{shape-primitive.spacing.spacing-36}",
+              "camera-left": "{shape-primitive.spacing.spacing-36}",
+              "camera-none": "{shape-primitive.spacing.spacing-36}"
+            }
           }
         },
         "spacing-40": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-40}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:451"
+            "com.figma.variableId": "VariableID:27:451",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-40}",
+              "camera-right": "{shape-primitive.spacing.spacing-40}",
+              "camera-left": "{shape-primitive.spacing.spacing-40}",
+              "camera-none": "{shape-primitive.spacing.spacing-40}"
+            }
           }
         },
         "spacing-44": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-44}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:453"
+            "com.figma.variableId": "VariableID:27:453",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-44}",
+              "camera-right": "{shape-primitive.spacing.spacing-44}",
+              "camera-left": "{shape-primitive.spacing.spacing-44}",
+              "camera-none": "{shape-primitive.spacing.spacing-44}"
+            }
           }
         },
         "spacing-48": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-48}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:452"
+            "com.figma.variableId": "VariableID:27:452",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-48}",
+              "camera-right": "{shape-primitive.spacing.spacing-48}",
+              "camera-left": "{shape-primitive.spacing.spacing-48}",
+              "camera-none": "{shape-primitive.spacing.spacing-48}"
+            }
           }
         },
         "spacing-56": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-56}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:467"
+            "com.figma.variableId": "VariableID:27:467",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-56}",
+              "camera-right": "{shape-primitive.spacing.spacing-56}",
+              "camera-left": "{shape-primitive.spacing.spacing-56}",
+              "camera-none": "{shape-primitive.spacing.spacing-56}"
+            }
           }
         },
         "spacing-64": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-64}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:463"
+            "com.figma.variableId": "VariableID:27:463",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-64}",
+              "camera-right": "{shape-primitive.spacing.spacing-64}",
+              "camera-left": "{shape-primitive.spacing.spacing-64}",
+              "camera-none": "{shape-primitive.spacing.spacing-64}"
+            }
           }
         },
         "spacing-72": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-72}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:603:4532"
+            "com.figma.variableId": "VariableID:603:4532",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-72}",
+              "camera-right": "{shape-primitive.spacing.spacing-72}",
+              "camera-left": "{shape-primitive.spacing.spacing-72}",
+              "camera-none": "{shape-primitive.spacing.spacing-72}"
+            }
           }
         },
         "spacing-80": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-80}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:450"
+            "com.figma.variableId": "VariableID:27:450",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-80}",
+              "camera-right": "{shape-primitive.spacing.spacing-80}",
+              "camera-left": "{shape-primitive.spacing.spacing-80}",
+              "camera-none": "{shape-primitive.spacing.spacing-80}"
+            }
+          }
+        },
+        "spacing-84": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.spacing.spacing-84}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:4211:17104",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-84}",
+              "camera-right": "{shape-primitive.spacing.spacing-84}",
+              "camera-left": "{shape-primitive.spacing.spacing-84}",
+              "camera-none": "{shape-primitive.spacing.spacing-84}"
+            }
           }
         }
       },
       "surface-margin": {
-        "base": {
+        "high": {
           "$type": "dimension",
           "$value": "{shape-primitive.spacing.spacing-10}",
           "$description": "dialog, card 등 하위 요소를 감싸는 parent div 요소의 기본 패딩 값",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:496"
+            "com.figma.variableId": "VariableID:27:496",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-10}",
+              "camera-right": "{shape-primitive.spacing.spacing-10}",
+              "camera-left": "{shape-primitive.spacing.spacing-10}",
+              "camera-none": "{shape-primitive.spacing.spacing-10}"
+            }
+          }
+        },
+        "base": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.spacing.spacing-20}",
+          "$description": "화면 전체를 차지하는 면(페이지·바텀시트 등)의 좌우 끝에서부터 콘텐츠가 시작되기 전까지의 기본 패딩. 기기 안전 여백(viewport-margin) 안쪽에 더해지는 디자인 여백",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:27:474",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.spacing.spacing-20}",
+              "camera-right": "{shape-primitive.spacing.spacing-20}",
+              "camera-left": "{shape-primitive.spacing.spacing-20}",
+              "camera-none": "{shape-primitive.spacing.spacing-20}"
+            }
           }
         }
       },
       "viewport-margin": {
-        "side": {
+        "left": {
           "base": {
             "$type": "dimension",
-            "$value": "{shape-primitive.spacing.spacing-20}",
-            "$description": "화면(Viewport)의 좌우 끝에서부터 콘텐츠 영역이 시작되기 전까지의 &#39;안전 여백(Safe Zone)&#39;을 정의하는 기본 패딩 값",
+            "$value": 0,
+            "$description": "화면(Viewport) 왼쪽 끝에서부터 콘텐츠 또는 고정 UI가 시작되기 전까지의 좌측 안전 여백. 카메라 등 하드웨어 요소가 왼쪽에 있는 기기 자세에서만 값이 있고, 그 외에는 0",
             "$extensions": {
-              "com.figma.variableId": "VariableID:27:474"
+              "com.figma.variableId": "VariableID:4217:1543",
+              "com.figma.modeValues": {
+                "camera-top": 0,
+                "camera-right": 0,
+                "camera-left": "{shape-semantic.size.viewport-side-rail.base}",
+                "camera-none": 0
+              }
+            }
+          }
+        },
+        "right": {
+          "base": {
+            "$type": "dimension",
+            "$value": 0,
+            "$description": "화면(Viewport) 오른쪽 끝에서부터 콘텐츠 또는 고정 UI가 시작되기 전까지의 우측 안전 여백. 카메라 등 하드웨어 요소가 오른쪽에 있는 기기 자세에서만 값이 있고, 그 외에는 0",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:4217:1544",
+              "com.figma.modeValues": {
+                "camera-top": 0,
+                "camera-right": "{shape-semantic.size.viewport-side-rail.base}",
+                "camera-left": 0,
+                "camera-none": 0
+              }
             }
           }
         },
@@ -4153,9 +4375,15 @@
           "base": {
             "$type": "dimension",
             "$value": "{shape-primitive.spacing.spacing-40}",
-            "$description": "화면 최하단에서부터 콘텐츠 또는 고정 UI가 시작되기 전까지의 &#39;하단 안전 여백&#39;을 정의하는 기본 패딩 값",
+            "$description": "화면 최하단에서부터 콘텐츠 또는 고정 UI가 시작되기 전까지의 하단 안전 여백을 정의하는 기본 패딩 값",
             "$extensions": {
-              "com.figma.variableId": "VariableID:27:494"
+              "com.figma.variableId": "VariableID:27:494",
+              "com.figma.modeValues": {
+                "camera-top": "{shape-primitive.spacing.spacing-40}",
+                "camera-right": "{shape-primitive.spacing.spacing-40}",
+                "camera-left": "{shape-primitive.spacing.spacing-40}",
+                "camera-none": "{shape-primitive.spacing.spacing-40}"
+              }
             }
           }
         },
@@ -4163,9 +4391,15 @@
           "base": {
             "$type": "dimension",
             "$value": "{shape-primitive.spacing.spacing-56}",
-            "$description": "화면 최상단에서부터 콘텐츠 또는 고정 UI가 시작되기 전까지의 &#39;상단 안전 여백&#39;을 정의하는 기본 패딩 값",
+            "$description": "화면 최상단에서부터 콘텐츠 또는 고정 UI가 시작되기 전까지의 상단 안전 여백을 정의하는 기본 패딩 값",
             "$extensions": {
-              "com.figma.variableId": "VariableID:27:495"
+              "com.figma.variableId": "VariableID:27:495",
+              "com.figma.modeValues": {
+                "camera-top": "{shape-primitive.spacing.spacing-56}",
+                "camera-right": "{shape-primitive.spacing.spacing-26}",
+                "camera-left": "{shape-primitive.spacing.spacing-26}",
+                "camera-none": "{shape-primitive.spacing.spacing-26}"
+              }
             }
           }
         }
@@ -4177,119 +4411,221 @@
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-1}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:1159:2478"
+            "com.figma.variableId": "VariableID:1159:2478",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-1}",
+              "camera-right": "{shape-primitive.radius.radius-1}",
+              "camera-left": "{shape-primitive.radius.radius-1}",
+              "camera-none": "{shape-primitive.radius.radius-1}"
+            }
           }
         },
         "radius-2": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-2}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:457"
+            "com.figma.variableId": "VariableID:27:457",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-2}",
+              "camera-right": "{shape-primitive.radius.radius-2}",
+              "camera-left": "{shape-primitive.radius.radius-2}",
+              "camera-none": "{shape-primitive.radius.radius-2}"
+            }
           }
         },
         "radius-4": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-4}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:448"
+            "com.figma.variableId": "VariableID:27:448",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-4}",
+              "camera-right": "{shape-primitive.radius.radius-4}",
+              "camera-left": "{shape-primitive.radius.radius-4}",
+              "camera-none": "{shape-primitive.radius.radius-4}"
+            }
           }
         },
         "radius-6": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-6}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:445"
+            "com.figma.variableId": "VariableID:27:445",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-6}",
+              "camera-right": "{shape-primitive.radius.radius-6}",
+              "camera-left": "{shape-primitive.radius.radius-6}",
+              "camera-none": "{shape-primitive.radius.radius-6}"
+            }
           }
         },
         "radius-8": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-8}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:444"
+            "com.figma.variableId": "VariableID:27:444",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-8}",
+              "camera-right": "{shape-primitive.radius.radius-8}",
+              "camera-left": "{shape-primitive.radius.radius-8}",
+              "camera-none": "{shape-primitive.radius.radius-8}"
+            }
           }
         },
         "radius-10": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-10}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:441"
+            "com.figma.variableId": "VariableID:27:441",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-10}",
+              "camera-right": "{shape-primitive.radius.radius-10}",
+              "camera-left": "{shape-primitive.radius.radius-10}",
+              "camera-none": "{shape-primitive.radius.radius-10}"
+            }
           }
         },
         "radius-12": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-12}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:449"
+            "com.figma.variableId": "VariableID:27:449",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-12}",
+              "camera-right": "{shape-primitive.radius.radius-12}",
+              "camera-left": "{shape-primitive.radius.radius-12}",
+              "camera-none": "{shape-primitive.radius.radius-12}"
+            }
           }
         },
         "radius-16": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-16}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:443"
+            "com.figma.variableId": "VariableID:27:443",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-16}",
+              "camera-right": "{shape-primitive.radius.radius-16}",
+              "camera-left": "{shape-primitive.radius.radius-16}",
+              "camera-none": "{shape-primitive.radius.radius-16}"
+            }
           }
         },
         "radius-18": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-18}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:442"
+            "com.figma.variableId": "VariableID:27:442",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-18}",
+              "camera-right": "{shape-primitive.radius.radius-18}",
+              "camera-left": "{shape-primitive.radius.radius-18}",
+              "camera-none": "{shape-primitive.radius.radius-18}"
+            }
           }
         },
         "radius-20": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-20}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:440"
+            "com.figma.variableId": "VariableID:27:440",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-20}",
+              "camera-right": "{shape-primitive.radius.radius-20}",
+              "camera-left": "{shape-primitive.radius.radius-20}",
+              "camera-none": "{shape-primitive.radius.radius-20}"
+            }
           }
         },
         "radius-22": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-22}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:439"
+            "com.figma.variableId": "VariableID:27:439",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-22}",
+              "camera-right": "{shape-primitive.radius.radius-22}",
+              "camera-left": "{shape-primitive.radius.radius-22}",
+              "camera-none": "{shape-primitive.radius.radius-22}"
+            }
           }
         },
         "radius-24": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-24}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:438"
+            "com.figma.variableId": "VariableID:27:438",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-24}",
+              "camera-right": "{shape-primitive.radius.radius-24}",
+              "camera-left": "{shape-primitive.radius.radius-24}",
+              "camera-none": "{shape-primitive.radius.radius-24}"
+            }
           }
         },
         "radius-28": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-28}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:437"
+            "com.figma.variableId": "VariableID:27:437",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-28}",
+              "camera-right": "{shape-primitive.radius.radius-28}",
+              "camera-left": "{shape-primitive.radius.radius-28}",
+              "camera-none": "{shape-primitive.radius.radius-28}"
+            }
           }
         },
         "radius-32": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-32}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:466"
+            "com.figma.variableId": "VariableID:27:466",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-32}",
+              "camera-right": "{shape-primitive.radius.radius-32}",
+              "camera-left": "{shape-primitive.radius.radius-32}",
+              "camera-none": "{shape-primitive.radius.radius-32}"
+            }
           }
         },
         "radius-34": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-34}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:501"
+            "com.figma.variableId": "VariableID:27:501",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-34}",
+              "camera-right": "{shape-primitive.radius.radius-34}",
+              "camera-left": "{shape-primitive.radius.radius-34}",
+              "camera-none": "{shape-primitive.radius.radius-34}"
+            }
           }
         },
         "radius-36": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-36}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:456"
+            "com.figma.variableId": "VariableID:27:456",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-36}",
+              "camera-right": "{shape-primitive.radius.radius-36}",
+              "camera-left": "{shape-primitive.radius.radius-36}",
+              "camera-none": "{shape-primitive.radius.radius-36}"
+            }
           }
         },
         "radius-full": {
           "$type": "dimension",
           "$value": "{shape-primitive.radius.radius-full}",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:458"
+            "com.figma.variableId": "VariableID:27:458",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-full}",
+              "camera-right": "{shape-primitive.radius.radius-full}",
+              "camera-left": "{shape-primitive.radius.radius-full}",
+              "camera-none": "{shape-primitive.radius.radius-full}"
+            }
           }
         }
       },
@@ -4299,7 +4635,13 @@
           "$value": "{shape-primitive.radius.radius-24}",
           "$description": "parent div 내 하위 요소의 기본 radius 값. ",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:499"
+            "com.figma.variableId": "VariableID:27:499",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-24}",
+              "camera-right": "{shape-primitive.radius.radius-24}",
+              "camera-left": "{shape-primitive.radius.radius-24}",
+              "camera-none": "{shape-primitive.radius.radius-24}"
+            }
           }
         },
         "base": {
@@ -4307,150 +4649,307 @@
           "$value": "{shape-primitive.radius.radius-34}",
           "$description": "dialog, card 등 하위 요소를 감싸는 parent div 요소의 기본 radius 값",
           "$extensions": {
-            "com.figma.variableId": "VariableID:27:500"
+            "com.figma.variableId": "VariableID:27:500",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.radius.radius-34}",
+              "camera-right": "{shape-primitive.radius.radius-34}",
+              "camera-left": "{shape-primitive.radius.radius-34}",
+              "camera-none": "{shape-primitive.radius.radius-34}"
+            }
           }
         }
       }
     },
     "size": {
-      "size-2": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-2}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:259:3175"
+      "global": {
+        "size-2": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-2}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:259:3175",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-2}",
+              "camera-right": "{shape-primitive.size.size-2}",
+              "camera-left": "{shape-primitive.size.size-2}",
+              "camera-none": "{shape-primitive.size.size-2}"
+            }
+          }
+        },
+        "size-4": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-4}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:259:3174",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-4}",
+              "camera-right": "{shape-primitive.size.size-4}",
+              "camera-left": "{shape-primitive.size.size-4}",
+              "camera-none": "{shape-primitive.size.size-4}"
+            }
+          }
+        },
+        "size-6": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-6}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:2882:21715",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-6}",
+              "camera-right": "{shape-primitive.size.size-6}",
+              "camera-left": "{shape-primitive.size.size-6}",
+              "camera-none": "{shape-primitive.size.size-6}"
+            }
+          }
+        },
+        "size-8": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-8}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:147",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-8}",
+              "camera-right": "{shape-primitive.size.size-8}",
+              "camera-left": "{shape-primitive.size.size-8}",
+              "camera-none": "{shape-primitive.size.size-8}"
+            }
+          }
+        },
+        "size-12": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-12}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:118:791",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-12}",
+              "camera-right": "{shape-primitive.size.size-12}",
+              "camera-left": "{shape-primitive.size.size-12}",
+              "camera-none": "{shape-primitive.size.size-12}"
+            }
+          }
+        },
+        "size-14": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-14}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:193:1180",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-14}",
+              "camera-right": "{shape-primitive.size.size-14}",
+              "camera-left": "{shape-primitive.size.size-14}",
+              "camera-none": "{shape-primitive.size.size-14}"
+            }
+          }
+        },
+        "size-16": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-16}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:126",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-16}",
+              "camera-right": "{shape-primitive.size.size-16}",
+              "camera-left": "{shape-primitive.size.size-16}",
+              "camera-none": "{shape-primitive.size.size-16}"
+            }
+          }
+        },
+        "size-20": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-20}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:124",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-20}",
+              "camera-right": "{shape-primitive.size.size-20}",
+              "camera-left": "{shape-primitive.size.size-20}",
+              "camera-none": "{shape-primitive.size.size-20}"
+            }
+          }
+        },
+        "size-24": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-24}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:154",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-24}",
+              "camera-right": "{shape-primitive.size.size-24}",
+              "camera-left": "{shape-primitive.size.size-24}",
+              "camera-none": "{shape-primitive.size.size-24}"
+            }
+          }
+        },
+        "size-28": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-28}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:123",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-28}",
+              "camera-right": "{shape-primitive.size.size-28}",
+              "camera-left": "{shape-primitive.size.size-28}",
+              "camera-none": "{shape-primitive.size.size-28}"
+            }
+          }
+        },
+        "size-32": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-32}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:122",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-32}",
+              "camera-right": "{shape-primitive.size.size-32}",
+              "camera-left": "{shape-primitive.size.size-32}",
+              "camera-none": "{shape-primitive.size.size-32}"
+            }
+          }
+        },
+        "size-36": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-36}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:131",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-36}",
+              "camera-right": "{shape-primitive.size.size-36}",
+              "camera-left": "{shape-primitive.size.size-36}",
+              "camera-none": "{shape-primitive.size.size-36}"
+            }
+          }
+        },
+        "size-40": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-40}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:139",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-40}",
+              "camera-right": "{shape-primitive.size.size-40}",
+              "camera-left": "{shape-primitive.size.size-40}",
+              "camera-none": "{shape-primitive.size.size-40}"
+            }
+          }
+        },
+        "size-44": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-44}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:1161:575",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-44}",
+              "camera-right": "{shape-primitive.size.size-44}",
+              "camera-left": "{shape-primitive.size.size-44}",
+              "camera-none": "{shape-primitive.size.size-44}"
+            }
+          }
+        },
+        "size-48": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-48}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:119",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-48}",
+              "camera-right": "{shape-primitive.size.size-48}",
+              "camera-left": "{shape-primitive.size.size-48}",
+              "camera-none": "{shape-primitive.size.size-48}"
+            }
+          }
+        },
+        "size-56": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-56}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:118",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-56}",
+              "camera-right": "{shape-primitive.size.size-56}",
+              "camera-left": "{shape-primitive.size.size-56}",
+              "camera-none": "{shape-primitive.size.size-56}"
+            }
+          }
+        },
+        "size-64": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-64}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:120",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-64}",
+              "camera-right": "{shape-primitive.size.size-64}",
+              "camera-left": "{shape-primitive.size.size-64}",
+              "camera-none": "{shape-primitive.size.size-64}"
+            }
+          }
+        },
+        "size-72": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-72}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:116",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-72}",
+              "camera-right": "{shape-primitive.size.size-72}",
+              "camera-left": "{shape-primitive.size.size-72}",
+              "camera-none": "{shape-primitive.size.size-72}"
+            }
+          }
+        },
+        "size-80": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-80}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:117:150",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-80}",
+              "camera-right": "{shape-primitive.size.size-80}",
+              "camera-left": "{shape-primitive.size.size-80}",
+              "camera-none": "{shape-primitive.size.size-80}"
+            }
+          }
+        },
+        "size-84": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-84}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:4211:17105",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-84}",
+              "camera-right": "{shape-primitive.size.size-84}",
+              "camera-left": "{shape-primitive.size.size-84}",
+              "camera-none": "{shape-primitive.size.size-84}"
+            }
+          }
+        },
+        "size-240": {
+          "$type": "dimension",
+          "$value": "{shape-primitive.size.size-240}",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:3728:3",
+            "com.figma.modeValues": {
+              "camera-top": "{shape-primitive.size.size-240}",
+              "camera-right": "{shape-primitive.size.size-240}",
+              "camera-left": "{shape-primitive.size.size-240}",
+              "camera-none": "{shape-primitive.size.size-240}"
+            }
+          }
         }
       },
-      "size-4": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-4}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:259:3174"
-        }
-      },
-      "size-6": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-6}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:2882:21715"
-        }
-      },
-      "size-8": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-8}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:147"
-        }
-      },
-      "size-12": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-12}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:118:791"
-        }
-      },
-      "size-14": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-14}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:193:1180"
-        }
-      },
-      "size-16": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-16}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:126"
-        }
-      },
-      "size-20": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-20}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:124"
-        }
-      },
-      "size-24": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-24}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:154"
-        }
-      },
-      "size-28": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-28}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:123"
-        }
-      },
-      "size-32": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-32}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:122"
-        }
-      },
-      "size-36": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-36}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:131"
-        }
-      },
-      "size-40": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-40}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:139"
-        }
-      },
-      "size-44": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-44}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:1161:575"
-        }
-      },
-      "size-48": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-48}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:119"
-        }
-      },
-      "size-56": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-56}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:118"
-        }
-      },
-      "size-64": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-64}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:120"
-        }
-      },
-      "size-72": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-72}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:116"
-        }
-      },
-      "size-80": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-80}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:117:150"
-        }
-      },
-      "size-240": {
-        "$type": "dimension",
-        "$value": "{shape-primitive.size.size-240}",
-        "$extensions": {
-          "com.figma.variableId": "VariableID:3728:3"
+      "viewport-side-rail": {
+        "base": {
+          "$type": "dimension",
+          "$value": 0,
+          "$description": "카메라 쪽 가장자리를 따라 놓이는 세로 레일의 폭. 카메라 영역을 포함",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:4217:1542",
+            "com.figma.modeValues": {
+              "camera-top": 0,
+              "camera-right": "{shape-primitive.size.size-84}",
+              "camera-left": "{shape-primitive.size.size-84}",
+              "camera-none": 0
+            }
+          }
         }
       }
     }
@@ -5608,7 +6107,7 @@
             "size-6": "{shape-primitive.size.size-24}",
             "size-7": "{shape-primitive.size.size-20}",
             "size-8": "{shape-primitive.size.size-16}",
-            "size-9": "{shape-semantic.size.size-12}"
+            "size-9": "{shape-semantic.size.global.size-12}"
           }
         }
       },

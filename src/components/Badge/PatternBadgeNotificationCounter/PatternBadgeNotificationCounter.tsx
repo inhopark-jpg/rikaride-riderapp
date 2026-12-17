@@ -54,7 +54,7 @@ export function PatternBadgeNotificationCounter({
   ...rest
 }: PatternBadgeNotificationCounterProps) {
   return (
-    <span {...rest} className={cx('pointer-events-none inline-flex h-size-48 w-size-48', className)}>
+    <span {...rest} className={cx('pointer-events-none inline-flex h-global-size-48 w-global-size-48', className)}>
       {/*
         위치 기준(`relative`)은 루트가 아니라 이 층이 맡는다. 루트에 `relative` 가 있으면 쓰는 쪽이 붙인 `absolute` 가 진다
         (Tailwind 는 같은 요소에 둘이 있을 때 `relative` 를 뒤에 내보낸다) — 그러면 배지 틀이 버튼 옆으로 밀린다.

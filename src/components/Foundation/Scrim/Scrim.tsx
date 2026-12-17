@@ -31,7 +31,7 @@ export function Scrim({ loading = false, className, ...rest }: ScrimProps) {
         className,
       )}
     >
-      {loading && <_LoadingDotsLottie className="w-size-48 text-inner-neutral-fixed-pale-base" />}
+      {loading && <_LoadingDotsLottie className="w-global-size-48 text-inner-neutral-fixed-pale-base" />}
     </div>
   )
 }

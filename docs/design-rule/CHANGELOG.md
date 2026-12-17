@@ -14,6 +14,13 @@
 
 ---
 
+## 2026-12-17
+- shape-token-rule.md#0·#1·#4 — 특별 토큰 표·치트시트를 Figma 변경에 맞춤: `surface-margin/base`→`surface-margin/high`(떠 있는 컨테이너 패딩), `viewport-margin/side/base`→`surface-margin/base`(화면 전체 면의 디자인 여백), `viewport-margin/left·right/base`·`size/viewport-side-rail/base` 추가. viewport-margin = 기기가 정하는 여백, surface-margin = 디자인이 정하는 여백으로 구분. 체크리스트에 모드 지정 항목 추가 — 폴더블·옆 카메라 기기 지원 (사용자 결정)
+- shape-token-rule.md#6 신설 — `shape-semantic` 기기 자세 모드(`camera-top`·`camera-right`·`camera-left`·`camera-none`, 기기 이름이 아니라 카메라 위치로 나눔), 화면 틀 서브트리에 지정, "면은 화면 끝까지·내용은 기기 안전 여백 안쪽" 원칙 — 같은 화면이 기기 자세마다 여백을 자동으로 따르게 하기 위함 (사용자 결정)
+- human-guide/FIGMA-GUIDEBOOK.md#6 — 위 변경을 요약에 반영
+
+---
+
 ## 2026-12-15
 - component-structure-rule.md#4 — 「페이지 번호 체계」(00/01/02~49/50~89/90)와 예시 패밀리 목록을 지우고 「Figma 페이지 묶음 — divider 로 나눈다」로 대체: 첫 divider 앞 = 흐름, 첫째~둘째 = Design System Foundations(토큰 문서·설정·Utility 주석 도구·Resources 로고·이미지), 둘째 뒤 = 컴포넌트(Foundation + 패밀리), 셋째 이후 divider 는 묶음을 바꾸지 않음, `isPageDivider` 로 판별 — 실제 파일은 번호 없이 divider 로 묶여 있어 규칙과 어긋났음 (사용자 결정)
 - component-structure-rule.md#4·#5·#7, section-layout-rule.md#0·#3·#6, page-flow-rule.md#6 — Foundation Figma 페이지 표기를 `Foundations` → `Foundation`(단수, 실제 페이지 이름)으로 통일. 복수 `Foundations` 는 가운데 묶음(Design System Foundations)만 가리킴 (사용자 결정)

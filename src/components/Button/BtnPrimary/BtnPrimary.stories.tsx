@@ -42,7 +42,7 @@ const meta = {
     showMainText: true,
     showSubText: true,
     showTrailingIcon: true,
-    className: 'w-size-240',
+    className: 'w-global-size-240',
   },
   argTypes: {
     content: { control: 'inline-radio', options: CONTENTS },

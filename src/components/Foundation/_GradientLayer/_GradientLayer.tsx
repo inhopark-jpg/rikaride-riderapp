@@ -55,7 +55,7 @@ function blurLayer(radius: string, fadeTo: string): CSSProperties {
  * 위치 지정 없이 이 요소의 크기를 그대로 채운다 — 크기·위치는 쓰는 쪽이 `className` 으로 준다.
  *
  * ```tsx
- * <_GradientLayer direction="down" backgroundBlur className="absolute inset-x-0 top-0 h-size-48" />
+ * <_GradientLayer direction="down" backgroundBlur className="absolute inset-x-0 top-0 h-global-size-48" />
  * ```
  */
 export function _GradientLayer({

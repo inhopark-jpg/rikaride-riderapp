@@ -420,13 +420,16 @@ shape-semantic   ← 의미 있는 이름으로 재포장. shape-primitive를 �
 
 | 패턴 | 의미 |
 |---|---|
-| `spacing/surface-margin/base` | 다이얼로그·카드 등 부모 컨테이너의 기본 패딩 |
-| `spacing/viewport-margin/side/base` | 화면 좌우 끝 ~ 콘텐츠 사이 안전 여백 |
-| `spacing/viewport-margin/top·bottom/base` | 화면 상단/하단 ~ 콘텐츠 사이 안전 여백 |
+| `spacing/viewport-margin/{top·bottom·left·right}/base` | 화면 끝 ~ 콘텐츠 사이 기기 안전 여백 (카메라·상태 바·홈 인디케이터). 기기 자세 모드마다 다름 |
+| `spacing/surface-margin/base` | 페이지·바텀시트 등 화면 전체 면의 좌우 기본 패딩 (기기 여백 안쪽에 더함) |
+| `spacing/surface-margin/high` | 다이얼로그·카드 등 떠 있는 부모 컨테이너의 기본 패딩 |
+| `size/viewport-side-rail/base` | 카메라 쪽 세로 레일 폭. 레일 없는 모드에서는 0 |
 | `radius/surface-radius/base` | 부모 컨테이너의 기본 모서리 |
 | `radius/surface-radius/low` | 부모 컨테이너 내부 하위 요소의 모서리 |
 
 새 다이얼로그/카드/바텀시트처럼 "컨테이너 안에 컨테이너"가 있는 구조를 만들 땐 숫자 스텝을 바로 고르지 말고 이 의미 기반 토큰부터 확인한다.
+
+`shape-semantic` 모드(`camera-top`·`camera-right`·`camera-left`·`camera-none`)는 카메라가 있는 가장자리를 뜻한다. 화면 전체를 차지하는 틀에 지정하면 안의 요소가 따라온다. 지도·시트 배경 같은 면은 화면 끝까지, 그 안의 글자·버튼만 기기 여백만큼 띄운다.
 
 용도가 명시 안 된 나머지는 그냥 숫자 눈금 — 필요한 크기에 가장 가까운 스텝을 쓴다. `radius-full`은 완전한 pill/원형 전용.
 

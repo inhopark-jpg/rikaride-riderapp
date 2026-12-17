@@ -8,6 +8,6 @@ import type { HTMLAttributes } from 'react'
  * 점 색은 항상 부모 글자색(`currentColor`)을 따르므로 부모에 글자색 토큰을 주면 된다.
  *
  * 가로세로 비율은 Lottie 원본으로 고정이고, 크기는 쓰는 쪽이 `className` 으로 너비나 높이 토큰 하나를 준다
- * (Figma 인스턴스와 같다 — 버튼은 높이 `size/size-16`, `scrim` 은 너비 `size/size-48`). 위치도 `className` 으로 부모가 정한다.
+ * (Figma 인스턴스와 같다 — 버튼은 높이 `size/global/size-16`, `scrim` 은 너비 `size/global/size-48`). 위치도 `className` 으로 부모가 정한다.
  */
 export type LoadingDotsLottieProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'>

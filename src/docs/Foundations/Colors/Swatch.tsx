@@ -22,7 +22,7 @@ const CHIP = 'absolute inset-global-spacing-8 rounded-global-radius-4'
 export function Swatch({ color, opacity }: { color?: string; opacity?: string }) {
   return (
     <span
-      className="relative block h-size-48 w-size-80 overflow-hidden rounded-global-radius-8 border border-solid border-stroke-neutral-default-low"
+      className="relative block h-global-size-48 w-global-size-80 overflow-hidden rounded-global-radius-8 border border-solid border-stroke-neutral-default-low"
       style={CHECKER}
     >
       {opacity ? (

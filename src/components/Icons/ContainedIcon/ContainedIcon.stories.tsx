@@ -105,7 +105,7 @@ export const AllModes: Story = {
 
 /**
  * 좁은 글리프(chevron)·국기·정사각형 글리프를 넣어도 컨테이너는 `size-48` 정사각형이다
- * (Figma: 너비 `size/size-48` 고정, 높이는 고정 비율로 너비를 따름).
+ * (Figma: 너비 `size/global/size-48` 고정, 높이는 고정 비율로 너비를 따름).
  */
 export const IconShapes: Story = {
   render: (args) => (
@@ -118,7 +118,7 @@ export const IconShapes: Story = {
   play: async ({ canvasElement }) => {
     const items = canvasElement.querySelectorAll<HTMLElement>('[data-shape]')
     await expect(items.length).toBe(3)
-    const size = parseFloat(getComputedStyle(items[0]).getPropertyValue('--spacing-size-48'))
+    const size = parseFloat(getComputedStyle(items[0]).getPropertyValue('--spacing-global-size-48'))
     for (const item of items) {
       const box = item.getBoundingClientRect()
       await expect(box.width).toBeCloseTo(size, 1)

@@ -76,7 +76,7 @@ export function Switch({
       disabled={disabled}
       onClick={handleClick}
       className={cx(
-        'inline-flex h-size-28 w-size-56 shrink-0 items-center rounded-global-radius-full p-global-spacing-2',
+        'inline-flex h-global-size-28 w-global-size-56 shrink-0 items-center rounded-global-radius-full p-global-spacing-2',
         'bg-linear-to-r from-transparent to-transparent transition-pressed',
         isOn ? 'justify-end' : 'justify-start',
         isOn ? (disabled ? TRACK.onDisabled : TRACK.on) : disabled ? TRACK.offDisabled : TRACK.off,
@@ -91,7 +91,7 @@ export function Switch({
         transition={spring('short')}
         data-slot="knob"
         className={cx(
-          'size-size-24 shrink-0 rounded-global-radius-full shadow-low',
+          'size-global-size-24 shrink-0 rounded-global-radius-full shadow-low',
           disabled ? 'bg-surface-neutral-fixed-pale-highest' : 'bg-surface-neutral-fixed-pale-base',
         )}
       />

@@ -10,10 +10,10 @@ const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(
  * 아이콘 모드는 짝지어진 텍스트 스텝 번호와 같다 (icon-frame-rule.md §5): b2 → size-2, b3 → size-3.
  */
 const SIZE: Record<SkeletonBtnSize, { root: string; mainText: string; iconScale: 'size-2' | 'size-3' }> = {
-  xs: { root: 'h-size-36 min-w-size-36 px-global-spacing-8', mainText: 'text-style-body-medium-b3', iconScale: 'size-3' },
-  sm: { root: 'h-size-40 min-w-size-40 px-global-spacing-10', mainText: 'text-style-body-medium-b3', iconScale: 'size-3' },
-  md: { root: 'h-size-48 min-w-size-48 px-global-spacing-12', mainText: 'text-style-body-medium-b2', iconScale: 'size-2' },
-  lg: { root: 'h-size-56 min-w-size-56 px-global-spacing-16', mainText: 'text-style-body-medium-b2', iconScale: 'size-2' },
+  xs: { root: 'h-global-size-36 min-w-global-size-36 px-global-spacing-8', mainText: 'text-style-body-medium-b3', iconScale: 'size-3' },
+  sm: { root: 'h-global-size-40 min-w-global-size-40 px-global-spacing-10', mainText: 'text-style-body-medium-b3', iconScale: 'size-3' },
+  md: { root: 'h-global-size-48 min-w-global-size-48 px-global-spacing-12', mainText: 'text-style-body-medium-b2', iconScale: 'size-2' },
+  lg: { root: 'h-global-size-56 min-w-global-size-56 px-global-spacing-16', mainText: 'text-style-body-medium-b2', iconScale: 'size-2' },
 }
 
 /** 메인·보조 텍스트 묶음의 gap 과 좌우 padding. 레이아웃·사이즈마다 Figma 값이 다르다. */
@@ -126,7 +126,7 @@ export function _SkeletonBtn({
         )}
       </span>
       {loading && (
-        <_LoadingDotsLottie className="absolute top-1/2 left-1/2 h-size-16 -translate-x-1/2 -translate-y-1/2" />
+        <_LoadingDotsLottie className="absolute top-1/2 left-1/2 h-global-size-16 -translate-x-1/2 -translate-y-1/2" />
       )}
     </button>
   )

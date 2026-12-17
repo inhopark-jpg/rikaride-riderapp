@@ -10,7 +10,7 @@ const LIGHT = `${TILE} bg-surface-neutral-default-lowest text-inner-neutral-defa
  */
 export function Backdrop({ children }: { children?: ReactNode }) {
   return (
-    <div className="relative size-size-240 overflow-hidden rounded-global-radius-8">
+    <div className="relative size-global-size-240 overflow-hidden rounded-global-radius-8">
       <div className="grid size-full grid-cols-4">
         {Array.from({ length: 16 }, (_, i) => (
           <span key={i} className={(i + Math.floor(i / 4)) % 2 ? DARK : LIGHT}>

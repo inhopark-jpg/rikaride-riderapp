@@ -73,12 +73,12 @@ function Preview({ curve, preset, on }: { curve: Curve; preset: MotionPreset; on
   return (
     <span
       data-on={on}
-      className={`flex w-size-240 rounded-global-radius-full bg-surface-neutral-default-lower ${on ? 'justify-end' : 'justify-start'}`}
+      className={`flex w-global-size-240 rounded-global-radius-full bg-surface-neutral-default-lower ${on ? 'justify-end' : 'justify-start'}`}
     >
       <motion.span
         layout
         transition={curve === 'spring' ? spring(preset) : linear(preset)}
-        className="size-size-24 rounded-global-radius-full bg-surface-brand-default-base"
+        className="size-global-size-24 rounded-global-radius-full bg-surface-brand-default-base"
       />
     </span>
   )

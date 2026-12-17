@@ -28,7 +28,7 @@ function resolve(scope: Element, property: 'backgroundImage' | 'backdropFilter',
 /** 그라디언트가 녹여 없애는 콘텐츠 — 줄무늬와 글자라 색이 사라지는 모양과 흐림이 드러난다. */
 function Content() {
   return (
-    <div className="grid size-size-240 grid-cols-4">
+    <div className="grid size-global-size-240 grid-cols-4">
       {Array.from({ length: 16 }, (_, i) => (
         <span
           key={i}

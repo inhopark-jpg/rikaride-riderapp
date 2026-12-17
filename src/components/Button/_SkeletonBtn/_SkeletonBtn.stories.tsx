@@ -41,7 +41,7 @@ const meta = {
     showSubText: true,
     showTrailingIcon: true,
     subTextClassName: PLACEHOLDER_SUB_TEXT,
-    className: `w-size-240 ${PLACEHOLDER_SKIN}`,
+    className: `w-global-size-240 ${PLACEHOLDER_SKIN}`,
   },
   argTypes: {
     size: { control: 'inline-radio', options: SIZES },

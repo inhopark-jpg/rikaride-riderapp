@@ -20,10 +20,10 @@ const GRADIENT_GUIDE = `
 
 /** 그라디언트가 놓이는 가장자리 — 진한 쪽이 그 가장자리이고, 이름의 방향으로 사라진다. */
 const EDGE: Record<GradientLayerDirection, string> = {
-  down: 'absolute inset-x-0 top-0 h-size-80',
-  up: 'absolute inset-x-0 bottom-0 h-size-80',
-  left: 'absolute inset-y-0 right-0 w-size-80',
-  right: 'absolute inset-y-0 left-0 w-size-80',
+  down: 'absolute inset-x-0 top-0 h-global-size-80',
+  up: 'absolute inset-x-0 bottom-0 h-global-size-80',
+  left: 'absolute inset-y-0 right-0 w-global-size-80',
+  right: 'absolute inset-y-0 left-0 w-global-size-80',
 }
 
 function GradientGrid() {

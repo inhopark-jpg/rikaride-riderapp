@@ -50,7 +50,7 @@ const meta = {
     showMainText: true,
     showSubText: true,
     showTrailingIcon: true,
-    className: 'w-size-240',
+    className: 'w-global-size-240',
   },
   argTypes: {
     content: { control: 'inline-radio', options: CONTENTS },
@@ -184,7 +184,7 @@ export const Overlays: Story = {
     <div className="flex flex-col gap-global-spacing-16">
       {OVERLAYS.filter((o) => !(o === 'brand' && args.content === 'destructive')).map((overlay) => (
         <div key={overlay} className="flex items-center gap-global-spacing-16">
-          <span className="w-size-80 text-style-body-medium-b3">{overlay}</span>
+          <span className="w-global-size-80 text-style-body-medium-b3">{overlay}</span>
           <BtnGhost {...ghost({ ...args, overlay })} />
         </div>
       ))}

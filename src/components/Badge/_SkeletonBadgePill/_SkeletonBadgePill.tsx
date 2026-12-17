@@ -15,28 +15,28 @@ const SIZE: Record<
   { root: string; icon: string; text: string; textStyle: string; iconScale: 'size-3' | 'size-4' | 'size-5' | 'size-6' }
 > = {
   sm: {
-    root: 'h-size-14 min-w-size-14',
+    root: 'h-global-size-14 min-w-global-size-14',
     icon: 'pl-global-spacing-3',
     text: 'px-global-spacing-3 pb-global-spacing-1',
     textStyle: 'text-style-body-medium-b6',
     iconScale: 'size-6',
   },
   md: {
-    root: 'h-size-20 min-w-size-20',
+    root: 'h-global-size-20 min-w-global-size-20',
     icon: 'pl-global-spacing-6',
     text: 'px-global-spacing-6',
     textStyle: 'text-style-body-medium-b5',
     iconScale: 'size-5',
   },
   lg: {
-    root: 'h-size-24 min-w-size-20',
+    root: 'h-global-size-24 min-w-global-size-20',
     icon: 'pl-global-spacing-6',
     text: 'px-global-spacing-6',
     textStyle: 'text-style-body-medium-b4',
     iconScale: 'size-4',
   },
   xl: {
-    root: 'h-size-28 min-w-size-20',
+    root: 'h-global-size-28 min-w-global-size-20',
     icon: 'pl-global-spacing-6',
     text: 'px-global-spacing-6',
     textStyle: 'text-style-body-medium-b3',
@@ -66,7 +66,7 @@ export function _SkeletonBadgePill({
   ...rest
 }: SkeletonBadgePillProps) {
   if (size === 'xs') {
-    return <span {...rest} className={cx(ROOT, 'aspect-square h-size-4', className)} />
+    return <span {...rest} className={cx(ROOT, 'aspect-square h-global-size-4', className)} />
   }
 
   const s = SIZE[size]
